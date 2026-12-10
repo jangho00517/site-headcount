@@ -471,7 +471,7 @@ table.sheet{border-collapse:separate;border-spacing:0;width:max-content;font-var
 }
 .sheet select.wded:focus{outline:0;background:rgba(247,200,26,.16);border-radius:6px}
 .sheet th.c-money,.sheet td.c-money{
-  width:72px;min-width:72px;padding:0 5px;text-align:right;
+  width:78px;min-width:78px;padding:0 6px;text-align:right;
   font-variant-numeric:tabular-nums;
 }
 .sheet th.c-money{font-size:9.5px;line-height:1.15;white-space:normal;padding:3px 4px}
@@ -486,6 +486,7 @@ table.sheet{border-collapse:separate;border-spacing:0;width:max-content;font-var
 .sheet td.c-money input.wage:focus{outline:0;border-bottom-color:var(--amber);background:rgba(247,200,26,.14)}
 .sheet th.cgrp{background:var(--card-2);font-size:9.5px;font-weight:800;color:var(--ink-2);letter-spacing:.02em;white-space:nowrap}
 .sheet tfoot td.c-money{font-size:11px;font-weight:800;color:var(--ink);background:var(--card-2)}
+.sheet tfoot td.c-money.net{font-size:11.5px}
 .sheet tfoot tr.total td{background:var(--card-2);color:var(--ink)}
 .mexport{display:grid;gap:8px}
 a.btn-export{text-decoration:none;color:var(--ink)}
@@ -2751,7 +2752,7 @@ function hash_(str) {
   }
 
   /* ============ 독립 웹앱: 설정 · 동기화 · 백업 ============ */
-  const APP_VERSION = '1.2.0';
+  const APP_VERSION = '1.2.1';
   const K_URL = 'cfg:syncUrl';
   const K_LAST = 'sync:last';        // 마지막으로 시트에 보낸 때
   const K_PULL = 'sync:pulledAt';    // 마지막으로 시트에서 가져온 때
