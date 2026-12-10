@@ -1026,6 +1026,12 @@ table.lgr{border-collapse:separate;border-spacing:0;width:max-content;min-width:
       <p class="mnote">출역한 날에 공수가 찍힙니다 · 하루 <b>1</b> · 반일 <b>0.5</b> · 같은 날 여러 현장은 공수를 더해 표시 · <b>단가·공제구분</b>은 표에서 바로 고칠 수 있습니다</p>
       <p class="mnotice" id="mNotice" hidden></p>
       <div class="export-wrap mexport">
+        <button type="button" class="btn-export" id="mXlsxBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3.5h7.5L19 9v11.5H6z"/><path d="M13 3.5V9h6"/><path d="M9 13.5h6M9 17h6"/>
+          </svg>
+          월별 출역표 엑셀(.xlsx) 받기 <small id="mXlsxMeta">일용노무비 지급명세서</small>
+        </button>
         <button type="button" class="btn-export" id="mCsvBtn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 19h14"/>
@@ -1184,6 +1190,12 @@ table.lgr{border-collapse:separate;border-spacing:0;width:max-content;min-width:
         </div>
         <div id="costList"></div>
         <div class="export-wrap">
+          <button type="button" class="btn-export" id="costXlsxBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3.5h7.5L19 9v11.5H6z"/><path d="M13 3.5V9h6"/><path d="M9 13.5h6M9 17h6"/>
+            </svg>
+            현장 원장·투입내역 엑셀(.xlsx) 받기 <small>원장·지출·출역표·일일기록 4장</small>
+          </button>
           <button type="button" class="btn-export" id="costCsvBtn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 19h14"/>
@@ -1211,6 +1223,12 @@ table.lgr{border-collapse:separate;border-spacing:0;width:max-content;min-width:
       <div class="sheetwrap"><table class="sheet lgr" id="lgGrid"></table></div>
       <p class="mnote">노무비는 <b>월별 출역표</b>(노임단가·공수·공제)에서 자동으로 집계됩니다 · 노무비 기지급액·지급일은 월을 고르면 표에서 바로 고칠 수 있습니다 · 자재·장비·관리비 지급은 항목 옆 <b>지급</b>을 누르세요</p>
       <div class="export-wrap mexport">
+        <button type="button" class="btn-export" id="lgXlsxBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3.5h7.5L19 9v11.5H6z"/><path d="M13 3.5V9h6"/><path d="M9 13.5h6M9 17h6"/>
+          </svg>
+          현장 원장·투입내역 엑셀(.xlsx) 받기 <small>원장·지출·출역표·일일기록 4장</small>
+        </button>
         <button type="button" class="btn-export" id="lgCsvBtn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 19h14"/>
@@ -1247,7 +1265,7 @@ table.lgr{border-collapse:separate;border-spacing:0;width:max-content;min-width:
 <!-- 시트에 붙여 넣을 Apps Script. 앱 설정 화면에서 그대로 보여 주고 [스크립트 복사]로 복사한다.
      여기에는 웹앱 주소 같은 비밀 값이 없다(동기화 주소는 이 코드가 아니라 localStorage 에만 둔다). -->
 <script type="text/plain" id="appsScriptSrc">
-/** 현장별 작업인원 — 웹앱 ↔ 구글 시트 양방향 동기화
+/** 현장별 작업인원 — 웹앱 ↔ 구글 시트 양방향 동기화 (v1.4)
  *
  *  쓰는 법
  *  1) 시트에서 확장 프로그램 → Apps Script 를 열고 이 코드를 전부 붙여 넣습니다.
@@ -1256,19 +1274,23 @@ table.lgr{border-collapse:separate;border-spacing:0;width:max-content;min-width:
  *  코드를 고쳤다면 배포 관리 → 수정 → 새 버전으로 다시 배포해야 반영됩니다.
  *
  *  하는 일
- *  - doGet  : '투입인원 입력' 시트 2행부터 읽어 JSON 으로 돌려줍니다(시트→앱).
+ *  - doGet  : '투입인원 입력'(A2:J) · '자재·장비·관리비'(A2:Q) · '노무비 지급'(A2:I) 을 읽어 JSON 으로 돌려줍니다(시트→앱).
  *             PC 시트에서 직접 넣은 행(id 없음)에는 날짜+현장+공종으로 만든 안정 id 를 붙입니다.
- *  - doPost : 웹앱이 보낸 전체 목록으로 '투입인원 입력' A2:J 만 다시 씁니다(앱→시트).
- *             1행 머리글과 '현장별 현황'·'월별 출역표' 시트는 건드리지 않습니다.
- *             H열에 id, I열에 갱신 시각(ms), J열에 인원별 단가·공제(JSON)를 적고,
- *             B열 요일은 수식으로 다시 깔아 둡니다.
+ *  - doPost : 웹앱이 보낸 전체 목록으로 위 세 시트의 머리글 아래만 다시 씁니다(앱→시트).
+ *             '현장별 현황'·'월별 출역표'·'현장 원장' 요약 시트는 건드리지 않습니다.
+ *             (예전 앱이 entries 만 보내면 지출·노무비 시트는 그대로 둡니다.)
  */
-var SHEET_NAME = "투입인원 입력";  // 기록을 주고받을 시트(없으면 첫 번째 시트)
+var SHEET_NAME = "투입인원 입력";   // 기록을 주고받을 시트(없으면 첫 번째 시트)
+var COST_SHEET = "자재·장비·관리비";
+var LABOR_SHEET = "노무비 지급";
+var LEDGER_SHEET = "현장 원장";
 var SS_ID = "";                    // 이 코드를 시트에 붙이지 않고 따로 만들었을 때만 스프레드시트 ID
 var ID_COL = 8;                    // H열: 웹앱 id
 var UPD_COL = 9;                   // I열: 갱신 시각(ms)
-var WORKER_COL = 10;               // J열: 인원별 노임단가·공제구분(JSON)
+var WORKER_COL = 10;               // J열: 인원별 노임단가·공제구분·공수(JSON)
 var EMPTY_ROWS = 60;               // 기록 아래 빈 줄에 요일 수식을 미리 깔아 둘 줄 수
+var COST_COLS = 17;                // 자재·장비·관리비 A..Q
+var LAB_COLS = 9;                  // 노무비 지급 A..I
 var WD = ["일", "월", "화", "수", "목", "금", "토"];
 
 function doGet(e) {
@@ -1306,74 +1328,317 @@ function doGet(e) {
       });
     }
   }
-  return json_({ ok: true, entries: out, count: out.length, sheet: sh.getName(), ts: Date.now() });
+  return json_({
+    ok: true,
+    entries: out,
+    count: out.length,
+    costs: readCosts_(tz),
+    laborPayments: readLabor_(tz),
+    sheet: sh.getName(),
+    ts: Date.now()
+  });
 }
 
 function doPost(e) {
   var body;
   try { body = JSON.parse(e.postData.contents); }
   catch (err) { return json_({ ok: false, error: "bad json" }); }
-  var list = (body && body.entries) ? body.entries : [];
 
   var lock = LockService.getScriptLock();
   try { lock.waitLock(20000); }
   catch (err) { return json_({ ok: false, error: "busy" }); }
   try {
-    var sh = sheet_();
-    var last = sh.getLastRow();
-    if (last > 1) sh.getRange(2, 1, last - 1, 10).clearContent();   // A2:J 만 지웁니다
-
-    var rows = [];
-    for (var i = 0; i < list.length; i++) {
-      var r = list[i] || {};
-      var date = normDate_(text_(r.date));
-      var site = text_(r.site).trim();
-      if (!date || !site) continue;
-      var nameLine = Array.isArray(r.names) ? r.names.join(", ") : text_(r.names);
-      var workerJson = Array.isArray(r.workers) && r.workers.length ? JSON.stringify(r.workers) : "";
-      rows.push([
-        dateValue_(date),
-        wdFormula_(rows.length + 2),
-        site,
-        text_(r.task),
-        num_(r.crew) || 1,
-        nameLine,
-        text_(r.note),
-        text_(r.id),
-        ms_(r.updated) || Date.now(),
-        workerJson
-      ]);
+    var res = { ok: true, ts: Date.now() };
+    if (Object.prototype.toString.call(body && body.entries) === "[object Array]") {
+      var wrote = writeEntries_(body.entries);
+      res.count = wrote.length;
+      res.ids = wrote.ids;
     }
-    if (rows.length) {
-      sh.getRange(2, 1, rows.length, 10).setValues(rows);
-      sh.getRange(2, WORKER_COL, rows.length, 1).setNumberFormat("@");
-      sh.getRange(2, ID_COL, rows.length, 1).setNumberFormat("@");
-      sh.getRange(2, UPD_COL, rows.length, 1).setNumberFormat("0");
+    if (Object.prototype.toString.call(body && body.costs) === "[object Array]") {
+      res.costCount = writeCosts_(body.costs);
     }
-
-    // 기록 아래 빈 줄에도 요일 수식을 다시 깔아, 시트에서 날짜만 넣으면 요일이 채워지게 합니다
-    var from = rows.length + 2;
-    var to = Math.max(from + 30, EMPTY_ROWS);
-    var spare = [];
-    for (var rowNo = from; rowNo <= to; rowNo++) spare.push([wdFormula_(rowNo)]);
-    if (spare.length) sh.getRange(from, 2, spare.length, 1).setValues(spare);
-
-    if (!text_(sh.getRange(1, ID_COL).getValue())) sh.getRange(1, ID_COL).setValue("id");
-    if (!text_(sh.getRange(1, UPD_COL).getValue())) sh.getRange(1, UPD_COL).setValue("updated");
+    if (Object.prototype.toString.call(body && body.laborPayments) === "[object Array]") {
+      res.laborCount = writeLabor_(body.laborPayments);
+    }
+    // 지출·노무비를 받았으면 요약 시트가 있는지 한 번 확인한다(없을 때만 새로 만든다)
+    if (res.costCount !== undefined || res.laborCount !== undefined) ledgerSheet_();
     SpreadsheetApp.flush();
-
-    var ids = [];
-    for (var j = 0; j < rows.length; j++) ids.push(rows[j][ID_COL - 1]);
-    return json_({ ok: true, count: rows.length, ids: ids, sheet: sh.getName(), ts: Date.now() });
+    res.sheet = sheet_().getName();
+    return json_(res);
   } finally {
     lock.releaseLock();
   }
 }
 
-function sheet_() {
+/* ---------------- 투입인원 입력 ---------------- */
+function writeEntries_(list) {
+  var sh = sheet_();
+  var last = sh.getLastRow();
+  if (last > 1) sh.getRange(2, 1, last - 1, 10).clearContent();   // A2:J 만 지웁니다
+
+  var rows = [];
+  for (var i = 0; i < list.length; i++) {
+    var r = list[i] || {};
+    var date = normDate_(text_(r.date));
+    var site = text_(r.site).trim();
+    if (!date || !site) continue;
+    var nameLine = Array.isArray(r.names) ? r.names.join(", ") : text_(r.names);
+    var workerJson = Array.isArray(r.workers) && r.workers.length ? JSON.stringify(r.workers) : "";
+    rows.push([
+      dateValue_(date),
+      wdFormula_(rows.length + 2),
+      site,
+      text_(r.task),
+      num_(r.crew) || 1,
+      nameLine,
+      text_(r.note),
+      text_(r.id),
+      ms_(r.updated) || Date.now(),
+      workerJson
+    ]);
+  }
+  if (rows.length) {
+    sh.getRange(2, 1, rows.length, 10).setValues(rows);
+    sh.getRange(2, WORKER_COL, rows.length, 1).setNumberFormat("@");
+    sh.getRange(2, ID_COL, rows.length, 1).setNumberFormat("@");
+    sh.getRange(2, UPD_COL, rows.length, 1).setNumberFormat("0");
+  }
+
+  // 기록 아래 빈 줄에도 요일 수식을 다시 깔아, 시트에서 날짜만 넣으면 요일이 채워지게 합니다
+  var from = rows.length + 2;
+  var to = Math.max(from + 30, EMPTY_ROWS);
+  var spare = [];
+  for (var rowNo = from; rowNo <= to; rowNo++) spare.push([wdFormula_(rowNo)]);
+  if (spare.length) sh.getRange(from, 2, spare.length, 1).setValues(spare);
+
+  if (!text_(sh.getRange(1, ID_COL).getValue())) sh.getRange(1, ID_COL).setValue("id");
+  if (!text_(sh.getRange(1, UPD_COL).getValue())) sh.getRange(1, UPD_COL).setValue("updated");
+  if (!text_(sh.getRange(1, WORKER_COL).getValue())) sh.getRange(1, WORKER_COL).setValue("인원상세(JSON)");
+
+  var ids = [];
+  for (var j = 0; j < rows.length; j++) ids.push(rows[j][ID_COL - 1]);
+  return { length: rows.length, ids: ids };
+}
+
+/* ---------------- 자재·장비·관리비 ---------------- */
+var COST_HEAD = ["ID", "지출일자", "현장", "분류", "항목", "수량", "단가", "공급가액", "세액", "공제", "합계", "기지급액", "지급일", "지급예정액", "상호", "비고", "수정시각"];
+function costSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName(COST_SHEET);
+  if (sh) return sh;
+  sh = ss.insertSheet(COST_SHEET);
+  sh.getRange(1, 1, 1, COST_COLS).setValues([COST_HEAD]).setFontWeight("bold").setBackground("#f1ede3");
+  sh.setFrozenRows(1);
+  sh.getRange(2, 1, 2000, 1).setNumberFormat("@");
+  sh.getRange(2, 17, 2000, 1).setNumberFormat("0");
+  return sh;
+}
+function catLabel_(cat) {
+  if (cat === "mat") return "자재비";
+  if (cat === "equip") return "장비비";
+  return "일반관리비";
+}
+function catKey_(label) {
+  var s = text_(label).trim();
+  if (s === "자재비") return "mat";
+  if (s === "장비비") return "equip";
+  return "mgmt";
+}
+function writeCosts_(list) {
+  var sh = costSheet_();
+  var tz = tz_();
+  var last = sh.getLastRow();
+  if (last > 1) sh.getRange(2, 1, last - 1, COST_COLS).clearContent();
+  var rows = [];
+  for (var i = 0; i < list.length; i++) {
+    var c = list[i] || {};
+    var date = normDate_(text_(c.date));
+    var site = text_(c.site).trim();
+    if (!date || !site) continue;
+    var supply = num_(c.supply), vat = num_(c.vat), deduct = num_(c.deduct);
+    var sum = supply + vat - deduct;
+    var paid = num_(c.paid);
+    rows.push([
+      text_(c.id),
+      dateValue_(date),
+      site,
+      catLabel_(c.cat),
+      text_(c.item),
+      num_(c.qty),
+      num_(c.unit),
+      supply,
+      vat,
+      deduct,
+      sum,
+      paid,
+      normDate_(text_(c.paidDate)) ? dateValue_(normDate_(text_(c.paidDate))) : "",
+      sum - paid,
+      text_(c.vendor),
+      text_(c.note),
+      ms_(c.updated) || Date.now()
+    ]);
+  }
+  if (rows.length) {
+    sh.getRange(2, 1, rows.length, COST_COLS).setValues(rows);
+    sh.getRange(2, 2, rows.length, 1).setNumberFormat("yyyy-mm-dd");
+    sh.getRange(2, 13, rows.length, 1).setNumberFormat("yyyy-mm-dd");
+    sh.getRange(2, 6, rows.length, 1).setNumberFormat("0.###");
+    sh.getRange(2, 7, rows.length, 7).setNumberFormat("#,##0");
+    sh.getRange(2, 17, rows.length, 1).setNumberFormat("0");
+  }
+  return rows.length;
+}
+function readCosts_(tz) {
+  var sh = ss_().getSheetByName(COST_SHEET);
+  if (!sh) return [];
+  var last = sh.getLastRow();
+  if (last < 2) return [];
+  var v = sh.getRange(2, 1, last - 1, COST_COLS).getValues();
+  var out = [];
+  for (var i = 0; i < v.length; i++) {
+    var r = v[i];
+    var id = text_(r[0]).trim();
+    var date = fmtDate_(r[1], tz);
+    var site = text_(r[2]).trim();
+    if (!id || !date || !site) continue;
+    out.push({
+      id: id,
+      date: date,
+      site: site,
+      cat: catKey_(r[3]),
+      item: text_(r[4]),
+      qty: num_(r[5]),
+      unit: num_(r[6]),
+      supply: num_(r[7]),
+      vat: num_(r[8]),
+      deduct: num_(r[9]),
+      paid: num_(r[11]),
+      paidDate: fmtDate_(r[12], tz),
+      vendor: text_(r[14]),
+      note: text_(r[15]),
+      updated: ms_(r[16])
+    });
+  }
+  return out;
+}
+
+/* ---------------- 노무비 지급 (현장 원장용) ---------------- */
+var LAB_HEAD = ["키(월|현장)", "월", "현장", "노무비 총액", "공제", "차감지급액", "기지급액", "지급일", "수정시각"];
+function laborSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName(LABOR_SHEET);
+  if (sh) return sh;
+  sh = ss.insertSheet(LABOR_SHEET);
+  sh.getRange(1, 1, 1, LAB_COLS).setValues([LAB_HEAD]).setFontWeight("bold").setBackground("#f1ede3");
+  sh.setFrozenRows(1);
+  sh.getRange(2, 1, 2000, 1).setNumberFormat("@");
+  sh.getRange(2, 4, 2000, 4).setNumberFormat("#,##0");
+  sh.getRange(2, 8, 2000, 1).setNumberFormat("yyyy-mm-dd");
+  sh.getRange(2, 9, 2000, 1).setNumberFormat("0");
+  return sh;
+}
+function writeLabor_(list) {
+  var sh = laborSheet_();
+  var last = sh.getLastRow();
+  if (last > 1) sh.getRange(2, 1, last - 1, LAB_COLS).clearContent();
+  var rows = [];
+  for (var i = 0; i < list.length; i++) {
+    var r = list[i] || {};
+    var ym = normYm_(text_(r.ym));
+    var site = text_(r.site).trim();
+    if (!ym || !site) continue;
+    var paid = num_(r.paid);
+    var paidDate = normDate_(text_(r.paidDate));
+    rows.push([
+      ym + "|" + site,
+      ym,
+      site,
+      num_(r.gross),
+      num_(r.deduct),
+      num_(r.net),
+      paid,
+      paidDate ? dateValue_(paidDate) : "",
+      ms_(r.updated) || Date.now()
+    ]);
+  }
+  if (rows.length) {
+    sh.getRange(2, 1, rows.length, LAB_COLS).setValues(rows);
+    sh.getRange(2, 8, rows.length, 1).setNumberFormat("yyyy-mm-dd");
+    sh.getRange(2, 9, rows.length, 1).setNumberFormat("0");
+  }
+  return rows.length;
+}
+function readLabor_(tz) {
+  var sh = ss_().getSheetByName(LABOR_SHEET);
+  if (!sh) return {};
+  var last = sh.getLastRow();
+  if (last < 2) return {};
+  var v = sh.getRange(2, 1, last - 1, LAB_COLS).getValues();
+  var out = {};
+  for (var i = 0; i < v.length; i++) {
+    var r = v[i];
+    var key = text_(r[0]).trim();
+    var ym = normYm_(text_(r[1]));
+    var site = text_(r[2]).trim();
+    if (!key && ym && site) key = ym + "|" + site;
+    if (!key) continue;
+    out[key] = { paid: num_(r[6]), paidDate: fmtDate_(r[7], tz), updated: ms_(r[8]) };
+  }
+  return out;
+}
+
+/* ---------------- 현장 원장 (수식 요약) ---------------- */
+function ledgerSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName(LEDGER_SHEET);
+  if (sh) return sh;
+  sh = ss.insertSheet(LEDGER_SHEET);
+  var C = "'" + COST_SHEET + "'";
+  var L = "'" + LABOR_SHEET + "'";
+  sh.getRange(1, 1).setValue("현장 원장").setFontSize(15).setFontWeight("bold");
+  sh.getRange(2, 1).setValue("아래 세 시트에서 자동으로 집계됩니다 · 이 시트는 손대지 않아도 됩니다")
+    .setFontColor("#54585d");
+  sh.getRange(4, 1, 1, 7)
+    .setValues([["구분", "공급가액", "세액", "공제금액", "합계(실지급대상)", "기지급액", "지급예정액"]])
+    .setFontWeight("bold").setBackground("#f1ede3");
+  var catRow = function (row, label, key) {
+    sh.getRange(row, 1).setValue(label);
+    sh.getRange(row, 2).setFormula('=SUMIFS(' + C + '!$H:$H,' + C + '!$D:$D,"' + key + '")');
+    sh.getRange(row, 3).setFormula('=SUMIFS(' + C + '!$I:$I,' + C + '!$D:$D,"' + key + '")');
+    sh.getRange(row, 4).setFormula('=SUMIFS(' + C + '!$J:$J,' + C + '!$D:$D,"' + key + '")');
+    sh.getRange(row, 5).setFormula('=SUMIFS(' + C + '!$K:$K,' + C + '!$D:$D,"' + key + '")');
+    sh.getRange(row, 6).setFormula('=SUMIFS(' + C + '!$L:$L,' + C + '!$D:$D,"' + key + '")');
+    sh.getRange(row, 7).setFormula('=E' + row + '-F' + row);
+  };
+  catRow(5, "일반관리비", "일반관리비");
+  sh.getRange(6, 1).setValue("노무비");
+  sh.getRange(6, 2).setFormula('=SUM(' + L + '!$D$2:$D$5000)');
+  sh.getRange(6, 3).setValue(0);
+  sh.getRange(6, 4).setFormula('=SUM(' + L + '!$E$2:$E$5000)');
+  sh.getRange(6, 5).setFormula('=SUM(' + L + '!$F$2:$F$5000)');
+  sh.getRange(6, 6).setFormula('=SUM(' + L + '!$G$2:$G$5000)');
+  sh.getRange(6, 7).setFormula('=E6-F6');
+  catRow(7, "자재비", "자재비");
+  catRow(8, "장비비", "장비비");
+  sh.getRange(9, 1).setValue("TOTAL").setFontWeight("bold");
+  sh.getRange(9, 2, 1, 6).setFormulas([['=SUM(B5:B8)', '=SUM(C5:C8)', '=SUM(D5:D8)', '=SUM(E5:E8)', '=SUM(F5:F8)', '=E9-F9']]);
+  sh.getRange(5, 2, 5, 6).setNumberFormat("#,##0");
+  sh.getRange(4, 1, 6, 7).setBorder(true, true, true, true, true, true, "#d8d3c6", SpreadsheetApp.BorderStyle.SOLID);
+  sh.setColumnWidth(1, 130);
+  sh.setColumnWidths(2, 6, 130);
+  sh.setFrozenRows(4);
+  return sh;
+}
+
+/* ---------------- 공통 ---------------- */
+function ss_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   if (!ss && SS_ID) ss = SpreadsheetApp.openById(SS_ID);
   if (!ss) throw new Error("시트에 연결되지 않았습니다. 시트의 확장 프로그램 → Apps Script 에서 실행하세요.");
+  return ss;
+}
+function sheet_() {
+  var ss = ss_();
   return ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
 }
 function tz_() {
@@ -1392,6 +1657,11 @@ function text_(v) {
 function num_(v) {
   var n = Number(v === null || v === undefined || v === "" ? NaN : v);
   return isFinite(n) ? n : 0;
+}
+function normYm_(s) {
+  var m = String(s).match(/^(\d{4})[-./](\d{1,2})/);
+  if (!m) return "";
+  return m[1] + "-" + ("0" + m[2]).slice(-2);
 }
 function normDate_(s) {
   var m = String(s).match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
@@ -1443,6 +1713,9 @@ function hash_(str) {
   return (h >>> 0).toString(36);
 }
 </script>
+
+<!-- 엑셀(.xlsx) 파일을 앱 안에서 직접 만든다. sw.js 가 함께 캐시하므로 인터넷이 없어도 된다. -->
+<script src="./xlsx.full.min.js"></script>
 
 <script>
 (function(){
@@ -1725,6 +1998,8 @@ function hash_(str) {
     el.mStat = document.getElementById('mStat');
     el.mGrid = document.getElementById('mGrid');
     el.mNotice = document.getElementById('mNotice');
+    el.mXlsxBtn = document.getElementById('mXlsxBtn');
+    el.mXlsxMeta = document.getElementById('mXlsxMeta');
     el.mCsvBtn = document.getElementById('mCsvBtn');
     el.mCsvMeta = document.getElementById('mCsvMeta');
     el.toast = document.getElementById('toast');
@@ -2349,12 +2624,14 @@ function hash_(str) {
   }
   function isoOfDay(ym, d){ return ym + '-' + (d < 10 ? '0' : '') + d; }
 
-  function monthEntries(){
+  function monthEntries(ym, site){
+    const sel = ym || monthSel;
+    const siteSel = (site === undefined) ? monthSite : site;
     const out = [];
     for (let i=0;i<entries.length;i++){
       const e = entries[i];
-      if (!e.date || String(e.date).slice(0,7) !== monthSel) continue;
-      if (monthSite !== '*' && e.site !== monthSite) continue;
+      if (!e.date || String(e.date).slice(0,7) !== sel) continue;
+      if (siteSel !== '*' && e.site !== siteSel) continue;
       out.push(e);
     }
     return out;
@@ -2370,8 +2647,8 @@ function hash_(str) {
     out.sort(function(a,b){ return a.localeCompare(b,'ko'); });
     return out;
   }
-  function monthData(){
-    const list = monthEntries();
+  function monthData(ym, site){
+    const list = monthEntries(ym, site);
     const byName = {};
     const order = [];
     let noNameCrew = 0;
@@ -2696,6 +2973,261 @@ function hash_(str) {
       try{ URL.revokeObjectURL(url); }catch(err){}
     }, 5000);
     toast('일용노무비 ' + data.rows.length + '명을 CSV로 만들었습니다 · 엑셀에서 열어 저장하세요');
+  }
+
+  /* ---------------- 엑셀(.xlsx) 내보내기 (v1.4) ---------------- */
+  /* SheetJS(xlsx.full.min.js)는 sw.js 가 함께 캐시하므로 인터넷이 없어도 그대로 만들 수 있다 */
+  function xlsxReady(){ return typeof XLSX !== 'undefined' && XLSX && XLSX.utils; }
+  function xlsxMissing(){
+    toast('엑셀 기능을 아직 불러오지 못했습니다 · 한 번 인터넷으로 열면 기기에 저장됩니다 · 지금은 CSV로 받아 주세요');
+  }
+  function downloadBlob(name, blob){
+    let url = '';
+    try{ url = URL.createObjectURL(blob); }
+    catch(err){ toast('파일을 만들지 못했습니다'); return; }
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      if (a.parentNode) a.parentNode.removeChild(a);
+      try{ URL.revokeObjectURL(url); }catch(err){}
+    }, 5000);
+  }
+  /* 셀 주소에 숫자 서식을 입힌다(SheetJS 는 값이 숫자인 셀에만 서식을 쓴다) */
+  function setColFormat(ws, r0, r1, cols, fmt, everyCols){
+    for (let r=r0; r<=r1; r++){
+      for (let i=0;i<cols.length;i++){
+        const addr = XLSX.utils.encode_cell({ r:r, c:cols[i] });
+        const cell = ws[addr];
+        if (cell && cell.t === 'n') cell.z = everyCols ? everyCols[i] : fmt;
+      }
+    }
+  }
+  function ledgerScopeLabel(month, site){
+    const m = (month === 'all') ? '전체 누계' : (String(month).slice(0,4) + '.' + String(month).slice(5,7));
+    return m + (site === '*' ? ' · 전체 현장' : ' · ' + site);
+  }
+  function costInScope(month, site){
+    const out = [];
+    for (let i=0;i<costs.length;i++){
+      const c = costs[i];
+      if (month !== 'all' && String(c.date || '').slice(0,7) !== month) continue;
+      if (site !== '*' && c.site !== site) continue;
+      out.push(c);
+    }
+    out.sort(cmpCost);
+    return out;
+  }
+  function latestEntryMonth(site){
+    let best = '';
+    for (let i=0;i<entries.length;i++){
+      const e = entries[i];
+      if (site !== '*' && e.site !== site) continue;
+      const ym = String(e.date || '').slice(0,7);
+      if (/^[0-9]{4}-[0-9]{2}$/.test(ym) && ym > best) best = ym;
+    }
+    return best || monthSel;
+  }
+
+  /* 일용노무비 지급명세서 한 장 — 월별 출역표와 같은 규칙·같은 값 */
+  const MONTH_FMTS = ['0','0.0#','#,##0','#,##0','#,##0','#,##0','#,##0','#,##0','#,##0','#,##0','#,##0'];
+  function buildMonthSheet(ym, site){
+    const data = monthData(ym, site);
+    const dim = daysInMonth(ym);
+    const y = Number(ym.slice(0,4));
+    const mo = Number(ym.slice(5,7));
+    const head = ['성명','공제구분'];
+    for (let d=1; d<=dim; d++) head.push(d);
+    head.push('출력일수','공수','노임단가','노무비 총액','갑근세','주민세','건강·요양','국민연금','고용보험','공제 계','차감지급액','비고');
+    const moneyStart = 2 + dim;          // 0부터 센 열 번호: 출력일수
+    const rows = [];
+    rows.push(['일용노무비 지급명세서']);
+    rows.push(['귀속월', y + '년 ' + mo + '월', '', '현장', (site === '*' ? '전체 현장' : site)]);
+    rows.push(head);
+    const wdRow = ['',''];
+    for (let d=1; d<=dim; d++) wdRow.push(WD[new Date(y, mo - 1, d).getDay()]);
+    while (wdRow.length < head.length) wdRow.push('');
+    rows.push(wdRow);
+
+    const sum = { days:0, gongsu:0, gross:0, incomeTax:0, resident:0, health:0, pension:0, employ:0, total:0, net:0 };
+    const dayTotal = {};
+    for (let d=1; d<=dim; d++) dayTotal[d] = 0;
+    for (let i=0;i<data.rows.length;i++){
+      const r = data.rows[i];
+      const c = r.calc;
+      const line = [r.name, DEDUCT_NOTE[r.deduct] || '일반'];
+      for (let d=1; d<=dim; d++){
+        const cell = r.days[d];
+        if (cell && cell.gongsu > 0){
+          const g = Math.round(cell.gongsu * 100) / 100;
+          line.push(g);
+          dayTotal[d] = Math.round((dayTotal[d] + g) * 100) / 100;
+        }else{
+          line.push('');
+        }
+      }
+      line.push(c.days, c.gongsu, r.wage || 0, c.gross, c.incomeTax, c.resident, c.health, c.pension, c.employ, c.total, c.net);
+      const notes = [];
+      if (c.pensionEx) notes.push('국민연금 ' + c.pensionEx + ' 면제');
+      if (c.employEx) notes.push('고용보험 ' + c.employEx + ' 면제');
+      line.push(notes.join(' · '));
+      rows.push(line);
+      sum.days += c.days;
+      sum.gongsu += c.gongsu;
+      sum.gross += c.gross;
+      sum.incomeTax += c.incomeTax;
+      sum.resident += c.resident;
+      sum.health += c.health;
+      sum.pension += c.pension;
+      sum.employ += c.employ;
+      sum.total += c.total;
+      sum.net += c.net;
+    }
+    const tot = ['TOTAL',''];
+    for (let d=1; d<=dim; d++) tot.push(dayTotal[d] ? dayTotal[d] : '');
+    tot.push(sum.days, Math.round(sum.gongsu * 100) / 100, '', sum.gross, sum.incomeTax, sum.resident, sum.health, sum.pension, sum.employ, sum.total, sum.net, '');
+    rows.push(tot);
+
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!merges'] = [{ s:{ r:0, c:0 }, e:{ r:0, c:head.length - 1 } }];
+    const cols = [{ wch:12 },{ wch:9 }];
+    for (let d=1; d<=dim; d++) cols.push({ wch:3.6 });
+    cols.push({ wch:7 },{ wch:6 },{ wch:10 },{ wch:12 },{ wch:9 },{ wch:9 },{ wch:9 },{ wch:9 },{ wch:9 },{ wch:9 },{ wch:12 },{ wch:22 });
+    ws['!cols'] = cols;
+    const dayCols = [];
+    for (let d=0; d<dim; d++) dayCols.push(2 + d);
+    setColFormat(ws, 4, rows.length - 1, dayCols, '0.0#');
+    const moneyCols = [];
+    for (let k=0; k<MONTH_FMTS.length; k++) moneyCols.push(moneyStart + k);
+    setColFormat(ws, 4, rows.length - 1, moneyCols, '#,##0', MONTH_FMTS);
+    return ws;
+  }
+
+  /* 현장 원장 시트 — 앱의 원장 화면과 같은 4구분·소계·TOTAL */
+  function buildLedgerSheet(month, site){
+    const L = ledgerBuild(month, site);
+    const rows = [];
+    rows.push(['현장 원장']);
+    rows.push(['범위', ledgerScopeLabel(month, site)]);
+    rows.push(['구분','항목','공급가액','세액','공제금액','합계(실지급대상)','기지급액','지급일','지급예정액']);
+    for (let gi=0; gi<L.groups.length; gi++){
+      const g = L.groups[gi];
+      if (!g) continue;
+      if (!g.rows.length){ rows.push([g.label, '기록 없음','','','','','','','']); continue; }
+      for (let ri=0; ri<g.rows.length; ri++){
+        const r = g.rows[ri];
+        rows.push([g.label, r.label, r.supply || 0, r.vat || 0, r.deduct || 0, r.total || 0, r.paid || 0, r.paidDate || '', r.due || 0]);
+      }
+      rows.push([g.label, '소계', g.sum.supply, g.sum.vat, g.sum.deduct, g.sum.total, g.sum.paid, '', g.sum.due]);
+    }
+    const t = L.tot;
+    rows.push(['TOTAL','', t.supply, t.vat, t.deduct, t.total, t.paid, '', t.due]);
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!merges'] = [{ s:{ r:0, c:0 }, e:{ r:0, c:8 } }];
+    ws['!cols'] = [{ wch:14 },{ wch:22 },{ wch:13 },{ wch:11 },{ wch:12 },{ wch:15 },{ wch:12 },{ wch:11 },{ wch:13 }];
+    setColFormat(ws, 3, rows.length - 1, [2,3,4,5,6,8], '#,##0');
+    return ws;
+  }
+
+  /* 자재·장비·관리비 지출 전체 목록 */
+  function buildCostSheet(month, site){
+    const list = costInScope(month, site);
+    const rows = [];
+    rows.push(['자재·장비·관리비 지출 내역']);
+    rows.push(['범위', ledgerScopeLabel(month, site)]);
+    rows.push(['지출일자','현장','분류','항목','수량','단가','공급가액','세액','공제금액','합계','기지급액','지급일','지급예정액','상호','비고']);
+    let supply = 0, vat = 0, ded = 0, total = 0, paid = 0, due = 0;
+    for (let i=0;i<list.length;i++){
+      const c = list[i];
+      supply += cSupply(c); vat += cVat(c); ded += cDeduct(c);
+      total += cSum(c); paid += cPaid(c); due += cDue(c);
+      rows.push([c.date, c.site, CAT_LABEL[c.cat], c.item, c.qty ? c.qty : '', c.unit || 0,
+        cSupply(c), cVat(c), cDeduct(c), cSum(c), cPaid(c), c.paidDate || '', cDue(c), c.vendor || '', c.note || '']);
+    }
+    rows.push(['합계','','','','','', supply, vat, ded, total, paid, '', due, '', '']);
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!merges'] = [{ s:{ r:0, c:0 }, e:{ r:0, c:14 } }];
+    ws['!cols'] = [{ wch:11 },{ wch:16 },{ wch:11 },{ wch:16 },{ wch:7 },{ wch:10 },{ wch:12 },{ wch:10 },{ wch:10 },{ wch:12 },{ wch:11 },{ wch:11 },{ wch:12 },{ wch:14 },{ wch:20 }];
+    setColFormat(ws, 3, rows.length - 1, [5,6,7,8,9,10,12], ['0','#,##0','#,##0','#,##0','#,##0','#,##0','#,##0','#,##0','#,##0']);
+    return ws;
+  }
+
+  /* 일일 노무 기록 — 기록 한 건을 사람 한 명씩 줄로 편다 */
+  function buildDailySheet(month, site){
+    const list = [];
+    for (let i=0;i<entries.length;i++){
+      const e = entries[i];
+      if (month !== 'all' && String(e.date || '').slice(0,7) !== month) continue;
+      if (site !== '*' && e.site !== site) continue;
+      list.push(e);
+    }
+    list.sort(function(a, b){ if (a.date !== b.date) return a.date < b.date ? -1 : 1; return String(a.site).localeCompare(String(b.site), 'ko'); });
+    const rows = [];
+    rows.push(['일일 노무 기록']);
+    rows.push(['범위', ledgerScopeLabel(month, site)]);
+    rows.push(['작업일자','요일','현장','공종·작업내용','성명','공수','노임단가','공제구분','노무비','비고']);
+    let gSum = 0, grossSum = 0;
+    for (let i=0;i<list.length;i++){
+      const e = list[i];
+      const wd = WD[parseISO(e.date).getDay()];
+      const ws = workersOf(e);
+      if (!ws.length){
+        rows.push([e.date, wd, e.site, e.task || '', '(이름 없음)', crewOf(e), '', '', '', e.note || '']);
+        gSum += crewOf(e);
+        continue;
+      }
+      for (let j=0;j<ws.length;j++){
+        const w = ws[j];
+        const g = gongsuOf(w);
+        const pay = Math.floor(g * (w.wage || 0));
+        rows.push([e.date, wd, e.site, e.task || '', w.name, g, w.wage || 0, DEDUCT_NOTE[w.deduct] || '일반', pay, e.note || '']);
+        gSum += g;
+        grossSum += pay;
+      }
+    }
+    rows.push(['합계','','','','', Math.round(gSum * 100) / 100, '', '', grossSum, '']);
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!merges'] = [{ s:{ r:0, c:0 }, e:{ r:0, c:9 } }];
+    ws['!cols'] = [{ wch:11 },{ wch:5 },{ wch:16 },{ wch:18 },{ wch:11 },{ wch:6 },{ wch:11 },{ wch:9 },{ wch:12 },{ wch:20 }];
+    setColFormat(ws, 3, rows.length - 1, [5,6,8], '#,##0', ['0.0#','#,##0','#,##0']);
+    return ws;
+  }
+
+  function exportMonthXlsx(){
+    if (!xlsxReady()){ xlsxMissing(); return; }
+    const data = monthData();
+    if (!data.rows.length){ toast(monthSel.replace('-','.') + ' 출역 기록이 없습니다 · 먼저 기록을 넣어 주세요'); return; }
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, buildMonthSheet(monthSel, monthSite), '일용노무비');
+    let out = null;
+    try{ out = XLSX.write(wb, { bookType:'xlsx', type:'array' }); }
+    catch(err){ toast('엑셀 파일을 만들지 못했습니다 · CSV로 받아 주세요'); return; }
+    downloadBlob('일용노무비_지급명세서_' + monthSel + (monthSite === '*' ? '' : '_' + monthSite) + '.xlsx',
+      new Blob([out], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    toast('일용노무비 지급명세서 ' + data.rows.length + '명을 엑셀(.xlsx)로 만들었습니다');
+  }
+
+  /* 현장 원장·투입내역 — 원장 / 자재·장비·관리비 / 월별 출역표 / 일일 노무 기록 4장 */
+  function exportLedgerXlsx(from){
+    if (!xlsxReady()){ xlsxMissing(); return; }
+    let month = ledView.month;
+    let site = ledView.site;
+    if (from === 'cost'){ month = costView.month; site = costView.site; }
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, buildLedgerSheet(month, site), '원장');
+    XLSX.utils.book_append_sheet(wb, buildCostSheet(month, site), '자재·장비·관리비');
+    const ym = (month !== 'all') ? month : latestEntryMonth(site);
+    if (ym) XLSX.utils.book_append_sheet(wb, buildMonthSheet(ym, site), '월별 출역표');
+    XLSX.utils.book_append_sheet(wb, buildDailySheet(month, site), '일일 노무 기록');
+    let out = null;
+    try{ out = XLSX.write(wb, { bookType:'xlsx', type:'array' }); }
+    catch(err){ toast('엑셀 파일을 만들지 못했습니다 · CSV로 받아 주세요'); return; }
+    downloadBlob('현장원장_투입내역_' + (month === 'all' ? '전체' : month) + (site === '*' ? '' : '_' + site) + '.xlsx',
+      new Blob([out], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    toast('엑셀(.xlsx) 4장(원장·지출·출역표·일일기록)을 만들었습니다');
   }
 
   /* ---------------- 보기 전환 ---------------- */
@@ -3176,6 +3708,7 @@ function hash_(str) {
       renderMonthly();
     });
     el.mCsvBtn.addEventListener('click', exportMonthCsv);
+    if (el.mXlsxBtn) el.mXlsxBtn.addEventListener('click', exportMonthXlsx);
 
     /* 표에서 공제구분·노임단가 고치기 */
     el.mGrid.addEventListener('change', function(ev){
@@ -3217,7 +3750,7 @@ function hash_(str) {
   }
 
   /* ============ 독립 웹앱: 설정 · 동기화 · 백업 ============ */
-  const APP_VERSION = '1.3.0';
+  const APP_VERSION = '1.4.0';
   const K_URL = 'cfg:syncUrl';
   const K_LAST = 'sync:last';        // 마지막으로 시트에 보낸 때
   const K_PULL = 'sync:pulledAt';    // 마지막으로 시트에서 가져온 때
@@ -3304,7 +3837,7 @@ function hash_(str) {
     return {
       source: 'site-headcount',
       name: '현장별 작업인원',
-      v: 1,
+      v: 2,
       sentAt: new Date().toISOString(),
       count: entries.length,
       entries: entries.map(function(e){
@@ -3314,8 +3847,50 @@ function hash_(str) {
           names: namesOf(e), workers: workersOf(e), note: e.note || '',
           updated: Number(e.updated) || Number(e.created) || 0
         };
-      })
+      }),
+      costs: costs.map(function(c){ return normCost(c); }),
+      laborPayments: laborPayRows()
     };
+  }
+
+  /* 월·현장별 노무비(총액·공제·차감)와 지급 내역.
+     시트의 '노무비 지급' 시트와 '현장 원장' 요약이 이 값으로 채워진다. */
+  function laborPayRows(){
+    const pays = laborPayAll();
+    const keys = {};
+    for (const k in pays){ if (/^[0-9]{4}-[0-9]{2}\|/.test(k)) keys[k] = 1; }
+    for (let i=0;i<entries.length;i++){
+      const e = entries[i];
+      const ym = String(e.date || '').slice(0,7);
+      if (!/^[0-9]{4}-[0-9]{2}$/.test(ym) || !e.site) continue;
+      keys[ym + '|' + e.site] = 1;
+    }
+    const aggCache = {};
+    const out = [];
+    for (const k in keys){
+      const p = k.split('|');
+      const ym = p[0];
+      const site = p.slice(1).join('|');
+      if (!/^[0-9]{4}-[0-9]{2}$/.test(ym) || !site) continue;
+      if (!aggCache[ym]) aggCache[ym] = laborSiteAgg(ym, '*');
+      let agg = null;
+      for (let j=0;j<aggCache[ym].length;j++){
+        if (aggCache[ym][j].site === site){ agg = aggCache[ym][j]; break; }
+      }
+      const v = pays[k] || {};
+      const gross = agg ? agg.gross : 0;
+      const ded = agg ? agg.ded : 0;
+      const net = agg ? agg.net : 0;
+      const paid = Math.max(0, Math.round(decOf(v.paid)));
+      if (!(gross > 0) && !(paid > 0)) continue;
+      out.push({
+        key: k, ym: ym, site: site,
+        gross: gross, deduct: ded, net: net,
+        paid: paid, paidDate: String(v.paidDate || '').slice(0,10),
+        updated: Number(v.updated) || 0
+      });
+    }
+    return out;
   }
 
   /* 앱 → 시트: 전체 목록을 보내 시트의 '투입인원 입력' A2:I 를 다시 쓰게 한다 */
@@ -3448,6 +4023,22 @@ function hash_(str) {
           removeEntry(id);
           removed++;
         }
+      }
+      /* 지출·노무비 지급: 시트가 함께 보내 왔을 때만 합친다.
+         예전 스크립트(entries 만 보냄)에서는 이 기기의 지출·지급 내역을 건드리지 않는다. */
+      if (Object.prototype.toString.call(data.costs) === '[object Array]'){
+        const rc = mergeCosts(data.costs);
+        merged.added += rc.added;
+        merged.updated += rc.updated;
+      }
+      if (Object.prototype.toString.call(data.laborPayments) === '[object Array]'){
+        const lo = {};
+        for (let i=0;i<data.laborPayments.length;i++){
+          const v = data.laborPayments[i] || {};
+          const k = String(v.key || ((v.ym || '') + '|' + (v.site || '')));
+          if (/^[0-9]{4}-[0-9]{2}\|.+$/.test(k)) lo[k] = v;
+        }
+        merged.updated += mergeLaborPay(lo);
       }
     }catch(e){}finally{ merging = false; }
 
@@ -4588,9 +5179,10 @@ function hash_(str) {
     target.due += row.due || 0;
     if (labor) target.labor += row.supply || 0;
   }
-  function ledgerBuild(){
-    const months = (ledView.month === 'all') ? costMonths() : [ledView.month];
-    const siteF = ledView.site;
+  function ledgerBuild(monthArg, siteArg){
+    const mSel = (monthArg === undefined) ? ledView.month : monthArg;
+    const siteF = (siteArg === undefined) ? ledView.site : siteArg;
+    const months = (mSel === 'all') ? costMonths() : [mSel];
     const groups = [];
     const tot = zeroSum();
 
@@ -4628,8 +5220,8 @@ function hash_(str) {
 
     /* 노무비 — 월별 출역표에서 자동 집계 */
     const laborRows = [];
-    const allMonths = (ledView.month === 'all');
-    const mlist = allMonths ? costMonths() : [ledView.month];
+    const allMonths = (mSel === 'all');
+    const mlist = allMonths ? costMonths() : [mSel];
     if (allMonths){
       const bySite = {};
       for (let mi=0; mi<mlist.length; mi++){
@@ -4648,7 +5240,7 @@ function hash_(str) {
       }
       for (let i=0;i<laborRows.length;i++) laborRows[i].paidDate = latestDate(laborRows[i].dates);
     }else{
-      const ym = ledView.month;
+      const ym = mSel;
       const arr = laborSiteAgg(ym, siteF);
       for (let i=0;i<arr.length;i++){
         const a = arr[i];
@@ -5054,6 +5646,7 @@ function hash_(str) {
       }
     });
     el.costCsvBtn.addEventListener('click', exportCostCsv);
+    if (el.costXlsxBtn) el.costXlsxBtn.addEventListener('click', function(){ exportLedgerXlsx('cost'); });
 
     el.lgSel.addEventListener('change', function(){
       ledView.month = el.lgSel.value || 'all';
@@ -5068,6 +5661,7 @@ function hash_(str) {
     el.lgPrev.addEventListener('click', function(){ shiftLedger(-1); });
     el.lgNext.addEventListener('click', function(){ shiftLedger(1); });
     el.lgCsvBtn.addEventListener('click', exportLedgerCsv);
+    if (el.lgXlsxBtn) el.lgXlsxBtn.addEventListener('click', function(){ exportLedgerXlsx('ledger'); });
     el.lgBackupBtn.addEventListener('click', doBackup);
     el.lgGrid.addEventListener('change', function(ev){
       const inp = ev.target.closest('[data-lpaid]');
