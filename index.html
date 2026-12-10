@@ -925,7 +925,7 @@ function doPost(e) {
       if (!date || !site) continue;
       var nameLine = Array.isArray(r.names) ? r.names.join(", ") : text_(r.names);
       rows.push([
-        date,
+        dateValue_(date),
         wdFormula_(rows.length + 2),
         site,
         text_(r.task),
@@ -991,7 +991,16 @@ function normDate_(s) {
 }
 function fmtDate_(v, tz) {
   if (v instanceof Date) return Utilities.formatDate(v, tz, "yyyy-MM-dd");
+  if (typeof v === "number" && v > 20000 && v < 120000) {
+    // 날짜 서식이 아닌 셀은 일련번호(1899-12-30 기준 일수)로 올 수 있습니다
+    var serial = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 86400000);
+    return Utilities.formatDate(serial, "GMT", "yyyy-MM-dd");
+  }
   return normDate_(text_(v));
+}
+function dateValue_(date) {
+  var p = date.split("-");
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
 }
 function wd_(date) {
   var p = date.split("-");
