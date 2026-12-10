@@ -209,6 +209,8 @@ form{padding:13px 14px 14px}
   font-size:12.5px;font-weight:700;line-height:1;cursor:pointer;
 }
 .nmchip[aria-pressed="true"]{background:var(--ink);border-style:solid;border-color:var(--ink);color:var(--card)}
+.nmchip i{font-style:normal;font-size:9.5px;font-weight:800;opacity:.55;margin-left:4px}
+.nmchip[aria-pressed="true"] i{opacity:.75}
 .nmchip:active{transform:translateY(1px)}
 .namesync{
   display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;
@@ -307,6 +309,7 @@ form{padding:13px 14px 14px}
   font-size:11px;font-weight:700;line-height:1.35;
 }
 .rec-names .nm-rest{background:none;border-style:dashed;color:var(--ink-3)}
+.rec-names .nm i{font-style:normal;font-size:9.5px;font-weight:800;opacity:.62;margin-left:3px}
 .rec-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:2px;margin:-2px -4px 0 0}
 .rec-crew{font-size:17px;font-weight:700;line-height:1.1;display:flex;align-items:baseline;gap:1px}
 .rec-crew span{font-size:10.5px;font-weight:700;color:var(--ink-3)}
@@ -442,6 +445,48 @@ table.sheet{border-collapse:separate;border-spacing:0;width:max-content;font-var
   margin:0;padding:9px 12px;font-size:11.5px;font-weight:800;line-height:1.45;color:var(--ink-2);
   background:rgba(192,65,41,.09);border-bottom:1px solid rgba(192,65,41,.28);
 }
+.mstat{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
+  background:var(--line);border-bottom:1px solid var(--line);
+}
+.mstat-i{background:var(--card);padding:8px 10px 9px;min-width:0}
+.mstat-l{display:block;font-size:10px;font-weight:800;color:var(--ink-3)}
+.mstat-v{display:block;font-size:15px;font-weight:800;line-height:1.15;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mstat-v i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink-3);margin-left:1px}
+.mstat-i.hero{background:var(--card-2)}
+.mstat-i.hero .mstat-v{color:#8a5c00}
+@media (prefers-color-scheme: dark){ .mstat-i.hero .mstat-v{color:var(--amber)} }
+@media (min-width:720px){ .mstat{grid-template-columns:repeat(5,minmax(0,1fr))} }
+/* 노임단가·공제 열 */
+.sheet th.c-ded,.sheet td.c-ded{
+  position:sticky;left:78px;z-index:3;width:64px;min-width:64px;max-width:64px;
+  background:var(--card);border-right:1px solid var(--line-2);padding:0 2px;
+}
+.sheet thead th.c-ded,.sheet tfoot td.c-ded{z-index:5;background:var(--card-2)}
+.sheet td.c-ded{height:34px;font-size:11px;font-weight:800;color:var(--ink-2)}
+.sheet select.wded{
+  width:100%;height:30px;border:0;background:transparent;color:inherit;
+  font:inherit;font-size:10.5px;font-weight:800;text-align:center;text-align-last:center;
+  appearance:none;-webkit-appearance:none;padding:0;
+}
+.sheet select.wded:focus{outline:0;background:rgba(247,200,26,.16);border-radius:6px}
+.sheet th.c-money,.sheet td.c-money{
+  width:72px;min-width:72px;padding:0 5px;text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.sheet th.c-money{font-size:9.5px;line-height:1.15;white-space:normal;padding:3px 4px}
+.sheet td.c-money{height:34px;font-size:11.5px;font-weight:700;color:var(--ink)}
+.sheet td.c-money.net{font-weight:800;font-size:12.5px;background:rgba(247,200,26,.09)}
+.sheet td.c-money .exm{font-size:9.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.03em}
+.sheet td.c-money input.wage{
+  width:100%;height:30px;border:0;border-bottom:1px dashed var(--line-2);background:transparent;
+  color:var(--ink);font:inherit;font-size:11.5px;font-weight:800;text-align:right;padding:0 2px;
+  font-variant-numeric:tabular-nums;border-radius:0;
+}
+.sheet td.c-money input.wage:focus{outline:0;border-bottom-color:var(--amber);background:rgba(247,200,26,.14)}
+.sheet th.cgrp{background:var(--card-2);font-size:9.5px;font-weight:800;color:var(--ink-2);letter-spacing:.02em;white-space:nowrap}
+.sheet tfoot td.c-money{font-size:11px;font-weight:800;color:var(--ink);background:var(--card-2)}
+.sheet tfoot tr.total td{background:var(--card-2);color:var(--ink)}
 .mexport{display:grid;gap:8px}
 a.btn-export{text-decoration:none;color:var(--ink)}
 .btn-export.mxl{background:linear-gradient(180deg,var(--amber-hi),var(--amber));border-color:#d8a800;color:#15171a}
@@ -479,6 +524,36 @@ a.btn-export{text-decoration:none;color:var(--ink)}
   border:0;border-radius:7px;background:transparent;color:var(--ink-3);
   font-size:16px;font-weight:700;line-height:1;cursor:pointer;
 }
+/* ============ 투입인원 · 노임단가 ============ */
+.wlist{display:grid;gap:6px;margin-top:9px}
+.wlist-empty{margin:0;font-size:11.5px;font-weight:700;color:var(--ink-3);line-height:1.5}
+.wrow{
+  display:grid;grid-template-columns:minmax(46px,1fr) 98px 76px 30px;gap:5px;align-items:center;
+  padding:6px;border-radius:11px;border:1px solid var(--line);background:var(--card-2);
+}
+.wrow .wname{font-size:12.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrow .wage{
+  width:100%;height:38px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);
+  color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;text-align:right;padding:0 7px;
+  font-variant-numeric:tabular-nums;
+}
+.wrow .wded{
+  width:100%;height:38px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);
+  color:var(--ink);font:inherit;font-size:11.5px;font-weight:800;text-align:center;text-align-last:center;
+  appearance:none;-webkit-appearance:none;padding:0 2px;
+}
+.wrow .wage:focus,.wrow .wded:focus{outline:2px solid var(--amber);outline-offset:-1px}
+.wrow .wx{
+  width:30px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--ink-3);
+  font-size:17px;font-weight:700;line-height:1;cursor:pointer;padding:0;
+}
+.wrow .wx:active{background:var(--paper-2);color:var(--danger)}
+.wall{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px}
+.wall .btn-mini{min-height:38px;padding:0 10px}
+.wsum{margin:8px 0 0;font-size:11.5px;font-weight:800;color:var(--ink-2);line-height:1.5}
+.wsum b{color:var(--ink)}
+.wsum .wsum-net{color:#8a5c00}
+@media (prefers-color-scheme: dark){ .wsum .wsum-net{color:var(--amber)} }
 /* ============ 보조 버튼 줄 ============ */
 .export-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
 .btn-mini{
@@ -495,7 +570,7 @@ a.btn-export{text-decoration:none;color:var(--ink)}
   animation:fadeIn .16s ease-out;
 }
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.sheet{
+.scrim .sheet{
   width:100%;max-width:520px;max-height:90vh;display:flex;flex-direction:column;
   background:var(--card);border:1px solid var(--line);
   border-radius:20px 20px 0 0;box-shadow:0 -20px 50px -22px rgba(0,0,0,.65);
@@ -567,7 +642,7 @@ a.btn-export{text-decoration:none;color:var(--ink)}
 .set-steps b{color:var(--ink);font-weight:800}
 @media (min-width:600px){
   .scrim{align-items:center;padding:20px}
-  .sheet{max-height:84vh;border-radius:20px;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+  .scrim .sheet{max-height:84vh;border-radius:20px;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
   .sheet-head{padding:15px 18px 12px}
   .sheet-body{padding:16px 18px 4px}
   .sheet-foot{padding:11px 18px 15px}
@@ -709,11 +784,17 @@ a.btn-export{text-decoration:none;color:var(--ink)}
           </div>
 
           <div class="frow">
-            <label class="lab" for="f-nameinput">투입인원 이름<span class="lab-note">선택 · 이름만 넣으면 인원이 맞춰집니다</span></label>
+            <label class="lab" for="f-nameinput">투입인원 · 노임단가<span class="lab-note">이름을 넣으면 단가·공제가 자동으로 채워집니다</span></label>
             <div class="tagbox" id="nameBox">
               <input type="text" id="f-nameinput" class="tag-input" placeholder="이름 입력 (쉼표로 구분)" autocomplete="off" maxlength="120" aria-label="투입인원 이름">
             </div>
             <div class="namequick" id="nameQuick"></div>
+            <div class="wlist" id="wList"></div>
+            <div class="wall">
+              <input type="text" id="f-wageall" class="input num" inputmode="numeric" placeholder="일괄 단가 (예: 250000)" autocomplete="off" aria-label="일괄 노임단가">
+              <button type="button" class="btn-mini" id="wageApplyAll">전원 이 단가</button>
+            </div>
+            <p class="wsum" id="wSum"></p>
             <div class="namesync" id="nameSync" hidden>
               <span id="nameSyncLabel">이름 0명</span>
               <button type="button" id="nameSyncBtn">인원 맞추기</button>
@@ -801,8 +882,9 @@ a.btn-export{text-decoration:none;color:var(--ink)}
         <button type="button" class="mstep" id="mNext" aria-label="다음 달">›</button>
       </div>
       <div class="msites" id="mSites"></div>
+      <div class="mstat" id="mStat"></div>
       <div class="sheetwrap"><table class="sheet" id="mGrid"></table></div>
-      <p class="mnote">출역한 날에 <b>1</b>이 찍힙니다 · 오른쪽 합계는 그 사람의 출역일수</p>
+      <p class="mnote">출역한 날에 <b>1</b>이 찍힙니다 · <b>단가·공제구분</b>은 표에서 바로 고칠 수 있습니다 (공제구분을 누르면 바뀝니다)</p>
       <p class="mnotice" id="mNotice" hidden></p>
       <div class="export-wrap mexport">
         <button type="button" class="btn-export" id="mCsvBtn">
@@ -858,14 +940,16 @@ a.btn-export{text-decoration:none;color:var(--ink)}
  *  하는 일
  *  - doGet  : '투입인원 입력' 시트 2행부터 읽어 JSON 으로 돌려줍니다(시트→앱).
  *             PC 시트에서 직접 넣은 행(id 없음)에는 날짜+현장+공종으로 만든 안정 id 를 붙입니다.
- *  - doPost : 웹앱이 보낸 전체 목록으로 '투입인원 입력' A2:I 만 다시 씁니다(앱→시트).
+ *  - doPost : 웹앱이 보낸 전체 목록으로 '투입인원 입력' A2:J 만 다시 씁니다(앱→시트).
  *             1행 머리글과 '현장별 현황'·'월별 출역표' 시트는 건드리지 않습니다.
- *             H열에 id, I열에 갱신 시각(ms)을 적고, B열 요일은 수식으로 다시 깔아 둡니다.
+ *             H열에 id, I열에 갱신 시각(ms), J열에 인원별 단가·공제(JSON)를 적고,
+ *             B열 요일은 수식으로 다시 깔아 둡니다.
  */
 var SHEET_NAME = "투입인원 입력";  // 기록을 주고받을 시트(없으면 첫 번째 시트)
 var SS_ID = "";                    // 이 코드를 시트에 붙이지 않고 따로 만들었을 때만 스프레드시트 ID
 var ID_COL = 8;                    // H열: 웹앱 id
 var UPD_COL = 9;                   // I열: 갱신 시각(ms)
+var WORKER_COL = 10;               // J열: 인원별 노임단가·공제구분(JSON)
 var EMPTY_ROWS = 60;               // 기록 아래 빈 줄에 요일 수식을 미리 깔아 둘 줄 수
 var WD = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -875,7 +959,7 @@ function doGet(e) {
   var out = [];
   var last = sh.getLastRow();
   if (last >= 2) {
-    var vals = sh.getRange(2, 1, last - 1, 9).getValues();
+    var vals = sh.getRange(2, 1, last - 1, 10).getValues();
     var seen = {};
     for (var i = 0; i < vals.length; i++) {
       var row = vals[i];
@@ -887,6 +971,9 @@ function doGet(e) {
       if (!id) id = "sh" + hash_(date + "|" + site + "|" + task);
       if (seen[id]) { var base = id, n = 2; while (seen[id]) { id = base + "-" + n; n++; } }
       seen[id] = 1;
+      var wk = [];
+      try { wk = JSON.parse(text_(row[WORKER_COL - 1]) || "[]"); } catch (err) { wk = []; }
+      if (Object.prototype.toString.call(wk) !== "[object Array]") wk = [];
       out.push({
         id: id,
         date: date,
@@ -895,6 +982,7 @@ function doGet(e) {
         task: task,
         crew: num_(row[4]),
         names: names_(row[5]),
+        workers: wk,
         note: text_(row[6]),
         updated: ms_(row[UPD_COL - 1])
       });
@@ -915,7 +1003,7 @@ function doPost(e) {
   try {
     var sh = sheet_();
     var last = sh.getLastRow();
-    if (last > 1) sh.getRange(2, 1, last - 1, 9).clearContent();   // A2:I 만 지웁니다
+    if (last > 1) sh.getRange(2, 1, last - 1, 10).clearContent();   // A2:J 만 지웁니다
 
     var rows = [];
     for (var i = 0; i < list.length; i++) {
@@ -924,6 +1012,7 @@ function doPost(e) {
       var site = text_(r.site).trim();
       if (!date || !site) continue;
       var nameLine = Array.isArray(r.names) ? r.names.join(", ") : text_(r.names);
+      var workerJson = Array.isArray(r.workers) && r.workers.length ? JSON.stringify(r.workers) : "";
       rows.push([
         dateValue_(date),
         wdFormula_(rows.length + 2),
@@ -933,11 +1022,13 @@ function doPost(e) {
         nameLine,
         text_(r.note),
         text_(r.id),
-        ms_(r.updated) || Date.now()
+        ms_(r.updated) || Date.now(),
+        workerJson
       ]);
     }
     if (rows.length) {
-      sh.getRange(2, 1, rows.length, 9).setValues(rows);
+      sh.getRange(2, 1, rows.length, 10).setValues(rows);
+      sh.getRange(2, WORKER_COL, rows.length, 1).setNumberFormat("@");
       sh.getRange(2, ID_COL, rows.length, 1).setNumberFormat("@");
       sh.getRange(2, UPD_COL, rows.length, 1).setNumberFormat("0");
     }
@@ -1085,6 +1176,131 @@ function hash_(str) {
   const ICON_PENCIL = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.4-10.4a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="M13.6 6.4l3 3"/></svg>';
   const ICON_TRASH = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.6 7l.8 12.2A1.9 1.9 0 0 0 9.3 21h5.4a1.9 1.9 0 0 0 1.9-1.8L17.4 7"/><path d="M10.2 11v6M13.8 11v6"/></svg>';
 
+  /* ---------------- 노임단가 · 공제 규칙 (2026년, 일용노무비 지급명세서 기준) ---------------- */
+  const DEDUCTS = [
+    { id:'normal',  label:'일반',   note:'4대보험 모두' },
+    { id:'age60',   label:'만60↑',  note:'국민연금 면제' },
+    { id:'age65',   label:'만65↑',  note:'국민연금·고용보험 면제' },
+    { id:'foreign', label:'외국인', note:'고용보험 면제' }
+  ];
+  const DEDUCT_NOTE = { normal:'일반', age60:'만60↑', age65:'만65↑', foreign:'외국인' };
+  const TAX = {
+    free: 150000,          // 하루 15만원까지 비과세
+    income: 0.027,         // 갑근세(소득세) 2.7%
+    resident: 0.1,         // 주민세 = 갑근세의 10%
+    health: 0.03595,       // 건강·요양 3.595%
+    pension: 0.0475,       // 국민연금 4.75%
+    employ: 0.009,         // 고용보험 0.9%
+    pensionMax: 6170000,   // 국민연금 기준 상한
+    pensionFrom: 2200000,  // 이 금액 이상이면 8일 미만이라도 국민연금
+    healthDays: 8,         // 건강·요양·국민연금 8일 이상 기준
+    minTax: 1000            // 갑근세가 1,000원 미만이면 0
+  };
+  function r10(n){ return Math.floor((Number(n) || 0) / 10) * 10; }
+  function numOf(v){
+    const n = Math.round(Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, '')));
+    return isNaN(n) ? 0 : Math.max(0, n);
+  }
+  function fmtWon(n){
+    const v = Math.round(Number(n) || 0);
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtWonShort(n){
+    const v = Math.round(Number(n) || 0);
+    if (!v) return '0';
+    if (v >= 10000 && v % 10000 === 0) return (v / 10000) + '만';
+    return fmtWon(v);
+  }
+  /* 하루 단가 목록과 공제구분으로 한 사람의 한 달치를 계산한다.
+     갑근세는 15만원 초과분에만 과세하므로 하루씩 계산해 더한다. */
+  function calcLabor(dayWages, deduct){
+    const days = dayWages.length;
+    let gross = 0;
+    let taxed = 0;
+    for (let i=0;i<days;i++){
+      const w = Math.max(0, Math.round(Number(dayWages[i]) || 0));
+      gross += w;
+      if (w > TAX.free) taxed += (w - TAX.free) * TAX.income;
+    }
+    const incomeTax = (taxed < TAX.minTax) ? 0 : r10(taxed);
+    const resident = r10(incomeTax * TAX.resident);
+    const health = days < TAX.healthDays ? 0 : r10(gross * TAX.health);
+    let pension = 0, pensionEx = '';
+    if (deduct === 'age60' || deduct === 'age65'){
+      pensionEx = '만60세';
+    }else if (days >= TAX.healthDays || gross >= TAX.pensionFrom){
+      pension = r10(Math.min(gross, TAX.pensionMax) * TAX.pension);
+    }
+    let employ = 0, employEx = '';
+    if (deduct === 'age65') employEx = '65세이상';
+    else if (deduct === 'foreign') employEx = '외국인';
+    else employ = r10(gross * TAX.employ);
+    const total = incomeTax + resident + health + pension + employ;
+    return {
+      days: days, gross: gross,
+      incomeTax: incomeTax, resident: resident, health: health,
+      pension: pension, pensionEx: pensionEx,
+      employ: employ, employEx: employEx,
+      total: total, net: gross - total
+    };
+  }
+
+  /* ---------------- 인력 단가 장부(localStorage) ---------------- */
+  const K_DIR = 'workers:dir';   // { '지향숙': { wage:300000, deduct:'age65', updated:... } }
+  function workerDir(){
+    try{
+      const d = JSON.parse(lsGet(K_DIR) || '{}');
+      return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+    }catch(e){ return {}; }
+  }
+  function dirGet(name){
+    const d = workerDir();
+    return d[name] || null;
+  }
+  function dirSet(name, wage, deduct){
+    if (!name) return;
+    const d = workerDir();
+    const prev = d[name] || {};
+    d[name] = {
+      wage: (wage === undefined || wage === null) ? numOf(prev.wage) : numOf(wage),
+      deduct: deduct || prev.deduct || 'normal',
+      updated: Date.now()
+    };
+    try{ lsSet(K_DIR, JSON.stringify(d)); }catch(e){}
+  }
+  function normDeduct(v){
+    const s = String(v || '').trim();
+    return DEDUCT_NOTE[s] ? s : 'normal';
+  }
+  /* 기록 한 건의 인원별 단가·공제 (예전 기록은 이름만 있어 장부 값으로 채운다) */
+  function workersOf(e){
+    const ns = namesOf(e);
+    const src = e && e.workers;
+    const map = {};
+    if (Object.prototype.toString.call(src) === '[object Array]'){
+      for (let i=0;i<src.length;i++){
+        const w = src[i];
+        if (!w || typeof w === 'string') continue;
+        const n = cleanName(w.name);
+        if (!n) continue;
+        map[n] = { wage: numOf(w.wage), deduct: normDeduct(w.deduct) };
+      }
+    }
+    const dir = workerDir();
+    const out = [];
+    for (let i=0;i<ns.length;i++){
+      const n = ns[i];
+      const m = map[n];
+      const d = dir[n];
+      out.push({
+        name: n,
+        wage: m ? m.wage : (d ? numOf(d.wage) : 0),
+        deduct: m ? m.deduct : (d ? normDeduct(d.deduct) : 'normal')
+      });
+    }
+    return out;
+  }
+
   /* ---------------- state ---------------- */
   let entries = [];
   let sites = [];
@@ -1093,7 +1309,7 @@ function hash_(str) {
   let selectedTask = '';
   let filter = { mode:'today', date:null };
   let pendingDelete = null;
-  let entryNames = [];
+  let entryWorkers = [];     // [{ name, wage, deduct }] — 이 기록의 인원별 단가·공제
   let crewTouched = false;
   let sampleAsked = false;
   let toastTimer = null;
@@ -1128,6 +1344,10 @@ function hash_(str) {
     el.nameBox = document.getElementById('nameBox');
     el.nameInput = document.getElementById('f-nameinput');
     el.nameQuick = document.getElementById('nameQuick');
+    el.wList = document.getElementById('wList');
+    el.fWageAll = document.getElementById('f-wageall');
+    el.wageApplyAll = document.getElementById('wageApplyAll');
+    el.wSum = document.getElementById('wSum');
     el.nameSync = document.getElementById('nameSync');
     el.nameSyncLabel = document.getElementById('nameSyncLabel');
     el.nameSyncBtn = document.getElementById('nameSyncBtn');
@@ -1156,6 +1376,7 @@ function hash_(str) {
     el.mNext = document.getElementById('mNext');
     el.mSel = document.getElementById('mSel');
     el.mSites = document.getElementById('mSites');
+    el.mStat = document.getElementById('mStat');
     el.mGrid = document.getElementById('mGrid');
     el.mNotice = document.getElementById('mNotice');
     el.mCsvBtn = document.getElementById('mCsvBtn');
@@ -1179,6 +1400,15 @@ function hash_(str) {
     if (Object.prototype.toString.call(src) === '[object Array]'){
       for (let i=0;i<src.length;i++){
         const n = cleanName(src[i]);
+        if (n && out.indexOf(n) < 0) out.push(n);
+      }
+    }
+    // 예전/외부 형식: names 없이 workers 만 있는 기록도 이름으로 인정한다
+    const wsrc = e && e.workers;
+    if (!out.length && Object.prototype.toString.call(wsrc) === '[object Array]'){
+      for (let i=0;i<wsrc.length;i++){
+        const it = wsrc[i];
+        const n = cleanName(typeof it === 'string' ? it : (it && it.name));
         if (n && out.indexOf(n) < 0) out.push(n);
       }
     }
@@ -1361,32 +1591,66 @@ function hash_(str) {
     el.taskChips.innerHTML = html;
   }
 
-  /* ---------------- render: name tags ---------------- */
-  function renderTags(){
-    const box = el.nameBox;
-    const old = box.querySelectorAll('.tag');
-    for (let i=0;i<old.length;i++){ old[i].parentNode.removeChild(old[i]); }
-    const frag = document.createDocumentFragment();
-    for (let i=0;i<entryNames.length;i++){
-      const n = entryNames[i];
-      const sp = document.createElement('span');
-      sp.className = 'tag';
-      sp.innerHTML = '<b>' + esc(n) + '</b><button type="button" class="tag-x" data-name="' + esc(n) + '" aria-label="' + esc(n) + ' 빼기">×</button>';
-      frag.appendChild(sp);
+  /* ---------------- render: 인원 · 단가 ---------------- */
+  function wIndex(name){ for (let i=0;i<entryWorkers.length;i++){ if (entryWorkers[i].name === name) return i; } return -1; }
+  function wNames(){ return entryWorkers.map(function(w){ return w.name; }); }
+  function deductOptions(sel){
+    let h = '';
+    for (let i=0;i<DEDUCTS.length;i++){
+      h += '<option value="' + DEDUCTS[i].id + '"' + (DEDUCTS[i].id === sel ? ' selected' : '') + '>' + DEDUCTS[i].label + '</option>';
     }
-    box.insertBefore(frag, el.nameInput);
-    el.nameInput.placeholder = entryNames.length ? '이름 추가' : '이름 입력 (쉼표로 구분)';
+    return h;
   }
+  function renderTags(){
+    if (!el.wList) return;
+    if (!entryWorkers.length){
+      el.wList.innerHTML = '<p class="wlist-empty">이름을 넣으면 여기에 사람별 <b>노임단가</b>·<b>공제구분</b> 칸이 생깁니다. 이름 없이 인원만 적어도 기록은 저장됩니다.</p>';
+    }else{
+      let html = '';
+      for (let i=0;i<entryWorkers.length;i++){
+        const w = entryWorkers[i];
+        const n = esc(w.name);
+        html += '<div class="wrow" data-wname="' + n + '">' +
+          '<span class="wname">' + n + '</span>' +
+          '<input class="wage num" type="text" inputmode="numeric" autocomplete="off" value="' + (w.wage ? fmtWon(w.wage) : '') + '" placeholder="단가" data-wage="' + n + '" aria-label="' + n + ' 노임단가">' +
+          '<select class="wded" data-wded="' + n + '" aria-label="' + n + ' 공제구분">' + deductOptions(w.deduct) + '</select>' +
+          '<button type="button" class="wx" data-wdel="' + n + '" aria-label="' + n + ' 빼기">×</button>' +
+        '</div>';
+      }
+      el.wList.innerHTML = html;
+    }
+    el.nameInput.placeholder = entryWorkers.length ? '이름 추가' : '이름 입력 (쉼표로 구분)';
+    renderWSum();
+  }
+  function renderWSum(){
+    if (!el.wSum) return;
+    if (!entryWorkers.length){ el.wSum.innerHTML = ''; return; }
+    let gross = 0;
+    let noWage = 0;
+    for (let i=0;i<entryWorkers.length;i++){
+      const w = entryWorkers[i].wage;
+      if (w > 0) gross += w; else noWage++;
+    }
+    let html = entryWorkers.length + '명 · 하루 노무비 <b>' + fmtWon(gross) + '원</b>';
+    if (noWage) html += ' · 단가 미입력 <b>' + noWage + '명</b>';
+    el.wSum.innerHTML = html;
+  }
+  /* 최근 인원과 그 사람의 최근 단가·공제 */
   function recentNames(limit){
     const cnt = {};
     const last = {};
+    const info = {};
     for (let i=0;i<entries.length;i++){
       const e = entries[i];
-      const ns = namesOf(e);
+      const ws = workersOf(e);
       const stamp = Math.max(Number(e.updated) || 0, Number(e.created) || 0);
-      for (let j=0;j<ns.length;j++){
-        cnt[ns[j]] = (cnt[ns[j]] || 0) + 1;
-        if (!last[ns[j]] || stamp > last[ns[j]]) last[ns[j]] = stamp;
+      for (let j=0;j<ws.length;j++){
+        const w = ws[j];
+        cnt[w.name] = (cnt[w.name] || 0) + 1;
+        if (!last[w.name] || stamp > last[w.name]){
+          last[w.name] = stamp;
+          info[w.name] = { wage: w.wage, deduct: w.deduct };
+        }
       }
     }
     const arr = Object.keys(cnt);
@@ -1395,20 +1659,30 @@ function hash_(str) {
       if (last[a] !== last[b]) return (last[b] || 0) - (last[a] || 0);
       return a.localeCompare(b, 'ko');
     });
-    return arr.slice(0, limit || 10);
+    return arr.slice(0, limit || 10).map(function(n){
+      const d = dirGet(n);
+      const i = info[n] || {};
+      return {
+        name: n,
+        wage: (i.wage > 0) ? i.wage : (d ? numOf(d.wage) : 0),
+        deduct: i.deduct || (d ? normDeduct(d.deduct) : 'normal')
+      };
+    });
   }
   function renderNameQuick(){
     const list = recentNames(10);
     if (!list.length){ el.nameQuick.innerHTML = ''; return; }
     let html = '<span class="nq-lab">최근 이름</span>';
     for (let i=0;i<list.length;i++){
-      const on = entryNames.indexOf(list[i]) >= 0;
-      html += '<button type="button" class="nmchip" data-name="' + esc(list[i]) + '" aria-pressed="' + (on ? 'true':'false') + '">' + esc(list[i]) + '</button>';
+      const it = list[i];
+      const on = wIndex(it.name) >= 0;
+      html += '<button type="button" class="nmchip" data-name="' + esc(it.name) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(it.name) +
+        (it.wage ? '<i>' + fmtWonShort(it.wage) + '</i>' : '') + '</button>';
     }
     el.nameQuick.innerHTML = html;
   }
   function renderNameSync(){
-    const n = entryNames.length;
+    const n = entryWorkers.length;
     const c = parseInt(el.fCrew.value, 10);
     if (n > 0 && n !== c){
       el.nameSyncLabel.textContent = '이름 ' + n + '명 · 인원 ' + (isNaN(c) ? 0 : c) + '명';
@@ -1419,7 +1693,7 @@ function hash_(str) {
     }
   }
   function afterNamesChanged(){
-    if (!crewTouched) setCrew(entryNames.length > 0 ? entryNames.length : 1);
+    if (!crewTouched) setCrew(entryWorkers.length > 0 ? entryWorkers.length : 1);
     renderTags();
     renderNameQuick();
     renderNameSync();
@@ -1427,21 +1701,32 @@ function hash_(str) {
   function addName(raw){
     const list = parseNames(raw);
     let added = 0;
+    const allWage = numOf(el.fWageAll ? el.fWageAll.value : '');
     for (let i=0;i<list.length;i++){
       const n = list[i];
-      if (!n || entryNames.indexOf(n) >= 0) continue;
-      if (entryNames.length >= NAME_LIMIT) break;
-      entryNames.push(n);
+      if (!n || wIndex(n) >= 0) continue;
+      if (entryWorkers.length >= NAME_LIMIT) break;
+      const d = dirGet(n);
+      entryWorkers.push({
+        name: n,
+        wage: d ? numOf(d.wage) : allWage,
+        deduct: d ? normDeduct(d.deduct) : 'normal'
+      });
       added++;
     }
     if (added) afterNamesChanged();
     return added;
   }
   function removeName(name){
-    const i = entryNames.indexOf(name);
+    const i = wIndex(name);
     if (i < 0) return;
-    entryNames.splice(i, 1);
+    entryWorkers.splice(i, 1);
     afterNamesChanged();
+  }
+  function setWorker(name, patch){
+    const i = wIndex(name);
+    if (i < 0) return;
+    entryWorkers[i] = Object.assign({}, entryWorkers[i], patch);
   }
   function commitNameInput(){
     const v = el.nameInput.value;
@@ -1519,11 +1804,14 @@ function hash_(str) {
 
   /* ---------------- render: log ---------------- */
   function namesHtml(e){
-    const ns = namesOf(e);
-    if (!ns.length) return '';
-    const rest = crewOf(e) - ns.length;
+    const ws = workersOf(e);
+    if (!ws.length) return '';
+    const rest = crewOf(e) - ws.length;
     let html = '<div class="rec-names">';
-    for (let i=0;i<ns.length;i++){ html += '<span class="nm">' + esc(ns[i]) + '</span>'; }
+    for (let i=0;i<ws.length;i++){
+      const w = ws[i];
+      html += '<span class="nm">' + esc(w.name) + (w.wage ? '<i>' + fmtWonShort(w.wage) + '</i>' : '') + '</span>';
+    }
     if (rest > 0) html += '<span class="nm nm-rest">외 ' + rest + '명</span>';
     return html + '</div>';
   }
@@ -1655,22 +1943,92 @@ function hash_(str) {
     let noNameRec = 0;
     for (let i=0;i<list.length;i++){
       const e = list[i];
-      const ns = namesOf(e);
+      const ws = workersOf(e);
       const d = parseInt(String(e.date).slice(8,10), 10);
-      if (!ns.length && crewOf(e) > 0){ noNameRec++; noNameCrew += crewOf(e); }
-      for (let j=0;j<ns.length;j++){
-        const n = ns[j];
-        if (!byName[n]){ byName[n] = { name:n, days:{}, count:0 }; order.push(n); }
-        if (!byName[n].days[d]){ byName[n].days[d] = 1; byName[n].count++; }
+      if (!ws.length && crewOf(e) > 0){ noNameRec++; noNameCrew += crewOf(e); }
+      for (let j=0;j<ws.length;j++){
+        const w = ws[j];
+        let r = byName[w.name];
+        if (!r){
+          r = byName[w.name] = { name:w.name, days:{}, dedCnt:{}, wages:{}, count:0 };
+          order.push(w.name);
+        }
+        if (r.days[d] === undefined){ r.days[d] = w.wage; r.count++; }
+        else if (w.wage > r.days[d]){ r.days[d] = w.wage; }   // 같은 날 중복은 큰 단가 하나
+        r.dedCnt[w.deduct] = (r.dedCnt[w.deduct] || 0) + 1;
+        if (w.wage > 0) r.wages[w.wage] = (r.wages[w.wage] || 0) + 1;
       }
     }
     const rows = [];
-    for (let i=0;i<order.length;i++){ rows.push(byName[order[i]]); }
-    rows.sort(function(a,b){
-      if (a.count !== b.count) return b.count - a.count;
-      return a.name.localeCompare(b.name, 'ko');
-    });
-    return { rows:rows, noNameCrew:noNameCrew, noNameRec:noNameRec };
+    let noWage = 0;
+    for (let i=0;i<order.length;i++){
+      const r = byName[order[i]];
+      let deduct = 'normal', bestD = -1;
+      for (const k in r.dedCnt){ if (r.dedCnt[k] > bestD){ bestD = r.dedCnt[k]; deduct = k; } }
+      let wage = 0, bestW = -1;
+      for (const k in r.wages){
+        if (r.wages[k] > bestW){ bestW = r.wages[k]; wage = Number(k); }
+      }
+      r.deduct = normDeduct(deduct);
+      r.wage = wage;
+      r.mixed = Object.keys(r.wages).length > 1;
+      const dayWages = [];
+      for (const dk in r.days){ dayWages.push(r.days[dk]); }
+      r.calc = calcLabor(dayWages, r.deduct);
+      if (!(wage > 0)) noWage++;
+      rows.push(r);
+    }
+    rows.sort(function(a,b){ return a.name.localeCompare(b.name, 'ko'); });
+    return { rows:rows, noNameCrew:noNameCrew, noNameRec:noNameRec, noWage:noWage };
+  }
+
+  /* 표에서 단가·공제구분을 고치면 이 달 그 사람의 모든 기록과 인력 단가 장부에 반영한다 */
+  function setWorkerMonth(name, patch){
+    let touched = 0;
+    for (let i=0;i<entries.length;i++){
+      const e = entries[i];
+      if (String(e.date || '').slice(0,7) !== monthSel) continue;
+      const ws = workersOf(e);
+      let hit = false;
+      const nw = [];
+      for (let j=0;j<ws.length;j++){
+        const w = ws[j];
+        if (w.name === name){
+          hit = true;
+          const wage = (patch.wage === undefined) ? w.wage : numOf(patch.wage);
+          const deduct = patch.deduct ? patch.deduct : w.deduct;
+          nw.push({ name:w.name, wage:wage, deduct:deduct });
+        }else{
+          nw.push({ name:w.name, wage:w.wage, deduct:w.deduct });
+        }
+      }
+      if (!hit) continue;
+      let same = true;
+      for (let j=0;j<nw.length;j++){
+        if (nw[j].wage !== ws[j].wage || nw[j].deduct !== ws[j].deduct){ same = false; break; }
+      }
+      if (same) continue;
+      const next = Object.assign({}, e, {
+        names: nw.map(function(w){ return w.name; }),
+        workers: nw,
+        updated: Date.now()
+      });
+      delete next.sample;
+      saveEntry(next);
+      touched++;
+    }
+    const prev = dirGet(name) || {};
+    dirSet(name, (patch.wage === undefined ? prev.wage : patch.wage), (patch.deduct || prev.deduct));
+    if (touched) readAll();
+    return touched;
+  }
+
+  function mstatHtml(s){
+    return '<div class="mstat-i"><span class="mstat-l">총 인원</span><span class="mstat-v num">' + s.people + '<i>명</i></span></div>' +
+      '<div class="mstat-i"><span class="mstat-l">총 공수</span><span class="mstat-v num">' + s.days + '<i>공수</i></span></div>' +
+      '<div class="mstat-i"><span class="mstat-l">노무비 총액</span><span class="mstat-v num">' + fmtWon(s.gross) + '<i>원</i></span></div>' +
+      '<div class="mstat-i"><span class="mstat-l">공제 합계</span><span class="mstat-v num">' + fmtWon(s.ded) + '<i>원</i></span></div>' +
+      '<div class="mstat-i hero"><span class="mstat-l">차감지급액 합계</span><span class="mstat-v num">' + fmtWon(s.net) + '<i>원</i></span></div>';
   }
 
   function renderMonthly(){
@@ -1694,7 +2052,7 @@ function hash_(str) {
 
     const sl = monthSites();
     if (monthSite !== '*' && sl.indexOf(monthSite) < 0) monthSite = '*';
-    let chips = '<button type="button" class="fchip" data-msite="*" aria-pressed="' + (monthSite === '*' ? 'true' : 'false') + '">전체</button>';
+    let chips = '<button type="button" class="fchip" data-msite="*" aria-pressed="' + (monthSite === '*' ? 'true' : 'false') + '">전체 현장</button>';
     for (let i=0;i<sl.length;i++){
       const s = sl[i];
       chips += '<button type="button" class="fchip" data-msite="' + esc(s) + '" aria-pressed="' + (monthSite === s ? 'true' : 'false') + '"><i class="dot" style="--c:' + siteColor(s) + '"></i>' + esc(s) + '</button>';
@@ -1703,88 +2061,165 @@ function hash_(str) {
 
     const data = monthData();
     const dim = daysInMonth(monthSel);
-    let totalDays = 0;
-    for (let i=0;i<data.rows.length;i++){ totalDays += data.rows[i].count; }
+    const sum = { people:0, days:0, gross:0, ded:0, net:0, incomeTax:0, resident:0, health:0, pension:0, employ:0 };
+    for (let i=0;i<data.rows.length;i++){
+      const c = data.rows[i].calc;
+      sum.people++;
+      sum.days += c.days;
+      sum.gross += c.gross;
+      sum.ded += c.total;
+      sum.net += c.net;
+      sum.incomeTax += c.incomeTax;
+      sum.resident += c.resident;
+      sum.health += c.health;
+      sum.pension += c.pension;
+      sum.employ += c.employ;
+    }
+    if (el.mStat) el.mStat.innerHTML = mstatHtml(sum);
 
-    el.mMeta.textContent = data.rows.length ? (data.rows.length + '명 · ' + totalDays + '명일') : '기록 없음';
+    el.mMeta.textContent = data.rows.length
+      ? (data.rows.length + '명 · 공수 ' + sum.days + ' · 실지급 ' + fmtWon(sum.net) + '원')
+      : '기록 없음';
     if (el.tabMonthCnt) el.tabMonthCnt.textContent = data.rows.length ? data.rows.length + '명' : '';
 
+    const notes = [];
     if (data.noNameRec){
-      el.mNotice.hidden = false;
-      el.mNotice.textContent = '이름 없이 인원만 적힌 기록 ' + data.noNameRec + '건(연인원 ' + data.noNameCrew + '명)은 성명을 알 수 없어 표에 없습니다. 기록에 이름을 넣으면 여기에 채워집니다.';
-    } else {
-      el.mNotice.hidden = true;
+      notes.push('이름 없이 인원만 적힌 기록 ' + data.noNameRec + '건(연인원 ' + data.noNameCrew + '명)은 성명을 알 수 없어 표에 없습니다. 기록에 이름을 넣으면 여기에 채워집니다.');
     }
+    if (data.noWage){
+      notes.push('단가가 0원인 사람 ' + data.noWage + '명은 노무비·공제가 0으로 나옵니다. 표의 노임단가 칸을 눌러 넣어 주세요.');
+    }
+    if (notes.length){ el.mNotice.hidden = false; el.mNotice.textContent = notes.join(' '); }
+    else { el.mNotice.hidden = true; }
 
     if (!data.rows.length){
-      el.mGrid.innerHTML = '<tbody><tr><td class="empty" colspan="' + (dim + 2) + '">' + monthSel.replace('-','.') + ' 출역 기록이 없습니다.<small>일일 기록 탭에서 이름과 함께 기록을 넣으면 이 표에 자동으로 채워집니다.</small></td></tr></tbody>';
+      el.mGrid.innerHTML = '<tbody><tr><td class="empty" colspan="' + (dim + 13) + '">' + monthSel.replace('-','.') + ' 출역 기록이 없습니다.<small>일일 기록 탭에서 이름과 함께 기록을 넣으면 이 표에 자동으로 채워집니다.</small></td></tr></tbody>';
       el.mCsvMeta.textContent = '기록 없음';
       return;
     }
 
     const y = Number(monthSel.slice(0,4));
     const mo = Number(monthSel.slice(5,7));
+    const dayCls = function(d){
+      const wd = new Date(y, mo - 1, d).getDay();
+      return 'd' + (wd === 0 ? ' sun' : (wd === 6 ? ' sat' : '')) + (isoOfDay(monthSel, d) === TODAY_ISO ? ' tod' : '');
+    };
+    const money = function(v, cls){
+      return '<td class="c-money num' + (cls ? ' ' + cls : '') + '">' + fmtWon(v) + '</td>';
+    };
+    const moneyEx = function(v, ex, cls){
+      return '<td class="c-money num' + (cls ? ' ' + cls : '') + '">' + (ex ? '<span class="exm">' + ex + '</span>' : fmtWon(v)) + '</td>';
+    };
 
-    let head = '<thead><tr><th class="c-name" scope="col">성명</th>';
+    let head = '<thead><tr>' +
+      '<th class="c-name" rowspan="2" scope="col">성명</th>' +
+      '<th class="c-ded" rowspan="2" scope="col">공제<br>구분</th>' +
+      '<th class="cgrp" colspan="' + dim + '" scope="col">출 력 일 자</th>' +
+      '<th class="cgrp" colspan="4" scope="col">근로 내역</th>' +
+      '<th class="cgrp" colspan="6" scope="col">공제 내역</th>' +
+      '<th class="c-money" rowspan="2" scope="col">차감<br>지급액</th>' +
+      '</tr><tr>';
     for (let d=1; d<=dim; d++){
       const wd = new Date(y, mo - 1, d).getDay();
-      const cls = 'd' + (wd === 0 ? ' sun' : (wd === 6 ? ' sat' : '')) + (isoOfDay(monthSel, d) === TODAY_ISO ? ' tod' : '');
-      head += '<th class="' + cls + '" scope="col"><b>' + d + '</b><i>' + WD[wd] + '</i></th>';
+      head += '<th class="' + dayCls(d) + '" scope="col"><b>' + d + '</b><i>' + WD[wd] + '</i></th>';
     }
-    head += '<th class="c-sum" scope="col">출역<br>일수</th></tr></thead>';
+    head += '<th class="c-money" scope="col">출력<br>일수</th>' +
+      '<th class="c-money" scope="col">공수</th>' +
+      '<th class="c-money" scope="col">노임<br>단가</th>' +
+      '<th class="c-money" scope="col">노무비<br>총액</th>' +
+      '<th class="c-money" scope="col">갑근세</th>' +
+      '<th class="c-money" scope="col">주민세</th>' +
+      '<th class="c-money" scope="col">건강<br>요양</th>' +
+      '<th class="c-money" scope="col">국민<br>연금</th>' +
+      '<th class="c-money" scope="col">고용<br>보험</th>' +
+      '<th class="c-money" scope="col">공제<br>계</th>' +
+      '</tr></thead>';
 
     const dayTotal = {};
     for (let d=1; d<=dim; d++){ dayTotal[d] = 0; }
     let body = '<tbody>';
     for (let i=0;i<data.rows.length;i++){
       const r = data.rows[i];
-      body += '<tr><td class="c-name">' + esc(r.name) + '</td>';
+      const c = r.calc;
+      const n = esc(r.name);
+      body += '<tr data-mname="' + n + '"><td class="c-name">' + n + '</td>';
+      body += '<td class="c-ded"><select class="wded" data-mded="' + n + '" aria-label="' + n + ' 공제구분">' + deductOptions(r.deduct) + '</select></td>';
       for (let d=1; d<=dim; d++){
-        const wd = new Date(y, mo - 1, d).getDay();
-        const cls = 'd' + (wd === 0 ? ' sun' : (wd === 6 ? ' sat' : '')) + (isoOfDay(monthSel, d) === TODAY_ISO ? ' tod' : '');
-        if (r.days[d]){
+        if (r.days[d] !== undefined){
           dayTotal[d]++;
-          body += '<td class="' + cls + ' has"><b>1</b></td>';
+          body += '<td class="' + dayCls(d) + ' has"><b>1</b></td>';
         }else{
-          body += '<td class="' + cls + '"></td>';
+          body += '<td class="' + dayCls(d) + '"></td>';
         }
       }
-      body += '<td class="c-sum num">' + r.count + '</td></tr>';
+      body += '<td class="c-money num">' + c.days + '</td>';
+      body += '<td class="c-money num">' + c.days + '</td>';
+      body += '<td class="c-money"><input class="wage num" type="text" inputmode="numeric" autocomplete="off" data-mwage="' + n + '" value="' + (r.wage > 0 ? fmtWon(r.wage) : '') + '" placeholder="단가" aria-label="' + n + ' 노임단가"></td>';
+      body += money(c.gross);
+      body += money(c.incomeTax);
+      body += money(c.resident);
+      body += money(c.health);
+      body += moneyEx(c.pension, c.pensionEx);
+      body += moneyEx(c.employ, c.employEx);
+      body += money(c.total);
+      body += money(c.net, 'net');
+      body += '</tr>';
     }
     body += '</tbody>';
 
-    let foot = '<tfoot><tr><td class="c-name">일계</td>';
+    let foot = '<tfoot><tr class="total"><td class="c-name">TOTAL</td><td class="c-ded"></td>';
     for (let d=1; d<=dim; d++){ foot += '<td class="num">' + (dayTotal[d] || '') + '</td>'; }
-    foot += '<td class="c-sum num">' + totalDays + '</td></tr></tfoot>';
+    foot += '<td class="c-money num">' + sum.days + '</td>';
+    foot += '<td class="c-money num">' + sum.days + '</td>';
+    foot += '<td class="c-money"></td>';
+    foot += '<td class="c-money num">' + fmtWon(sum.gross) + '</td>';
+    foot += '<td class="c-money num">' + fmtWon(sum.incomeTax) + '</td>';
+    foot += '<td class="c-money num">' + fmtWon(sum.resident) + '</td>';
+    foot += '<td class="c-money num">' + fmtWon(sum.health) + '</td>';
+    foot += '<td class="c-money num">' + fmtWon(sum.pension) + '</td>';
+    foot += '<td class="c-money num">' + fmtWon(sum.employ) + '</td>';
+    foot += '<td class="c-money num">' + fmtWon(sum.ded) + '</td>';
+    foot += '<td class="c-money num net">' + fmtWon(sum.net) + '</td>';
+    foot += '</tr></tfoot>';
 
     el.mGrid.innerHTML = head + body + foot;
-    el.mCsvMeta.textContent = data.rows.length + '명 · ' + totalDays + '명일';
+    el.mCsvMeta.textContent = data.rows.length + '명 · 공수 ' + sum.days;
   }
 
   function exportMonthCsv(){
     const data = monthData();
     const dim = daysInMonth(monthSel);
     const rows = [];
-    const head = ['성명'];
+    const head = ['성명','공제구분'];
     for (let d=1; d<=dim; d++){ head.push(String(d)); }
-    head.push('출역일수');
+    head.push('출력일수','공수','노임단가','노무비총액','갑근세','주민세','건강·요양','국민연금','고용보험','공제계','차감지급액');
     rows.push(head);
+    const sum = { days:0, gross:0, incomeTax:0, resident:0, health:0, pension:0, employ:0, total:0, net:0 };
     for (let i=0;i<data.rows.length;i++){
       const r = data.rows[i];
-      const line = [r.name];
-      for (let d=1; d<=dim; d++){ line.push(r.days[d] ? '1' : ''); }
-      line.push(String(r.count));
+      const c = r.calc;
+      const line = [r.name, DEDUCT_NOTE[r.deduct] || '일반'];
+      for (let d=1; d<=dim; d++){ line.push(r.days[d] !== undefined ? '1' : ''); }
+      line.push(String(c.days), String(c.days), String(r.wage || 0), String(c.gross));
+      line.push(String(c.incomeTax), String(c.resident), String(c.health));
+      line.push(c.pensionEx ? c.pensionEx : String(c.pension));
+      line.push(c.employEx ? c.employEx : String(c.employ));
+      line.push(String(c.total), String(c.net));
       rows.push(line);
+      sum.days += c.days; sum.gross += c.gross; sum.incomeTax += c.incomeTax;
+      sum.resident += c.resident; sum.health += c.health;
+      sum.pension += c.pension; sum.employ += c.employ;
+      sum.total += c.total; sum.net += c.net;
     }
-    const tot = ['일계'];
-    let sum = 0;
+    const tot = ['TOTAL',''];
     for (let d=1; d<=dim; d++){
       let n = 0;
-      for (let i=0;i<data.rows.length;i++){ if (data.rows[i].days[d]) n++; }
-      tot.push(String(n));
-      sum += n;
+      for (let i=0;i<data.rows.length;i++){ if (data.rows[i].days[d] !== undefined) n++; }
+      tot.push(String(n || ''));
     }
-    tot.push(String(sum));
+    tot.push(String(sum.days), String(sum.days), '', String(sum.gross));
+    tot.push(String(sum.incomeTax), String(sum.resident), String(sum.health), String(sum.pension), String(sum.employ));
+    tot.push(String(sum.total), String(sum.net));
     rows.push(tot);
 
     let text = '\uFEFF';
@@ -1799,7 +2234,7 @@ function hash_(str) {
     }
     const a = document.createElement('a');
     a.href = url;
-    a.download = '출역표_' + monthSel + (monthSite === '*' ? '' : '_' + monthSite) + '.csv';
+    a.download = '일용노무비_' + monthSel + (monthSite === '*' ? '' : '_' + monthSite) + '.csv';
     a.style.display = 'none';
     document.body.appendChild(a);
     a.click();
@@ -1807,7 +2242,7 @@ function hash_(str) {
       if (a.parentNode) a.parentNode.removeChild(a);
       try{ URL.revokeObjectURL(url); }catch(err){}
     }, 5000);
-    toast('출역표 ' + data.rows.length + '명을 CSV로 만들었습니다 · 공유 시트에서 저장하세요');
+    toast('일용노무비 ' + data.rows.length + '명을 CSV로 만들었습니다 · 엑셀에서 열어 저장하세요');
   }
 
   /* ---------------- 보기 전환 ---------------- */
@@ -1849,9 +2284,10 @@ function hash_(str) {
     selectedTask = '';
     el.fDetail.value = '';
     el.fNote.value = '';
-    entryNames = [];
+    entryWorkers = [];
     crewTouched = false;
     el.nameInput.value = '';
+    if (el.fWageAll) el.fWageAll.value = '';
     setCrew(1);
     el.siteErr.hidden = true;
     el.crewErr.hidden = true;
@@ -1883,7 +2319,7 @@ function hash_(str) {
     }
     setCrew(crewOf(e) || 1);
     el.fNote.value = e.note || '';
-    entryNames = namesOf(e);
+    entryWorkers = workersOf(e);
     crewTouched = true;
     el.nameInput.value = '';
     el.siteErr.hidden = true;
@@ -1914,17 +2350,19 @@ function hash_(str) {
     const detail = el.fDetail.value.trim();
     const task = [selectedTask, detail].filter(Boolean).join(' · ');
     const note = el.fNote.value.trim();
-    const nm = entryNames.slice();
+    const nm = wNames();
+    const ws = entryWorkers.map(function(w){ return { name:w.name, wage:numOf(w.wage), deduct:normDeduct(w.deduct) }; });
 
     let ok = true;
     if (!selectedSite){ el.siteErr.hidden = false; ok = false; } else { el.siteErr.hidden = true; }
     if (!(crew >= 1)){ el.crewErr.hidden = false; ok = false; } else { el.crewErr.hidden = true; }
     if (!ok) return;
+    for (let i=0;i<ws.length;i++){ dirSet(ws[i].name, ws[i].wage, ws[i].deduct); }
 
     if (editingId){
       const cur = entries.filter(function(x){ return x.id === editingId; })[0];
       if (cur){
-        const next = Object.assign({}, cur, { date:date, site:selectedSite, task:task, crew:crew, note:note, names:nm, updated:Date.now() });
+        const next = Object.assign({}, cur, { date:date, site:selectedSite, task:task, crew:crew, note:note, names:nm, workers:ws, updated:Date.now() });
         delete next.sample;
         saveEntry(next);
         readAll();
@@ -1939,7 +2377,7 @@ function hash_(str) {
     }
 
     const entry = {
-      id: newId(), date:date, site:selectedSite, task:task, crew:crew, note:note, names:nm,
+      id: newId(), date:date, site:selectedSite, task:task, crew:crew, note:note, names:nm, workers:ws,
       sample:false, created: Date.now()
     };
     saveEntry(entry);
@@ -1948,7 +2386,7 @@ function hash_(str) {
     el.fDetail.value = '';
     selectedTask = '';
     el.fNote.value = '';
-    entryNames = [];
+    entryWorkers = [];
     crewTouched = false;
     el.nameInput.value = '';
     setCrew(1);
@@ -1976,10 +2414,14 @@ function hash_(str) {
   }
   function exportCsv(){
     const list = filtered().slice().sort(cmpEntry);
-    const rows = [['작업일자','요일','현장명','공종/작업내용','작업인원(명)','투입인원 명단','비고']];
+    const rows = [['작업일자','요일','현장명','공종/작업내용','작업인원(명)','투입인원 명단','비고','인원별 노임단가·공제']];
     for (let i=0;i<list.length;i++){
       const e = list[i];
-      rows.push([e.date, uniqDays(e.date), e.site, e.task || '', String(crewOf(e)), namesOf(e).join(', '), e.note || '']);
+      const ws = workersOf(e);
+      const wtext = ws.map(function(w){
+        return w.name + (w.wage ? ' ' + w.wage : '') + (w.deduct !== 'normal' ? ' ' + DEDUCT_NOTE[w.deduct] : '');
+      }).join(' / ');
+      rows.push([e.date, uniqDays(e.date), e.site, e.task || '', String(crewOf(e)), namesOf(e).join(', '), e.note || '', wtext]);
     }
     let text = '\uFEFF';
     for (let i=0;i<rows.length;i++){
@@ -2055,9 +2497,9 @@ function hash_(str) {
         commitNameInput();
         return;
       }
-      if (ev.key === 'Backspace' && !el.nameInput.value && entryNames.length){
+      if (ev.key === 'Backspace' && !el.nameInput.value && entryWorkers.length){
         ev.preventDefault();
-        removeName(entryNames[entryNames.length - 1]);
+        removeName(entryWorkers[entryWorkers.length - 1].name);
       }
     });
     el.nameInput.addEventListener('blur', function(){
@@ -2067,12 +2509,52 @@ function hash_(str) {
       const c = ev.target.closest('[data-name]');
       if (!c) return;
       const n = c.getAttribute('data-name');
-      if (entryNames.indexOf(n) >= 0) removeName(n); else addName(n);
+      if (wIndex(n) >= 0) removeName(n); else addName(n);
     });
     el.nameSyncBtn.addEventListener('click', function(){
       crewTouched = false;
-      setCrew(entryNames.length > 0 ? entryNames.length : 1);
+      setCrew(entryWorkers.length > 0 ? entryWorkers.length : 1);
       renderNameSync();
+    });
+
+    /* 인원별 단가·공제 칸 */
+    el.wList.addEventListener('input', function(ev){
+      const inp = ev.target.closest('[data-wage]');
+      if (!inp) return;
+      const digits = inp.value.replace(/[^0-9]/g, '').slice(0, 9);
+      if (inp.value !== digits) inp.value = digits;
+      setWorker(inp.getAttribute('data-wage'), { wage: digits ? Number(digits) : 0 });
+      renderWSum();
+    });
+    el.wList.addEventListener('blur', function(ev){
+      const inp = ev.target.closest('[data-wage]');
+      if (!inp) return;
+      const v = numOf(inp.value);
+      inp.value = v ? fmtWon(v) : '';
+      setWorker(inp.getAttribute('data-wage'), { wage: v });
+      renderWSum();
+    }, true);
+    el.wList.addEventListener('change', function(ev){
+      const sel = ev.target.closest('[data-wded]');
+      if (!sel) return;
+      setWorker(sel.getAttribute('data-wded'), { deduct: normDeduct(sel.value) });
+    });
+    el.wList.addEventListener('click', function(ev){
+      const b = ev.target.closest('[data-wdel]');
+      if (!b) return;
+      removeName(b.getAttribute('data-wdel'));
+    });
+    if (el.wageApplyAll) el.wageApplyAll.addEventListener('click', function(){
+      const v = numOf(el.fWageAll.value);
+      if (!v){ toast('일괄로 넣을 단가를 먼저 적어 주세요'); el.fWageAll.focus(); return; }
+      if (!entryWorkers.length){ toast('이름을 먼저 넣어 주세요'); el.nameInput.focus(); return; }
+      for (let i=0;i<entryWorkers.length;i++){ entryWorkers[i].wage = v; }
+      renderTags();
+      toast(entryWorkers.length + '명 단가를 ' + fmtWon(v) + '원으로 맞췄습니다');
+    });
+    if (el.fWageAll) el.fWageAll.addEventListener('blur', function(){
+      const v = numOf(el.fWageAll.value);
+      el.fWageAll.value = v ? fmtWon(v) : '';
     });
 
     $$('.qbtn').forEach(function(b){
@@ -2229,6 +2711,35 @@ function hash_(str) {
     });
     el.mCsvBtn.addEventListener('click', exportMonthCsv);
 
+    /* 표에서 공제구분·노임단가 고치기 */
+    el.mGrid.addEventListener('change', function(ev){
+      const sel = ev.target.closest('[data-mded]');
+      if (sel){
+        const name = sel.getAttribute('data-mded');
+        const ded = normDeduct(sel.value);
+        const n = setWorkerMonth(name, { deduct: ded });
+        renderAll();
+        toast(n ? (name + ' · ' + DEDUCT_NOTE[ded] + '로 바꿔 이 달 기록 ' + n + '건에 반영했습니다')
+                : (name + ' · ' + DEDUCT_NOTE[ded] + '(단가 장부에 저장했습니다)'));
+        return;
+      }
+      const inp = ev.target.closest('[data-mwage]');
+      if (inp){
+        const name = inp.getAttribute('data-mwage');
+        const v = numOf(inp.value);
+        const n = setWorkerMonth(name, { wage: v });
+        renderAll();
+        toast(n ? (name + ' 단가를 ' + fmtWon(v) + '원으로 바꿔 이 달 기록 ' + n + '건에 반영했습니다')
+                : (name + ' · ' + fmtWon(v) + '원(단가 장부에 저장했습니다)'));
+      }
+    });
+    el.mGrid.addEventListener('blur', function(ev){
+      const inp = ev.target.closest && ev.target.closest('[data-mwage]');
+      if (!inp) return;
+      const v = numOf(inp.value);
+      inp.value = v ? fmtWon(v) : '';
+    }, true);
+
     document.addEventListener('visibilitychange', function(){
       if (document.visibilityState === 'visible'){
         const before = entries.length + ':' + entries.map(function(e){ return (e.updated || e.created || 0); }).join(',');
@@ -2240,7 +2751,7 @@ function hash_(str) {
   }
 
   /* ============ 독립 웹앱: 설정 · 동기화 · 백업 ============ */
-  const APP_VERSION = '1.1.0';
+  const APP_VERSION = '1.2.0';
   const K_URL = 'cfg:syncUrl';
   const K_LAST = 'sync:last';        // 마지막으로 시트에 보낸 때
   const K_PULL = 'sync:pulledAt';    // 마지막으로 시트에서 가져온 때
@@ -2314,7 +2825,13 @@ function hash_(str) {
       String(a.task || '') === String(b.task || '') &&
       crewOf(a) === crewOf(b) &&
       String(a.note || '') === String(b.note || '') &&
-      namesOf(a).join(',') === namesOf(b).join(',');
+      namesOf(a).join(',') === namesOf(b).join(',') &&
+      wKey(workersOf(a)) === wKey(workersOf(b));
+  }
+  function wKey(list){
+    const out = [];
+    for (let i=0;i<(list || []).length;i++){ out.push(list[i].name + ':' + numOf(list[i].wage) + ':' + normDeduct(list[i].deduct)); }
+    return out.join('|');
   }
 
   function snapshotPayload(){
@@ -2328,7 +2845,7 @@ function hash_(str) {
         return {
           id: e.id, date: e.date, weekday: WD[parseISO(e.date).getDay()],
           site: e.site, task: e.task || '', crew: crewOf(e),
-          names: namesOf(e), note: e.note || '',
+          names: namesOf(e), workers: workersOf(e), note: e.note || '',
           updated: Number(e.updated) || Number(e.created) || 0
         };
       })
@@ -2633,9 +3150,9 @@ function hash_(str) {
   async function doBackup(){
     if (!entries.length){ toast('백업할 기록이 없습니다'); return; }
     const data = {
-      app: 'site-headcount', name: '현장별 작업인원', v: 1,
+      app: 'site-headcount', name: '현장별 작업인원', v: 2,
       exportedAt: new Date().toISOString(),
-      count: entries.length, entries: entries, sites: sites
+      count: entries.length, entries: entries, sites: sites, workerDir: workerDir()
     };
     const name = '현장인원_백업_' + TODAY_ISO.replace(/-/g, '') + '.json';
     const text = JSON.stringify(data, null, 2);
@@ -2671,19 +3188,49 @@ function hash_(str) {
           if (n && nm.indexOf(n) < 0) nm.push(n);
         }
       }
+      const id = String(r.id).slice(0, 60);
+      const prev = cur[id];
+      // 인원별 단가·공제: 시트에 있으면 그것을, 없으면(예전 스크립트) 이 기기 기록→단가 장부 순으로 채운다
+      const wmap = {};
+      if (Object.prototype.toString.call(r.workers) === '[object Array]'){
+        for (let j=0;j<r.workers.length;j++){
+          const w = r.workers[j] || {};
+          const wn = cleanName(w.name);
+          if (!wn) continue;
+          wmap[wn] = { wage: numOf(w.wage), deduct: normDeduct(w.deduct) };
+        }
+      }
+      const prevW = {};
+      if (prev){
+        const pw = workersOf(prev);
+        for (let j=0;j<pw.length;j++){ prevW[pw[j].name] = pw[j]; }
+      }
+      const dirW = workerDir();
+      const wlist = [];
+      for (let j=0;j<nm.length && j<NAME_LIMIT;j++){
+        const wn = nm[j];
+        const m = wmap[wn];
+        const p = prevW[wn];
+        const d = dirW[wn];
+        wlist.push({
+          name: wn,
+          wage: m ? m.wage : (p ? p.wage : (d ? numOf(d.wage) : 0)),
+          deduct: m ? m.deduct : (p ? p.deduct : (d ? normDeduct(d.deduct) : 'normal'))
+        });
+      }
       const e = {
-        id: String(r.id).slice(0, 60),
+        id: id,
         date: date,
         site: String(r.site).slice(0, 40),
         task: String(r.task || '').slice(0, 120),
         crew: Math.max(1, parseInt(r.crew, 10) || 1),
         note: String(r.note || '').slice(0, 120),
         names: nm.slice(0, NAME_LIMIT),
+        workers: wlist,
         created: Number(r.created) || Date.now(),
         updated: Number(r.updated) || Number(r.created) || Date.now(),
         sample: !!r.sample
       };
-      const prev = cur[e.id];
       if (prev){
         const pu = Number(prev.updated) || Number(prev.created) || 0;
         if (pu > e.updated) continue;                          // 이 기기 기록이 더 최근
@@ -2718,6 +3265,17 @@ function hash_(str) {
       if (Object.prototype.toString.call(data.sites) === '[object Array]') siteList = data.sites;
     }
     if (!list){ toast('백업 파일 형식이 아닙니다'); return; }
+    if (data && data.workerDir && typeof data.workerDir === 'object'){
+      const dir = workerDir();
+      for (const k in data.workerDir){
+        const v = data.workerDir[k];
+        if (!v) continue;
+        const cur2 = dir[k];
+        if (cur2 && Number(cur2.updated) >= Number(v.updated || 0)) continue;
+        dir[k] = { wage: numOf(v.wage), deduct: normDeduct(v.deduct), updated: Number(v.updated) || Date.now() };
+      }
+      try{ lsSet(K_DIR, JSON.stringify(dir)); }catch(e){}
+    }
     if (!list.length){ toast('가져올 기록이 없습니다'); return; }
     askConfirm('백업 불러오기',
       '기록 <b>' + list.length + '건</b>을 이 기기에 더합니다.<br>같은 기록은 더 최근 것으로 덮어씁니다.',
@@ -2748,16 +3306,16 @@ function hash_(str) {
       if (!yes) return;
       askConfirm('마지막 확인', '지금 지우면 입력 화면이 빈 상태로 돌아갑니다.<br>계속할까요?', '모두 지우기', true).then(function(ok){
         if (!ok) return;
-        lsSet(K_TRASH, JSON.stringify({ at: Date.now(), entries: entries, sites: sites }));
+        lsSet(K_TRASH, JSON.stringify({ at: Date.now(), entries: entries, sites: sites, workers: workerDir() }));
         const keys = lsKeys();
         for (let i=0;i<keys.length;i++){
           const k = keys[i];
-          if (k.indexOf('entry:') === 0 || k.indexOf('site:') === 0) lsDel(k);
+          if (k.indexOf('entry:') === 0 || k.indexOf('site:') === 0 || k === K_DIR) lsDel(k);
         }
         lsSet('seeded', '1');
         editingId = null;
         selectedSite = null;
-        entryNames = [];
+        entryWorkers = [];
         crewTouched = false;
         pendingDelete = null;
         readAll();
@@ -2774,6 +3332,9 @@ function hash_(str) {
     if (!t){ toast('되살릴 기록이 없습니다'); return; }
     askConfirm('지운 기록 되살리기', '지운 기록 <b>' + t.entries.length + '건</b>을 되살립니다.', '되살리기').then(function(yes){
       if (!yes) return;
+      if (t.workers && typeof t.workers === 'object'){
+        try{ lsSet(K_DIR, JSON.stringify(t.workers)); }catch(e){}
+      }
       const r = mergeEntries(t.entries, t.sites);
       lsDel(K_TRASH);
       afterImport(r.added, r.updated);
@@ -2818,7 +3379,7 @@ function hash_(str) {
           '<p class="set-p" id="copyState" style="margin:6px 0 0"></p>' +
           '<code class="snip">' + esc(APPS_SCRIPT) + '</code>' +
           '<p class="set-p">시트에서 <b>확장 프로그램 → Apps Script</b>를 열어 이 코드를 붙여 넣고, <b>배포 → 새 배포 → 웹 앱</b>, 실행 계정 <b>나</b>, 액세스 <b>모든 사용자</b>로 배포한 뒤 나오는 주소를 위 칸에 넣으세요. 코드를 고쳤다면 <b>배포 관리 → 수정 → 새 버전</b>으로 다시 배포해야 반영됩니다.</p>' +
-          '<p class="set-p">이 코드는 <b>투입인원 입력</b>의 A~G열 서식과 <b>현장별 현황</b>·<b>월별 출역표</b> 시트를 그대로 두고, H열에 id·I열에 갱신 시각만 함께 적습니다.</p>' +
+          '<p class="set-p">이 코드는 <b>투입인원 입력</b>의 A~G열 서식과 <b>현장별 현황</b>·<b>월별 출역표</b> 시트를 그대로 두고, H열에 id·I열에 갱신 시각·J열에 인원별 단가·공제를 함께 적습니다.</p>' +
         '</details>' +
       '</section>' +
       '<section class="set-sec">' +
