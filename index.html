@@ -827,7 +827,7 @@ a.btn-export{text-decoration:none;color:var(--ink)}
     </section>
   </div>
 
-  <p class="foot">기록은 이 기기 브라우저에 저장됩니다. 홈 화면에 추가하면 주소창 없이 앱처럼 열리고, 현장 통신이 약해도 그대로 입력됩니다.<br>다른 기기와 함께 보려면 <b>설정 → 구글 시트 동기화</b>를 연결하거나 <b>JSON 백업</b>으로 옮기세요.</p>
+  <p class="foot">기록은 이 기기 브라우저에 저장됩니다. 홈 화면에 추가하면 주소창 없이 앱처럼 열리고, 현장 통신이 약해도 그대로 입력됩니다.<br>PC 구글 시트와 함께 쓰려면 <b>설정 → 구글 시트 양방향 동기화</b>를 연결하세요. 앱에서 넣은 기록이 시트에 바로 반영되고, 시트에서 고친 내용도 앱으로 옵니다.</p>
 </main>
 
 <div class="scrim" id="scrim" hidden>
@@ -843,6 +843,188 @@ a.btn-export{text-decoration:none;color:var(--ink)}
 <input type="file" id="restoreFile" accept="application/json,.json" hidden>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- 시트에 붙여 넣을 Apps Script. 앱 설정 화면에서 그대로 보여 주고 [스크립트 복사]로 복사한다.
+     여기에는 웹앱 주소 같은 비밀 값이 없다(동기화 주소는 이 코드가 아니라 localStorage 에만 둔다). -->
+<script type="text/plain" id="appsScriptSrc">
+/** 현장별 작업인원 — 웹앱 ↔ 구글 시트 양방향 동기화
+ *
+ *  쓰는 법
+ *  1) 시트에서 확장 프로그램 → Apps Script 를 열고 이 코드를 전부 붙여 넣습니다.
+ *  2) 배포 → 새 배포 → 유형: 웹 앱 / 실행 계정: 나 / 액세스: 모든 사용자 로 배포합니다.
+ *  3) 나오는 https://script.google.com/macros/s/…/exec 주소를 앱 설정의 주소 칸에 넣습니다.
+ *  코드를 고쳤다면 배포 관리 → 수정 → 새 버전으로 다시 배포해야 반영됩니다.
+ *
+ *  하는 일
+ *  - doGet  : '투입인원 입력' 시트 2행부터 읽어 JSON 으로 돌려줍니다(시트→앱).
+ *             PC 시트에서 직접 넣은 행(id 없음)에는 날짜+현장+공종으로 만든 안정 id 를 붙입니다.
+ *  - doPost : 웹앱이 보낸 전체 목록으로 '투입인원 입력' A2:I 만 다시 씁니다(앱→시트).
+ *             1행 머리글과 '현장별 현황'·'월별 출역표' 시트는 건드리지 않습니다.
+ *             H열에 id, I열에 갱신 시각(ms)을 적고, B열 요일은 수식으로 다시 깔아 둡니다.
+ */
+var SHEET_NAME = "투입인원 입력";  // 기록을 주고받을 시트(없으면 첫 번째 시트)
+var SS_ID = "";                    // 이 코드를 시트에 붙이지 않고 따로 만들었을 때만 스프레드시트 ID
+var ID_COL = 8;                    // H열: 웹앱 id
+var UPD_COL = 9;                   // I열: 갱신 시각(ms)
+var EMPTY_ROWS = 60;               // 기록 아래 빈 줄에 요일 수식을 미리 깔아 둘 줄 수
+var WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+function doGet(e) {
+  var sh = sheet_();
+  var tz = tz_();
+  var out = [];
+  var last = sh.getLastRow();
+  if (last >= 2) {
+    var vals = sh.getRange(2, 1, last - 1, 9).getValues();
+    var seen = {};
+    for (var i = 0; i < vals.length; i++) {
+      var row = vals[i];
+      var date = fmtDate_(row[0], tz);
+      var site = text_(row[2]).trim();
+      if (!date || !site) continue;                 // 날짜·현장이 없는 줄은 보내지 않습니다
+      var task = text_(row[3]).trim();
+      var id = text_(row[ID_COL - 1]).trim();
+      if (!id) id = "sh" + hash_(date + "|" + site + "|" + task);
+      if (seen[id]) { var base = id, n = 2; while (seen[id]) { id = base + "-" + n; n++; } }
+      seen[id] = 1;
+      out.push({
+        id: id,
+        date: date,
+        weekday: wd_(date),
+        site: site,
+        task: task,
+        crew: num_(row[4]),
+        names: names_(row[5]),
+        note: text_(row[6]),
+        updated: ms_(row[UPD_COL - 1])
+      });
+    }
+  }
+  return json_({ ok: true, entries: out, count: out.length, sheet: sh.getName(), ts: Date.now() });
+}
+
+function doPost(e) {
+  var body;
+  try { body = JSON.parse(e.postData.contents); }
+  catch (err) { return json_({ ok: false, error: "bad json" }); }
+  var list = (body && body.entries) ? body.entries : [];
+
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(20000); }
+  catch (err) { return json_({ ok: false, error: "busy" }); }
+  try {
+    var sh = sheet_();
+    var last = sh.getLastRow();
+    if (last > 1) sh.getRange(2, 1, last - 1, 9).clearContent();   // A2:I 만 지웁니다
+
+    var rows = [];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i] || {};
+      var date = normDate_(text_(r.date));
+      var site = text_(r.site).trim();
+      if (!date || !site) continue;
+      var nameLine = Array.isArray(r.names) ? r.names.join(", ") : text_(r.names);
+      rows.push([
+        date,
+        wdFormula_(rows.length + 2),
+        site,
+        text_(r.task),
+        num_(r.crew) || 1,
+        nameLine,
+        text_(r.note),
+        text_(r.id),
+        ms_(r.updated) || Date.now()
+      ]);
+    }
+    if (rows.length) {
+      sh.getRange(2, 1, rows.length, 9).setValues(rows);
+      sh.getRange(2, ID_COL, rows.length, 1).setNumberFormat("@");
+      sh.getRange(2, UPD_COL, rows.length, 1).setNumberFormat("0");
+    }
+
+    // 기록 아래 빈 줄에도 요일 수식을 다시 깔아, 시트에서 날짜만 넣으면 요일이 채워지게 합니다
+    var from = rows.length + 2;
+    var to = Math.max(from + 30, EMPTY_ROWS);
+    var spare = [];
+    for (var rowNo = from; rowNo <= to; rowNo++) spare.push([wdFormula_(rowNo)]);
+    if (spare.length) sh.getRange(from, 2, spare.length, 1).setValues(spare);
+
+    if (!text_(sh.getRange(1, ID_COL).getValue())) sh.getRange(1, ID_COL).setValue("id");
+    if (!text_(sh.getRange(1, UPD_COL).getValue())) sh.getRange(1, UPD_COL).setValue("updated");
+    SpreadsheetApp.flush();
+
+    var ids = [];
+    for (var j = 0; j < rows.length; j++) ids.push(rows[j][ID_COL - 1]);
+    return json_({ ok: true, count: rows.length, ids: ids, sheet: sh.getName(), ts: Date.now() });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function sheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss && SS_ID) ss = SpreadsheetApp.openById(SS_ID);
+  if (!ss) throw new Error("시트에 연결되지 않았습니다. 시트의 확장 프로그램 → Apps Script 에서 실행하세요.");
+  return ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
+}
+function tz_() {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (ss) return ss.getSpreadsheetTimeZone() || Session.getScriptTimeZone();
+  } catch (err) {}
+  return Session.getScriptTimeZone();
+}
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+function text_(v) {
+  return v === null || v === undefined ? "" : String(v);
+}
+function num_(v) {
+  var n = Number(v === null || v === undefined || v === "" ? NaN : v);
+  return isFinite(n) ? n : 0;
+}
+function normDate_(s) {
+  var m = String(s).match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+  if (!m) return "";
+  return m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2);
+}
+function fmtDate_(v, tz) {
+  if (v instanceof Date) return Utilities.formatDate(v, tz, "yyyy-MM-dd");
+  return normDate_(text_(v));
+}
+function wd_(date) {
+  var p = date.split("-");
+  return WD[new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay()];
+}
+function wdFormula_(rowNo) {
+  return '=IF($A' + rowNo + '="","",CHOOSE(WEEKDAY($A' + rowNo + '),"일","월","화","수","목","금","토"))';
+}
+function ms_(v) {
+  if (v instanceof Date) return v.getTime();
+  if (typeof v === "number") return isFinite(v) ? v : 0;
+  var str = text_(v).trim();
+  if (!str) return 0;
+  var n = Number(str);
+  if (isFinite(n) && n > 0) return n;
+  var t = Date.parse(str);
+  return isFinite(t) ? t : 0;
+}
+function names_(v) {
+  var out = [];
+  var src = Array.isArray(v) ? v : text_(v).split(/[,，、;；\/\n\r]+/);
+  for (var i = 0; i < src.length; i++) {
+    var n = text_(src[i]).replace(/\s+/g, " ").trim();
+    if (n && out.indexOf(n) < 0) out.push(n);
+  }
+  return out;
+}
+function hash_(str) {
+  var h = 5381, i = String(str).length;
+  while (i) h = (h * 33) ^ String(str).charCodeAt(--i);
+  return (h >>> 0).toString(36);
+}
+</script>
 
 <script>
 (function(){
@@ -2049,28 +2231,26 @@ a.btn-export{text-decoration:none;color:var(--ink)}
   }
 
   /* ============ 독립 웹앱: 설정 · 동기화 · 백업 ============ */
-  const APP_VERSION = '1.0.0';
+  const APP_VERSION = '1.1.0';
   const K_URL = 'cfg:syncUrl';
-  const K_LAST = 'sync:last';
+  const K_LAST = 'sync:last';        // 마지막으로 시트에 보낸 때
+  const K_PULL = 'sync:pulledAt';    // 마지막으로 시트에서 가져온 때
+  const K_KNOWN = 'sync:known';      // 시트에 있던 id 목록(시트에서 지운 행을 알아보는 데 쓴다)
+  const K_PUSHED = 'sync:pushedAt';  // 마지막 성공 전송 시각(상태 표시·문제 확인용)
   const K_ERR = 'sync:err';
   const K_PEND = 'sync:pending';
   const K_TIP = 'cfg:installTip';
   const K_TRASH = 'trash:last';
-  const APPS_SCRIPT = [
-    'function doPost(e) {',
-    '  var d = JSON.parse(e.postData.contents);',
-    '  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];',
-    '  sh.clear();',
-    '  sh.appendRow(["id","작업일자","요일","현장명","공종/작업내용","작업인원","투입인원 명단","비고","갱신"]);',
-    '  (d.entries || []).forEach(function (r) {',
-    '    sh.appendRow([r.id, r.date, r.weekday, r.site, r.task, r.crew, (r.names || []).join(", "), r.note, new Date(r.updated)]);',
-    '  });',
-    '  return ContentService.createTextOutput("ok");',
-    '}'
-  ].join('\n');
+  // 시트에 붙여 넣을 Apps Script 본문은 아래쪽 <script type="text/plain" id="appsScriptSrc"> 안에 있다.
+  const APPS_SCRIPT = (function(){
+    const t = document.getElementById('appsScriptSrc');
+    return t ? String(t.textContent || '').replace(/^\s+|\s+$/g, '') : '';
+  })();
 
   let syncing = false;
+  let merging = false;       // 시트에서 가져오는 중에는 '보낼 기록 있음' 표시를 남기지 않는다
   let syncTimer = null;
+  let lastPullTry = 0;
   let confirmResolve = null;
   let installEvent = null;
   let swReg = null;
@@ -2100,15 +2280,31 @@ a.btn-export{text-decoration:none;color:var(--ink)}
     const m = document.getElementById('mSyncMeta');
     if (!m) return;
     if (!syncUrl()){ m.textContent = '꺼짐'; return; }
-    m.textContent = (lsGet(K_PEND) === '1') ? '전송 대기' : '연결됨';
+    m.textContent = (lsGet(K_PEND) === '1') ? '전송 대기' : '양방향 연결';
   }
   function markDirty(){
-    if (!syncUrl()) return;
+    if (!syncUrl() || merging) return;
     lsSet(K_PEND, '1');
     renderGearBadge();
     renderSyncMeta();
     if (syncTimer) clearTimeout(syncTimer);
     syncTimer = setTimeout(function(){ pushSnapshot(false); }, 1200);
+  }
+  function knownIds(){
+    try{
+      const raw = JSON.parse(lsGet(K_KNOWN) || '[]');
+      return Object.prototype.toString.call(raw) === '[object Array]' ? raw : [];
+    }catch(e){ return []; }
+  }
+  function setKnown(list){
+    try{ lsSet(K_KNOWN, JSON.stringify(list.slice(0, 3000))); }catch(e){ lsSet(K_KNOWN, '[]'); }
+  }
+  function sameEntry(a, b){
+    return a.date === b.date && a.site === b.site &&
+      String(a.task || '') === String(b.task || '') &&
+      crewOf(a) === crewOf(b) &&
+      String(a.note || '') === String(b.note || '') &&
+      namesOf(a).join(',') === namesOf(b).join(',');
   }
 
   function snapshotPayload(){
@@ -2128,25 +2324,42 @@ a.btn-export{text-decoration:none;color:var(--ink)}
       })
     };
   }
+
+  /* 앱 → 시트: 전체 목록을 보내 시트의 '투입인원 입력' A2:I 를 다시 쓰게 한다 */
   async function pushSnapshot(manual){
     const url = syncUrl();
-    if (!url || syncing) return false;
+    if (!url) return false;
+    if (syncing){
+      if (syncTimer) clearTimeout(syncTimer);
+      syncTimer = setTimeout(function(){ pushSnapshot(false); }, 1500);
+      if (manual) toast('시트와 통신 중입니다 · 잠시 뒤 다시 보냅니다');
+      return false;
+    }
     if (navigator && navigator.onLine === false){
       updateSyncLine('오프라인 · 연결되면 다시 보냅니다', 'on');
       if (manual) toast('지금은 오프라인입니다 · 연결되면 자동으로 보냅니다');
       return false;
     }
     syncing = true;
-    updateSyncLine('보내는 중…', 'on');
+    updateSyncLine('시트로 보내는 중…', 'on');
     const body = JSON.stringify(snapshotPayload());
     let ok = false;
+    let saved = null;
     try{
       const res = await fetch(url, {
         method: 'POST', mode: 'cors', redirect: 'follow', cache: 'no-store',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: body
       });
-      ok = res.ok || res.type === 'opaque';
+      if (res && (res.ok || res.type === 'opaque')){
+        ok = true;
+        if (res.type !== 'opaque' && typeof res.json === 'function'){
+          try{
+            const j = await res.json();
+            if (j && j.ok === true && Object.prototype.toString.call(j.ids) === '[object Array]') saved = j.ids;
+          }catch(e){}
+        }
+      }
     }catch(e1){
       try{
         await fetch(url, {
@@ -2158,13 +2371,126 @@ a.btn-export{text-decoration:none;color:var(--ink)}
       }catch(e2){ ok = false; }
     }
     syncing = false;
-    if (ok){ lsDel(K_PEND); lsSet(K_LAST, String(Date.now())); lsDel(K_ERR); }
-    else { lsSet(K_ERR, String(Date.now())); }
+    if (ok){
+      const now = Date.now();
+      lsDel(K_PEND);
+      lsSet(K_LAST, String(now));
+      lsSet(K_PUSHED, String(now));
+      lsDel(K_ERR);
+      // 시트가 실제로 저장했다고 알려 준 id 만 '시트에 있는 기록'으로 기억한다
+      if (saved) setKnown(saved);
+      else setKnown(entries.map(function(e){ return e.id; }));
+    }else{
+      lsSet(K_ERR, String(Date.now()));
+    }
     renderGearBadge();
     renderSyncMeta();
     updateSyncLine();
     if (manual) toast(ok ? ('시트로 보냈습니다 · 기록 ' + entries.length + '건') : '보내지 못했습니다 · 주소와 연결을 확인하세요');
     return ok;
+  }
+
+  /* 시트 → 앱: 시트의 최신 목록을 가져와 이 기기 기록과 합친다(최신 갱신이 이긴다) */
+  async function pullFromSheet(opts){
+    const o = opts || {};
+    const quiet = !!o.quiet;
+    const url = syncUrl();
+    if (!url) return { ok:false, reason:'no-url' };
+    if (syncing) return { ok:false, reason:'busy' };
+    if (navigator && navigator.onLine === false){
+      if (!quiet) toast('지금은 오프라인입니다 · 연결되면 다시 시도합니다');
+      return { ok:false, reason:'offline' };
+    }
+    syncing = true;
+    lastPullTry = Date.now();
+    if (!quiet) updateSyncLine('시트에서 가져오는 중…', 'on');
+    let data = null;
+    try{
+      const sep = url.indexOf('?') >= 0 ? '&' : '?';
+      const res = await fetch(url + sep + '_=' + Date.now(), {
+        method: 'GET', mode: 'cors', redirect: 'follow', cache: 'no-store',
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res && res.ok && typeof res.json === 'function') data = await res.json();
+    }catch(e){ data = null; }
+    if (!data || data.ok !== true || Object.prototype.toString.call(data.entries) !== '[object Array]'){
+      syncing = false;
+      lsSet(K_ERR, String(Date.now()));
+      renderGearBadge();
+      renderSyncMeta();
+      updateSyncLine();
+      if (!quiet) toast('시트를 읽지 못했습니다 · 주소와 웹앱 배포 설정을 확인하세요');
+      return { ok:false, reason:'bad-response' };
+    }
+
+    const list = data.entries;
+    const incoming = {};
+    for (let i=0;i<list.length;i++){
+      const r = list[i];
+      if (!r || !r.id || !r.date || !r.site) continue;
+      incoming[String(r.id)] = true;
+    }
+
+    merging = true;
+    let merged = { added:0, updated:0 };
+    try{ merged = mergeEntries(list, data.sites); }catch(e){}
+    // 시트에서 지운 행(지난번에 시트에 있던 id 인데 이번에 없는 것)은 이 기기에서도 지운다.
+    // 이 기기에서만 만든 기록은 '시트에 있던 id'가 아니므로 지워지지 않는다.
+    let removed = 0;
+    const known = knownIds();
+    if (known.length){
+      for (let i=0;i<known.length;i++){
+        const id = String(known[i]);
+        if (incoming[id]) continue;
+        if (!entries.some(function(x){ return x.id === id; })) continue;
+        removeEntry(id);
+        removed++;
+      }
+    }
+    merging = false;
+
+    readAll();
+    setKnown(Object.keys(incoming));
+    lsSet(K_PULL, String(Date.now()));
+    lsDel(K_ERR);
+
+    if (merged.added + merged.updated + removed){
+      if (editingId && !entries.some(function(x){ return x.id === editingId; })) resetForm();
+      if (selectedSite && sites.indexOf(selectedSite) < 0) selectedSite = null;
+      renderSiteChips();
+      renderAll();
+    }
+    syncing = false;
+    renderGearBadge();
+    renderSyncMeta();
+    updateSyncLine();
+
+    const out = { ok:true, added:merged.added, updated:merged.updated, removed:removed };
+    // 시트에서 가져온 행에 id·갱신 시각을 채워 넣어 다음부터 같은 행으로 맞춘다
+    if (o.pushBack !== false && (merged.added + merged.updated) > 0) await pushSnapshot(false);
+    return out;
+  }
+
+  /* 설정의 [지금 동기화]: 가져온 뒤 보낸다 */
+  async function syncNow(){
+    if (!syncUrl()){ toast('먼저 주소를 저장해 주세요'); return; }
+    lastPullTry = Date.now();
+    const pr = await pullFromSheet({ quiet:true, pushBack:false });
+    if (pr.ok){
+      const ok = await pushSnapshot(false);
+      updateSyncLine();
+      if (ok) toast('시트와 맞췄습니다 · 가져옴 ' + (pr.added + pr.updated + pr.removed) + '건 · 보냄 ' + entries.length + '건');
+      else toast('가져오기는 했지만 보내지 못했습니다 · 연결을 확인하세요');
+      return;
+    }
+    if (pr.reason === 'no-url' || pr.reason === 'busy'){ toast('잠시 뒤 다시 시도해 주세요'); return; }
+    pushSnapshot(true);
+  }
+  function autoPull(){
+    if (!syncUrl() || syncing) return;
+    if (lsGet(K_PEND) === '1') return;           // 아직 시트로 못 보낸 편집이 있으면 그걸 먼저 보낸다
+    if (Date.now() - lastPullTry < 8000) return;
+    pullFromSheet({ quiet:true });
   }
   function updateSyncLine(tmp, cls){
     const box = document.getElementById('syncState');
@@ -2175,11 +2501,48 @@ a.btn-export{text-decoration:none;color:var(--ink)}
     if (!url){ box.textContent = '연결되지 않았습니다 · 이 기기에만 저장 중'; return; }
     const pending = lsGet(K_PEND) === '1';
     const last = Number(lsGet(K_LAST) || 0);
+    const pull = Number(lsGet(K_PULL) || 0);
     const err = Number(lsGet(K_ERR) || 0);
-    if (pending && err > last){ box.className = 'set-status err'; box.textContent = '전송 실패 · 마지막 성공 ' + fmtWhen(last) + ' · 연결되면 다시 보냅니다'; return; }
+    if (pending && err > Math.max(last, pull)){
+      box.className = 'set-status err';
+      box.textContent = '연결에 실패했습니다 · 보낼 기록이 남아 있습니다 · 연결되면 다시 보냅니다';
+      return;
+    }
     if (pending){ box.className = 'set-status on'; box.textContent = '보낼 기록이 남아 있습니다'; return; }
+    if (!last && !pull){ box.className = 'set-status on'; box.textContent = '연결됨 · 첫 동기화를 기다리는 중'; return; }
     box.className = 'set-status on';
-    box.textContent = last ? ('마지막 전송 ' + fmtWhen(last)) : '연결됨 · 첫 전송을 기다리는 중';
+    box.textContent = '양방향 연결됨 · 시트→앱 ' + fmtWhen(pull) + ' · 앱→시트 ' + fmtWhen(last);
+  }
+
+  function legacyCopy(text){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  function copyAppsScript(){
+    const src = APPS_SCRIPT;
+    const done = function(ok){
+      const st = document.getElementById('copyState');
+      if (st) st.textContent = ok ? '복사했습니다 · 시트의 Apps Script에 붙여 넣으세요' : '복사하지 못했습니다 · 코드를 길게 눌러 복사하세요';
+      toast(ok ? 'Apps Script 코드를 복사했습니다' : '복사하지 못했습니다');
+    };
+    if (!src){ done(false); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(src).then(function(){ done(true); }).catch(function(){ done(!!legacyCopy(src)); });
+      return;
+    }
+    done(!!legacyCopy(src));
   }
 
   /* ---- 시트(모달) ---- */
@@ -2296,7 +2659,11 @@ a.btn-export{text-decoration:none;color:var(--ink)}
         sample: !!r.sample
       };
       const prev = cur[e.id];
-      if (prev && (Number(prev.updated) || Number(prev.created) || 0) > e.updated) continue;
+      if (prev){
+        const pu = Number(prev.updated) || Number(prev.created) || 0;
+        if (pu > e.updated) continue;                          // 이 기기 기록이 더 최근
+        if (pu === e.updated && sameEntry(prev, e)) continue;  // 같은 내용이면 건드리지 않는다
+      }
       saveEntry(e);
       if (prev){ updated++; } else { added++; cur[e.id] = e; }
     }
@@ -2411,18 +2778,21 @@ a.btn-export{text-decoration:none;color:var(--ink)}
     const trash = trashInfo();
     const html =
       '<section class="set-sec">' +
-        '<div class="set-h">구글 시트 자동 동기화 <span class="set-tag">선택</span></div>' +
-        '<p class="set-p">스프레드시트의 Apps Script 웹앱 주소를 넣어 두면, 기록을 저장할 때마다 시트로 전체 기록을 다시 씁니다. 통신이 끊기면 기기에 남겨 두었다가 연결되면 보냅니다.</p>' +
+        '<div class="set-h">구글 시트 양방향 동기화 <span class="set-tag">선택</span></div>' +
+        '<p class="set-p">스프레드시트의 Apps Script 웹앱 주소를 넣어 두면 <b>앱과 시트가 양쪽으로 맞춰집니다</b>. 앱을 열거나 화면으로 돌아올 때 시트의 최신 기록을 가져오고, 앱에서 입력·수정·삭제하면 시트에 바로 반영합니다. 통신이 끊기면 기기에 남겨 두었다가 연결되면 보냅니다.</p>' +
         '<div class="set-row"><input class="input" id="setUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(url) + '"></div>' +
         '<div class="set-row">' +
           '<button type="button" class="btn-sm solid" id="setUrlSave">저장</button>' +
-          '<button type="button" class="btn-sm" id="setUrlNow">지금 보내기</button>' +
+          '<button type="button" class="btn-sm" id="setUrlNow">지금 동기화</button>' +
           (url ? '<button type="button" class="btn-sm warn" id="setUrlOff">연결 해제</button>' : '') +
         '</div>' +
         '<div class="set-status" id="syncState"></div>' +
-        '<details class="set-det"><summary>시트에 붙여 넣을 Apps Script 예시</summary>' +
+        '<details class="set-det"><summary>시트에 붙여 넣을 Apps Script (가져오기 + 보내기)</summary>' +
+          '<div class="set-row" style="margin:9px 0 0"><button type="button" class="btn-sm solid" id="setCopyScript">스크립트 복사</button></div>' +
+          '<p class="set-p" id="copyState" style="margin:6px 0 0"></p>' +
           '<code class="snip">' + esc(APPS_SCRIPT) + '</code>' +
-          '<p class="set-p">시트에서 <b>확장 프로그램 → Apps Script</b>에 붙여 넣고, <b>배포 → 새 배포 → 웹 앱</b>, 액세스 <b>모든 사용자</b>로 배포한 뒤 나오는 주소를 위에 넣으세요.</p>' +
+          '<p class="set-p">시트에서 <b>확장 프로그램 → Apps Script</b>를 열어 이 코드를 붙여 넣고, <b>배포 → 새 배포 → 웹 앱</b>, 실행 계정 <b>나</b>, 액세스 <b>모든 사용자</b>로 배포한 뒤 나오는 주소를 위 칸에 넣으세요. 코드를 고쳤다면 <b>배포 관리 → 수정 → 새 버전</b>으로 다시 배포해야 반영됩니다.</p>' +
+          '<p class="set-p">이 코드는 <b>투입인원 입력</b>의 A~G열 서식과 <b>현장별 현황</b>·<b>월별 출역표</b> 시트를 그대로 두고, H열에 id·I열에 갱신 시각만 함께 적습니다.</p>' +
         '</details>' +
       '</section>' +
       '<section class="set-sec">' +
@@ -2468,14 +2838,13 @@ a.btn-export{text-decoration:none;color:var(--ink)}
       renderGearBadge();
       renderSyncMeta();
       openSettings();
-      if (v) pushSnapshot(true);
+      if (v) syncNow();
       else toast('동기화 주소를 지웠습니다');
     });
     const now = g('setUrlNow');
-    if (now) now.addEventListener('click', function(){
-      if (!syncUrl()){ toast('먼저 주소를 저장해 주세요'); return; }
-      pushSnapshot(true);
-    });
+    if (now) now.addEventListener('click', function(){ syncNow(); });
+    const cp = g('setCopyScript');
+    if (cp) cp.addEventListener('click', copyAppsScript);
     const off = g('setUrlOff');
     if (off) off.addEventListener('click', function(){
       askConfirm('동기화 연결 해제', '구글 시트 주소만 지웁니다. 시트에 이미 쌓인 기록은 그대로 남습니다.', '연결 해제', true).then(function(yes){
@@ -2610,14 +2979,21 @@ a.btn-export{text-decoration:none;color:var(--ink)}
     maybeInstallTip();
     renderGearBadge();
     renderSyncMeta();
-    if (syncUrl() && lsGet(K_PEND) === '1'){
-      setTimeout(function(){ pushSnapshot(false); }, 2500);
+    // 앱을 열 때: 못 보낸 기록이 있으면 먼저 보내고, 없으면 시트의 최신 목록을 가져온다
+    if (syncUrl()){
+      setTimeout(function(){
+        if (lsGet(K_PEND) === '1') pushSnapshot(false);
+        else pullFromSheet({ quiet:true });
+      }, 1600);
     }
     window.addEventListener('online', function(){
-      if (syncUrl() && lsGet(K_PEND) === '1') pushSnapshot(false);
+      if (!syncUrl()) return;
+      Promise.resolve(pushSnapshot(false)).then(function(){ autoPull(); });
     });
     document.addEventListener('visibilitychange', function(){
-      if (document.visibilityState === 'visible' && syncUrl() && lsGet(K_PEND) === '1') pushSnapshot(false);
+      if (document.visibilityState !== 'visible' || !syncUrl()) return;
+      autoPull();
+      if (lsGet(K_PEND) === '1') pushSnapshot(false);
     });
     initSW();
   }
