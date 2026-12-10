@@ -2,7 +2,7 @@
  * 현장 통신이 약해도 앱이 바로 열리고 입력되도록 앱 껍데기를 기기에 캐시한다.
  * 앱을 수정해 배포하면 아래 VERSION을 올리면 기존 캐시가 정리된다.
  */
-const VERSION = 'site-headcount-v1.2.1';
+const VERSION = 'site-headcount-v1.2.2';
 const CORE = [
   './',
   './index.html',

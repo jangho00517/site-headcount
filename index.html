@@ -310,6 +310,10 @@ form{padding:13px 14px 14px}
 }
 .rec-names .nm-rest{background:none;border-style:dashed;color:var(--ink-3)}
 .rec-names .nm i{font-style:normal;font-size:9.5px;font-weight:800;opacity:.62;margin-left:3px}
+.rec-names .nm em{
+  font-style:normal;font-size:9.5px;font-weight:800;line-height:1.4;margin-left:3px;padding:0 3px;
+  border-radius:4px;background:var(--amber);color:#15171a;
+}
 .rec-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:2px;margin:-2px -4px 0 0}
 .rec-crew{font-size:17px;font-weight:700;line-height:1.1;display:flex;align-items:baseline;gap:1px}
 .rec-crew span{font-size:10.5px;font-weight:700;color:var(--ink-3)}
@@ -430,9 +434,13 @@ table.sheet{border-collapse:separate;border-spacing:0;width:max-content;font-var
 .sheet td.d{width:23px;min-width:23px;height:34px}
 .sheet th.d{width:23px;min-width:23px}
 .sheet td.d b{
-  display:inline-block;width:17px;height:17px;line-height:17px;border-radius:5px;
-  background:var(--amber);color:#15171a;font-size:10.5px;font-weight:800;
+  display:inline-block;min-width:17px;height:17px;line-height:17px;border-radius:5px;padding:0 1px;
+  background:var(--amber);color:#15171a;font-size:10px;font-weight:800;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;
 }
+.sheet td.d b.half{background:rgba(247,200,26,.24);color:#8a5c00;box-shadow:inset 0 0 0 1px rgba(216,168,0,.9)}
+.sheet td.d b.multi{background:var(--ink);color:var(--card);font-size:9.5px}
+@media (prefers-color-scheme: dark){ .sheet td.d b.half{color:var(--amber-hi);box-shadow:inset 0 0 0 1px rgba(247,200,26,.72)} }
 .sheet .sat{background:rgba(47,111,159,.06)}
 .sheet .sun{background:rgba(192,65,41,.08)}
 .sheet .tod{box-shadow:inset 0 0 0 1.5px rgba(247,200,26,.85)}
@@ -528,24 +536,35 @@ a.btn-export{text-decoration:none;color:var(--ink)}
 /* ============ 투입인원 · 노임단가 ============ */
 .wlist{display:grid;gap:6px;margin-top:9px}
 .wlist-empty{margin:0;font-size:11.5px;font-weight:700;color:var(--ink-3);line-height:1.5}
+.whead{
+  display:grid;grid-template-columns:minmax(38px,1fr) 78px 46px 58px 26px;gap:4px;
+  padding:0 6px;margin-bottom:-1px;font-size:9px;font-weight:800;letter-spacing:.03em;color:var(--ink-3);
+}
+.whead span:nth-child(2),.whead span:nth-child(3),.whead span:nth-child(4){text-align:center}
 .wrow{
-  display:grid;grid-template-columns:minmax(46px,1fr) 98px 76px 30px;gap:5px;align-items:center;
+  display:grid;grid-template-columns:minmax(38px,1fr) 78px 46px 58px 26px;gap:4px;align-items:center;
   padding:6px;border-radius:11px;border:1px solid var(--line);background:var(--card-2);
 }
-.wrow .wname{font-size:12.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrow .wname{font-size:12.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .wrow .wage{
   width:100%;height:38px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);
-  color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;text-align:right;padding:0 7px;
+  color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;text-align:right;padding:0 6px;
   font-variant-numeric:tabular-nums;
 }
+.wrow .wgsu{
+  width:100%;height:38px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);
+  color:var(--ink);font:inherit;font-size:12px;font-weight:800;text-align:center;text-align-last:center;
+  appearance:none;-webkit-appearance:none;padding:0;
+}
+.wrow .wgsu[data-half="1"]{background:rgba(247,200,26,.32);border-color:#d8a800;color:#15171a}
 .wrow .wded{
   width:100%;height:38px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);
-  color:var(--ink);font:inherit;font-size:11.5px;font-weight:800;text-align:center;text-align-last:center;
-  appearance:none;-webkit-appearance:none;padding:0 2px;
+  color:var(--ink);font:inherit;font-size:10.5px;font-weight:800;text-align:center;text-align-last:center;
+  appearance:none;-webkit-appearance:none;padding:0 1px;
 }
-.wrow .wage:focus,.wrow .wded:focus{outline:2px solid var(--amber);outline-offset:-1px}
+.wrow .wage:focus,.wrow .wgsu:focus,.wrow .wded:focus{outline:2px solid var(--amber);outline-offset:-1px}
 .wrow .wx{
-  width:30px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--ink-3);
+  width:26px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--ink-3);
   font-size:17px;font-weight:700;line-height:1;cursor:pointer;padding:0;
 }
 .wrow .wx:active{background:var(--paper-2);color:var(--danger)}
@@ -885,7 +904,7 @@ a.btn-export{text-decoration:none;color:var(--ink)}
       <div class="msites" id="mSites"></div>
       <div class="mstat" id="mStat"></div>
       <div class="sheetwrap"><table class="sheet" id="mGrid"></table></div>
-      <p class="mnote">출역한 날에 <b>1</b>이 찍힙니다 · <b>단가·공제구분</b>은 표에서 바로 고칠 수 있습니다 (공제구분을 누르면 바뀝니다)</p>
+      <p class="mnote">출역한 날에 공수가 찍힙니다 · 하루 <b>1</b> · 반일 <b>0.5</b> · 같은 날 여러 현장은 공수를 더해 표시 · <b>단가·공제구분</b>은 표에서 바로 고칠 수 있습니다</p>
       <p class="mnotice" id="mNotice" hidden></p>
       <div class="export-wrap mexport">
         <button type="button" class="btn-export" id="mCsvBtn">
@@ -1212,17 +1231,43 @@ function hash_(str) {
     if (v >= 10000 && v % 10000 === 0) return (v / 10000) + '만';
     return fmtWon(v);
   }
-  /* 하루 단가 목록과 공제구분으로 한 사람의 한 달치를 계산한다.
-     갑근세는 15만원 초과분에만 과세하므로 하루씩 계산해 더한다. */
-  function calcLabor(dayWages, deduct){
-    const days = dayWages.length;
-    let gross = 0;
+  /* 공수(0.5 = 반일). 정수는 그대로, 소수는 소수 첫째자리까지 보여 준다 */
+  function fmtGongsu(n){
+    const v = Math.round((Number(n) || 0) * 100) / 100;
+    if (!v) return '0';
+    if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v));
+    return String(Math.round(v * 10) / 10);
+  }
+  /* 사람별 공수: 없으면 1(하루). 0.5 단위 소수를 그대로 살리고 0~9로 제한한다 */
+  function gongsuOf(w){
+    if (w === undefined || w === null) return 1;
+    const raw = (typeof w === 'object') ? w.gongsu : w;
+    if (raw === undefined || raw === null || raw === '') return 1;
+    const v = Number(String(raw).replace(/[^0-9.\-]/g, ''));
+    if (!isFinite(v) || v < 0) return 1;
+    return Math.round(Math.min(v, 9) * 100) / 100;
+  }
+  /* 하루 공수 목록·단가·공제구분으로 한 사람의 한 달치를 계산한다.
+     하루 노무비 = 그날 공수 × 단가이고, 갑근세는 그 하루 노무비의 15만원 초과분에만 매긴다.
+     출역일수(days)는 공수가 있는 날의 수라 반일도 1일로 센다(8일 기준 건강·연금).
+     노무비 총액은 엑셀 =INT(공수*단가) 와 같게 내림한다. */
+  function calcLabor(dayGongsu, wage, deduct){
+    const w = Math.max(0, Math.round(Number(wage) || 0));
+    let days = 0;
+    let gongsu = 0;
+    let grossRaw = 0;
     let taxed = 0;
-    for (let i=0;i<days;i++){
-      const w = Math.max(0, Math.round(Number(dayWages[i]) || 0));
-      gross += w;
-      if (w > TAX.free) taxed += (w - TAX.free) * TAX.income;
+    for (let i=0;i<(dayGongsu ? dayGongsu.length : 0);i++){
+      const g = Math.max(0, Math.round((Number(dayGongsu[i]) || 0) * 100) / 100);
+      if (!(g > 0)) continue;
+      days++;
+      gongsu += g;
+      const pay = g * w;
+      grossRaw += pay;
+      if (pay > TAX.free) taxed += (pay - TAX.free) * TAX.income;
     }
+    gongsu = Math.round(gongsu * 100) / 100;
+    const gross = Math.floor(grossRaw);
     const incomeTax = (taxed < TAX.minTax) ? 0 : r10(taxed);
     const resident = r10(incomeTax * TAX.resident);
     const health = days < TAX.healthDays ? 0 : r10(gross * TAX.health);
@@ -1238,7 +1283,7 @@ function hash_(str) {
     else employ = r10(gross * TAX.employ);
     const total = incomeTax + resident + health + pension + employ;
     return {
-      days: days, gross: gross,
+      days: days, gongsu: gongsu, gross: gross,
       incomeTax: incomeTax, resident: resident, health: health,
       pension: pension, pensionEx: pensionEx,
       employ: employ, employEx: employEx,
@@ -1284,7 +1329,7 @@ function hash_(str) {
         if (!w || typeof w === 'string') continue;
         const n = cleanName(w.name);
         if (!n) continue;
-        map[n] = { wage: numOf(w.wage), deduct: normDeduct(w.deduct) };
+        map[n] = { wage: numOf(w.wage), deduct: normDeduct(w.deduct), gongsu: gongsuOf(w) };
       }
     }
     const dir = workerDir();
@@ -1296,7 +1341,8 @@ function hash_(str) {
       out.push({
         name: n,
         wage: m ? m.wage : (d ? numOf(d.wage) : 0),
-        deduct: m ? m.deduct : (d ? normDeduct(d.deduct) : 'normal')
+        deduct: m ? m.deduct : (d ? normDeduct(d.deduct) : 'normal'),
+        gongsu: m ? m.gongsu : 1
       });
     }
     return out;
@@ -1602,18 +1648,31 @@ function hash_(str) {
     }
     return h;
   }
+  /* 공수 고르기: 반일(0.5)·하루(1)·1.5·2. 시트에서 온 다른 값도 잃지 않게 그대로 넣는다 */
+  const GONGSU_VALS = ['0.5','1','1.5','2'];
+  function gongsuOptions(sel){
+    const v = fmtGongsu(gongsuOf(sel));
+    let h = '';
+    for (let i=0;i<GONGSU_VALS.length;i++){
+      h += '<option value="' + GONGSU_VALS[i] + '"' + (GONGSU_VALS[i] === v ? ' selected' : '') + '>' + GONGSU_VALS[i] + '</option>';
+    }
+    if (GONGSU_VALS.indexOf(v) < 0) h = '<option value="' + v + '" selected>' + v + '</option>' + h;
+    return h;
+  }
   function renderTags(){
     if (!el.wList) return;
     if (!entryWorkers.length){
-      el.wList.innerHTML = '<p class="wlist-empty">이름을 넣으면 여기에 사람별 <b>노임단가</b>·<b>공제구분</b> 칸이 생깁니다. 이름 없이 인원만 적어도 기록은 저장됩니다.</p>';
+      el.wList.innerHTML = '<p class="wlist-empty">이름을 넣으면 여기에 사람별 <b>노임단가</b>·<b>공수</b>·<b>공제구분</b> 칸이 생깁니다. 이름 없이 인원만 적어도 기록은 저장됩니다.</p>';
     }else{
-      let html = '';
+      let html = '<div class="whead"><span>이름</span><span>노임단가</span><span>공수</span><span>공제</span><span></span></div>';
       for (let i=0;i<entryWorkers.length;i++){
         const w = entryWorkers[i];
         const n = esc(w.name);
+        const g = gongsuOf(w);
         html += '<div class="wrow" data-wname="' + n + '">' +
           '<span class="wname">' + n + '</span>' +
           '<input class="wage num" type="text" inputmode="numeric" autocomplete="off" value="' + (w.wage ? fmtWon(w.wage) : '') + '" placeholder="단가" data-wage="' + n + '" aria-label="' + n + ' 노임단가">' +
+          '<select class="wgsu" data-wgsu="' + n + '"' + (g < 1 ? ' data-half="1"' : '') + ' aria-label="' + n + ' 공수">' + gongsuOptions(g) + '</select>' +
           '<select class="wded" data-wded="' + n + '" aria-label="' + n + ' 공제구분">' + deductOptions(w.deduct) + '</select>' +
           '<button type="button" class="wx" data-wdel="' + n + '" aria-label="' + n + ' 빼기">×</button>' +
         '</div>';
@@ -1627,12 +1686,15 @@ function hash_(str) {
     if (!el.wSum) return;
     if (!entryWorkers.length){ el.wSum.innerHTML = ''; return; }
     let gross = 0;
+    let gongsu = 0;
     let noWage = 0;
     for (let i=0;i<entryWorkers.length;i++){
-      const w = entryWorkers[i].wage;
-      if (w > 0) gross += w; else noWage++;
+      const w = entryWorkers[i];
+      const g = gongsuOf(w);
+      gongsu += g;
+      if (w.wage > 0) gross += w.wage * g; else noWage++;
     }
-    let html = entryWorkers.length + '명 · 하루 노무비 <b>' + fmtWon(gross) + '원</b>';
+    let html = entryWorkers.length + '명 · ' + fmtGongsu(gongsu) + '공수 · 하루 노무비 <b>' + fmtWon(Math.round(gross)) + '원</b>';
     if (noWage) html += ' · 단가 미입력 <b>' + noWage + '명</b>';
     el.wSum.innerHTML = html;
   }
@@ -1711,7 +1773,8 @@ function hash_(str) {
       entryWorkers.push({
         name: n,
         wage: d ? numOf(d.wage) : allWage,
-        deduct: d ? normDeduct(d.deduct) : 'normal'
+        deduct: d ? normDeduct(d.deduct) : 'normal',
+        gongsu: 1
       });
       added++;
     }
@@ -1811,7 +1874,8 @@ function hash_(str) {
     let html = '<div class="rec-names">';
     for (let i=0;i<ws.length;i++){
       const w = ws[i];
-      html += '<span class="nm">' + esc(w.name) + (w.wage ? '<i>' + fmtWonShort(w.wage) + '</i>' : '') + '</span>';
+      const g = gongsuOf(w);
+      html += '<span class="nm">' + esc(w.name) + (w.wage ? '<i>' + fmtWonShort(w.wage) + '</i>' : '') + (g !== 1 ? '<em>' + fmtGongsu(g) + '</em>' : '') + '</span>';
     }
     if (rest > 0) html += '<span class="nm nm-rest">외 ' + rest + '명</span>';
     return html + '</div>';
@@ -1954,8 +2018,12 @@ function hash_(str) {
           r = byName[w.name] = { name:w.name, days:{}, dedCnt:{}, wages:{}, count:0 };
           order.push(w.name);
         }
-        if (r.days[d] === undefined){ r.days[d] = w.wage; r.count++; }
-        else if (w.wage > r.days[d]){ r.days[d] = w.wage; }   // 같은 날 중복은 큰 단가 하나
+        // 그 날 그 사람의 칸: 단가·공제구분은 하나(같은 날 중복은 큰 단가), 공수는 더한다
+        const cell = r.days[d] || (r.days[d] = { wage:0, gongsu:0 });
+        if (w.wage > cell.wage) cell.wage = w.wage;
+        const g = gongsuOf(w);
+        if (g > 0 && !(cell.gongsu > 0)) r.count++;
+        cell.gongsu = Math.round((cell.gongsu + g) * 100) / 100;
         r.dedCnt[w.deduct] = (r.dedCnt[w.deduct] || 0) + 1;
         if (w.wage > 0) r.wages[w.wage] = (r.wages[w.wage] || 0) + 1;
       }
@@ -1973,9 +2041,12 @@ function hash_(str) {
       r.deduct = normDeduct(deduct);
       r.wage = wage;
       r.mixed = Object.keys(r.wages).length > 1;
-      const dayWages = [];
-      for (const dk in r.days){ dayWages.push(r.days[dk]); }
-      r.calc = calcLabor(dayWages, r.deduct);
+      const dayGongsu = [];
+      for (const dk in r.days){
+        const g = r.days[dk].gongsu;
+        if (g > 0) dayGongsu.push(g);
+      }
+      r.calc = calcLabor(dayGongsu, r.wage, r.deduct);
       if (!(wage > 0)) noWage++;
       rows.push(r);
     }
@@ -1998,15 +2069,15 @@ function hash_(str) {
           hit = true;
           const wage = (patch.wage === undefined) ? w.wage : numOf(patch.wage);
           const deduct = patch.deduct ? patch.deduct : w.deduct;
-          nw.push({ name:w.name, wage:wage, deduct:deduct });
+          nw.push({ name:w.name, wage:wage, deduct:deduct, gongsu:gongsuOf(w) });
         }else{
-          nw.push({ name:w.name, wage:w.wage, deduct:w.deduct });
+          nw.push({ name:w.name, wage:w.wage, deduct:w.deduct, gongsu:gongsuOf(w) });
         }
       }
       if (!hit) continue;
       let same = true;
       for (let j=0;j<nw.length;j++){
-        if (nw[j].wage !== ws[j].wage || nw[j].deduct !== ws[j].deduct){ same = false; break; }
+        if (nw[j].wage !== ws[j].wage || nw[j].deduct !== ws[j].deduct || nw[j].gongsu !== gongsuOf(ws[j])){ same = false; break; }
       }
       if (same) continue;
       const next = Object.assign({}, e, {
@@ -2026,7 +2097,7 @@ function hash_(str) {
 
   function mstatHtml(s){
     return '<div class="mstat-i"><span class="mstat-l">총 인원</span><span class="mstat-v num">' + s.people + '<i>명</i></span></div>' +
-      '<div class="mstat-i"><span class="mstat-l">총 공수</span><span class="mstat-v num">' + s.days + '<i>공수</i></span></div>' +
+      '<div class="mstat-i"><span class="mstat-l">총 공수</span><span class="mstat-v num">' + fmtGongsu(s.gongsu) + '<i>공수</i></span></div>' +
       '<div class="mstat-i"><span class="mstat-l">노무비 총액</span><span class="mstat-v num">' + fmtWon(s.gross) + '<i>원</i></span></div>' +
       '<div class="mstat-i"><span class="mstat-l">공제 합계</span><span class="mstat-v num">' + fmtWon(s.ded) + '<i>원</i></span></div>' +
       '<div class="mstat-i hero"><span class="mstat-l">차감지급액 합계</span><span class="mstat-v num">' + fmtWon(s.net) + '<i>원</i></span></div>';
@@ -2062,11 +2133,12 @@ function hash_(str) {
 
     const data = monthData();
     const dim = daysInMonth(monthSel);
-    const sum = { people:0, days:0, gross:0, ded:0, net:0, incomeTax:0, resident:0, health:0, pension:0, employ:0 };
+    const sum = { people:0, days:0, gongsu:0, gross:0, ded:0, net:0, incomeTax:0, resident:0, health:0, pension:0, employ:0 };
     for (let i=0;i<data.rows.length;i++){
       const c = data.rows[i].calc;
       sum.people++;
       sum.days += c.days;
+      sum.gongsu += c.gongsu;
       sum.gross += c.gross;
       sum.ded += c.total;
       sum.net += c.net;
@@ -2076,10 +2148,11 @@ function hash_(str) {
       sum.pension += c.pension;
       sum.employ += c.employ;
     }
+    sum.gongsu = Math.round(sum.gongsu * 100) / 100;
     if (el.mStat) el.mStat.innerHTML = mstatHtml(sum);
 
     el.mMeta.textContent = data.rows.length
-      ? (data.rows.length + '명 · 공수 ' + sum.days + ' · 실지급 ' + fmtWon(sum.net) + '원')
+      ? (data.rows.length + '명 · 공수 ' + fmtGongsu(sum.gongsu) + ' · 실지급 ' + fmtWon(sum.net) + '원')
       : '기록 없음';
     if (el.tabMonthCnt) el.tabMonthCnt.textContent = data.rows.length ? data.rows.length + '명' : '';
 
@@ -2146,15 +2219,18 @@ function hash_(str) {
       body += '<tr data-mname="' + n + '"><td class="c-name">' + n + '</td>';
       body += '<td class="c-ded"><select class="wded" data-mded="' + n + '" aria-label="' + n + ' 공제구분">' + deductOptions(r.deduct) + '</select></td>';
       for (let d=1; d<=dim; d++){
-        if (r.days[d] !== undefined){
-          dayTotal[d]++;
-          body += '<td class="' + dayCls(d) + ' has"><b>1</b></td>';
+        const cell = r.days[d];
+        if (cell && cell.gongsu > 0){
+          const g = cell.gongsu;
+          dayTotal[d] = Math.round((dayTotal[d] + g) * 100) / 100;
+          const cls = (g < 1) ? 'half' : (g > 1 ? 'multi' : '');
+          body += '<td class="' + dayCls(d) + ' has"><b' + (cls ? ' class="' + cls + '"' : '') + '>' + fmtGongsu(g) + '</b></td>';
         }else{
           body += '<td class="' + dayCls(d) + '"></td>';
         }
       }
       body += '<td class="c-money num">' + c.days + '</td>';
-      body += '<td class="c-money num">' + c.days + '</td>';
+      body += '<td class="c-money num">' + fmtGongsu(c.gongsu) + '</td>';
       body += '<td class="c-money"><input class="wage num" type="text" inputmode="numeric" autocomplete="off" data-mwage="' + n + '" value="' + (r.wage > 0 ? fmtWon(r.wage) : '') + '" placeholder="단가" aria-label="' + n + ' 노임단가"></td>';
       body += money(c.gross);
       body += money(c.incomeTax);
@@ -2169,9 +2245,9 @@ function hash_(str) {
     body += '</tbody>';
 
     let foot = '<tfoot><tr class="total"><td class="c-name">TOTAL</td><td class="c-ded"></td>';
-    for (let d=1; d<=dim; d++){ foot += '<td class="num">' + (dayTotal[d] || '') + '</td>'; }
+    for (let d=1; d<=dim; d++){ foot += '<td class="num">' + (dayTotal[d] ? fmtGongsu(dayTotal[d]) : '') + '</td>'; }
     foot += '<td class="c-money num">' + sum.days + '</td>';
-    foot += '<td class="c-money num">' + sum.days + '</td>';
+    foot += '<td class="c-money num">' + fmtGongsu(sum.gongsu) + '</td>';
     foot += '<td class="c-money"></td>';
     foot += '<td class="c-money num">' + fmtWon(sum.gross) + '</td>';
     foot += '<td class="c-money num">' + fmtWon(sum.incomeTax) + '</td>';
@@ -2184,7 +2260,7 @@ function hash_(str) {
     foot += '</tr></tfoot>';
 
     el.mGrid.innerHTML = head + body + foot;
-    el.mCsvMeta.textContent = data.rows.length + '명 · 공수 ' + sum.days;
+    el.mCsvMeta.textContent = data.rows.length + '명 · 공수 ' + fmtGongsu(sum.gongsu);
   }
 
   function exportMonthCsv(){
@@ -2195,30 +2271,36 @@ function hash_(str) {
     for (let d=1; d<=dim; d++){ head.push(String(d)); }
     head.push('출력일수','공수','노임단가','노무비총액','갑근세','주민세','건강·요양','국민연금','고용보험','공제계','차감지급액');
     rows.push(head);
-    const sum = { days:0, gross:0, incomeTax:0, resident:0, health:0, pension:0, employ:0, total:0, net:0 };
+    const sum = { days:0, gongsu:0, gross:0, incomeTax:0, resident:0, health:0, pension:0, employ:0, total:0, net:0 };
     for (let i=0;i<data.rows.length;i++){
       const r = data.rows[i];
       const c = r.calc;
       const line = [r.name, DEDUCT_NOTE[r.deduct] || '일반'];
-      for (let d=1; d<=dim; d++){ line.push(r.days[d] !== undefined ? '1' : ''); }
-      line.push(String(c.days), String(c.days), String(r.wage || 0), String(c.gross));
+      for (let d=1; d<=dim; d++){
+        const cell = r.days[d];
+        line.push(cell && cell.gongsu > 0 ? fmtGongsu(cell.gongsu) : '');
+      }
+      line.push(String(c.days), fmtGongsu(c.gongsu), String(r.wage || 0), String(c.gross));
       line.push(String(c.incomeTax), String(c.resident), String(c.health));
       line.push(c.pensionEx ? c.pensionEx : String(c.pension));
       line.push(c.employEx ? c.employEx : String(c.employ));
       line.push(String(c.total), String(c.net));
       rows.push(line);
-      sum.days += c.days; sum.gross += c.gross; sum.incomeTax += c.incomeTax;
+      sum.days += c.days; sum.gongsu += c.gongsu; sum.gross += c.gross; sum.incomeTax += c.incomeTax;
       sum.resident += c.resident; sum.health += c.health;
       sum.pension += c.pension; sum.employ += c.employ;
       sum.total += c.total; sum.net += c.net;
     }
     const tot = ['TOTAL',''];
     for (let d=1; d<=dim; d++){
-      let n = 0;
-      for (let i=0;i<data.rows.length;i++){ if (data.rows[i].days[d] !== undefined) n++; }
-      tot.push(String(n || ''));
+      let g = 0;
+      for (let i=0;i<data.rows.length;i++){
+        const cell = data.rows[i].days[d];
+        if (cell && cell.gongsu > 0) g += cell.gongsu;
+      }
+      tot.push(g ? fmtGongsu(Math.round(g * 100) / 100) : '');
     }
-    tot.push(String(sum.days), String(sum.days), '', String(sum.gross));
+    tot.push(String(sum.days), fmtGongsu(Math.round(sum.gongsu * 100) / 100), '', String(sum.gross));
     tot.push(String(sum.incomeTax), String(sum.resident), String(sum.health), String(sum.pension), String(sum.employ));
     tot.push(String(sum.total), String(sum.net));
     rows.push(tot);
@@ -2352,7 +2434,7 @@ function hash_(str) {
     const task = [selectedTask, detail].filter(Boolean).join(' · ');
     const note = el.fNote.value.trim();
     const nm = wNames();
-    const ws = entryWorkers.map(function(w){ return { name:w.name, wage:numOf(w.wage), deduct:normDeduct(w.deduct) }; });
+    const ws = entryWorkers.map(function(w){ return { name:w.name, wage:numOf(w.wage), deduct:normDeduct(w.deduct), gongsu:gongsuOf(w) }; });
 
     let ok = true;
     if (!selectedSite){ el.siteErr.hidden = false; ok = false; } else { el.siteErr.hidden = true; }
@@ -2415,12 +2497,13 @@ function hash_(str) {
   }
   function exportCsv(){
     const list = filtered().slice().sort(cmpEntry);
-    const rows = [['작업일자','요일','현장명','공종/작업내용','작업인원(명)','투입인원 명단','비고','인원별 노임단가·공제']];
+    const rows = [['작업일자','요일','현장명','공종/작업내용','작업인원(명)','투입인원 명단','비고','인원별 노임단가·공수·공제']];
     for (let i=0;i<list.length;i++){
       const e = list[i];
       const ws = workersOf(e);
       const wtext = ws.map(function(w){
-        return w.name + (w.wage ? ' ' + w.wage : '') + (w.deduct !== 'normal' ? ' ' + DEDUCT_NOTE[w.deduct] : '');
+        return w.name + (w.wage ? ' ' + w.wage : '') + ' · ' + fmtGongsu(gongsuOf(w)) + '공수' +
+          (w.deduct !== 'normal' ? ' · ' + DEDUCT_NOTE[w.deduct] : '');
       }).join(' / ');
       rows.push([e.date, uniqDays(e.date), e.site, e.task || '', String(crewOf(e)), namesOf(e).join(', '), e.note || '', wtext]);
     }
@@ -2536,6 +2619,14 @@ function hash_(str) {
       renderWSum();
     }, true);
     el.wList.addEventListener('change', function(ev){
+      const gs = ev.target.closest('[data-wgsu]');
+      if (gs){
+        const g = gongsuOf(gs.value);
+        setWorker(gs.getAttribute('data-wgsu'), { gongsu: g });
+        if (g < 1) gs.setAttribute('data-half','1'); else gs.removeAttribute('data-half');
+        renderWSum();
+        return;
+      }
       const sel = ev.target.closest('[data-wded]');
       if (!sel) return;
       setWorker(sel.getAttribute('data-wded'), { deduct: normDeduct(sel.value) });
@@ -2752,7 +2843,7 @@ function hash_(str) {
   }
 
   /* ============ 독립 웹앱: 설정 · 동기화 · 백업 ============ */
-  const APP_VERSION = '1.2.1';
+  const APP_VERSION = '1.2.2';
   const K_URL = 'cfg:syncUrl';
   const K_LAST = 'sync:last';        // 마지막으로 시트에 보낸 때
   const K_PULL = 'sync:pulledAt';    // 마지막으로 시트에서 가져온 때
@@ -2831,7 +2922,7 @@ function hash_(str) {
   }
   function wKey(list){
     const out = [];
-    for (let i=0;i<(list || []).length;i++){ out.push(list[i].name + ':' + numOf(list[i].wage) + ':' + normDeduct(list[i].deduct)); }
+    for (let i=0;i<(list || []).length;i++){ out.push(list[i].name + ':' + numOf(list[i].wage) + ':' + normDeduct(list[i].deduct) + ':' + fmtGongsu(gongsuOf(list[i]))); }
     return out.join('|');
   }
 
@@ -3198,7 +3289,7 @@ function hash_(str) {
           const w = r.workers[j] || {};
           const wn = cleanName(w.name);
           if (!wn) continue;
-          wmap[wn] = { wage: numOf(w.wage), deduct: normDeduct(w.deduct) };
+          wmap[wn] = { wage: numOf(w.wage), deduct: normDeduct(w.deduct), gongsu: gongsuOf(w) };
         }
       }
       const prevW = {};
@@ -3216,7 +3307,8 @@ function hash_(str) {
         wlist.push({
           name: wn,
           wage: m ? m.wage : (p ? p.wage : (d ? numOf(d.wage) : 0)),
-          deduct: m ? m.deduct : (p ? p.deduct : (d ? normDeduct(d.deduct) : 'normal'))
+          deduct: m ? m.deduct : (p ? p.deduct : (d ? normDeduct(d.deduct) : 'normal')),
+          gongsu: m ? m.gongsu : (p ? gongsuOf(p) : 1)
         });
       }
       const e = {
