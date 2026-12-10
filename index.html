@@ -2237,6 +2237,7 @@ function hash_(str) {
   const K_PULL = 'sync:pulledAt';    // 마지막으로 시트에서 가져온 때
   const K_KNOWN = 'sync:known';      // 시트에 있던 id 목록(시트에서 지운 행을 알아보는 데 쓴다)
   const K_PUSHED = 'sync:pushedAt';  // 마지막 성공 전송 시각(상태 표시·문제 확인용)
+  const K_SEEN = 'sync:seen';        // 이 시트를 한 번이라도 읽거나 쓴 적이 있는지
   const K_ERR = 'sync:err';
   const K_PEND = 'sync:pending';
   const K_TIP = 'cfg:installTip';
@@ -2329,6 +2330,13 @@ function hash_(str) {
   async function pushSnapshot(manual){
     const url = syncUrl();
     if (!url) return false;
+    // 이 시트를 아직 한 번도 읽지 않았다면 보내지 않는다(시트에 있던 기록을 빈 목록으로 덮어쓰는 일 방지)
+    if (lsGet(K_SEEN) !== '1'){
+      if (syncTimer) clearTimeout(syncTimer);
+      updateSyncLine('시트를 먼저 읽어야 보낼 수 있습니다', 'err');
+      if (manual) toast('시트를 아직 읽지 않았습니다 · 시트 내용을 지우지 않으려고 보내지 않았습니다');
+      return false;
+    }
     if (syncing){
       if (syncTimer) clearTimeout(syncTimer);
       syncTimer = setTimeout(function(){ pushSnapshot(false); }, 1500);
@@ -2376,6 +2384,7 @@ function hash_(str) {
       lsDel(K_PEND);
       lsSet(K_LAST, String(now));
       lsSet(K_PUSHED, String(now));
+      lsSet(K_SEEN, '1');
       lsDel(K_ERR);
       // 시트가 실제로 저장했다고 알려 준 id 만 '시트에 있는 기록'으로 기억한다
       if (saved) setKnown(saved);
@@ -2453,6 +2462,7 @@ function hash_(str) {
     readAll();
     setKnown(Object.keys(incoming));
     lsSet(K_PULL, String(Date.now()));
+    lsSet(K_SEEN, '1');
     lsDel(K_ERR);
 
     if (merged.added + merged.updated + removed){
@@ -2485,11 +2495,16 @@ function hash_(str) {
       return;
     }
     if (pr.reason === 'no-url' || pr.reason === 'busy'){ toast('잠시 뒤 다시 시도해 주세요'); return; }
+    if (lsGet(K_SEEN) !== '1'){
+      updateSyncLine();
+      toast('시트를 읽지 못해 보내지 않았습니다 · 스크립트를 새 버전으로 배포했는지 확인하세요');
+      return;
+    }
     pushSnapshot(true);
   }
   function autoPull(){
     if (!syncUrl() || syncing) return;
-    if (lsGet(K_PEND) === '1') return;           // 아직 시트로 못 보낸 편집이 있으면 그걸 먼저 보낸다
+    if (lsGet(K_PEND) === '1' && lsGet(K_SEEN) === '1') return;   // 아직 시트로 못 보낸 편집이 있으면 그걸 먼저 보낸다
     if (Date.now() - lastPullTry < 8000) return;
     pullFromSheet({ quiet:true });
   }
@@ -2838,10 +2853,10 @@ function hash_(str) {
       const prev = syncUrl();
       if (v && v !== prev){
         // 시트가 바뀌면 예전 시트 기준 기억(있던 id)을 버린다 — 다른 시트의 행을 이 기기에서 지우지 않도록
-        lsDel(K_KNOWN); lsDel(K_PULL); lsDel(K_PUSHED);
+        lsDel(K_KNOWN); lsDel(K_PULL); lsDel(K_PUSHED); lsDel(K_SEEN);
       }
       if (v){ lsSet(K_URL, v); lsSet(K_PEND, '1'); }
-      else { lsDel(K_URL); lsDel(K_PEND); lsDel(K_ERR); lsDel(K_KNOWN); lsDel(K_PULL); lsDel(K_PUSHED); }
+      else { lsDel(K_URL); lsDel(K_PEND); lsDel(K_ERR); lsDel(K_KNOWN); lsDel(K_PULL); lsDel(K_PUSHED); lsDel(K_SEEN); }
       renderGearBadge();
       renderSyncMeta();
       openSettings();
@@ -2857,7 +2872,7 @@ function hash_(str) {
       askConfirm('동기화 연결 해제', '구글 시트 주소만 지웁니다. 시트에 이미 쌓인 기록은 그대로 남습니다.', '연결 해제', true).then(function(yes){
         if (!yes) return;
         lsDel(K_URL); lsDel(K_PEND); lsDel(K_ERR); lsDel(K_LAST);
-        lsDel(K_KNOWN); lsDel(K_PULL); lsDel(K_PUSHED);
+        lsDel(K_KNOWN); lsDel(K_PULL); lsDel(K_PUSHED); lsDel(K_SEEN);
         renderGearBadge();
         renderSyncMeta();
         openSettings();
@@ -2990,6 +3005,7 @@ function hash_(str) {
     // 앱을 열 때: 못 보낸 기록이 있으면 먼저 보내고, 없으면 시트의 최신 목록을 가져온다
     if (syncUrl()){
       setTimeout(function(){
+        if (lsGet(K_SEEN) !== '1'){ pullFromSheet({ quiet:true }); return; }
         if (lsGet(K_PEND) === '1') pushSnapshot(false);
         else pullFromSheet({ quiet:true });
       }, 1600);
