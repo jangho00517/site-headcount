@@ -144,11 +144,11 @@ form{padding:13px 14px 14px}
 .date-wrap{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 .date-wrap .input{flex:1 1 150px;min-width:0}
 .day-quick{display:flex;gap:6px;flex:none}
-.qbtn{
+.qbtn,.cqbtn{
   min-height:44px;padding:0 12px;border-radius:11px;border:1px solid var(--line-2);
   background:var(--card);color:var(--ink-2);font-size:12.5px;font-weight:800;cursor:pointer;
 }
-.qbtn:active{transform:translateY(1px)}
+.qbtn:active,.cqbtn:active{transform:translateY(1px)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{
   display:inline-flex;align-items:center;gap:6px;
@@ -667,6 +667,118 @@ a.btn-export{text-decoration:none;color:var(--ink)}
   .sheet-body{padding:16px 18px 4px}
   .sheet-foot{padding:11px 18px 15px}
 }
+/* ============ v1.3 자재·장비·관리비 · 현장 원장 ============ */
+.seg{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--card-2)}
+.seg button{
+  flex:1 1 0;min-width:0;min-height:38px;padding:0 4px;border:0;border-radius:8px;
+  background:transparent;color:var(--ink-2);font-size:12px;font-weight:800;line-height:1.1;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.moneyline{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);
+  font-size:11.5px;font-weight:800;color:var(--ink-2);
+}
+.moneyline b{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.moneyline.due b{color:#8a5c00}
+@media (prefers-color-scheme: dark){ .moneyline.due b{color:var(--amber)} }
+.cval{margin:6px 0 0;font-size:11.5px;font-weight:800;color:var(--ink-3)}
+.cval b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cgrid{display:grid;gap:9px}
+.cgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cgrid .lab{margin-bottom:5px}
+.cfilters{
+  display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;
+  border-bottom:1px solid var(--line);background:var(--card-2);
+}
+.cfilters .input{flex:1 1 108px;min-width:96px;min-height:34px;font-size:13px;padding:4px 8px;border-radius:9px}
+.cfilters .cchips{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 100%}
+.crow{padding:10px 14px;border-bottom:1px solid var(--line)}
+.crow:last-child{border-bottom:0}
+.crow-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cbadge{
+  flex:none;font-size:9.5px;font-weight:800;line-height:1.4;padding:1px 5px;border-radius:4px;
+  border:1px solid var(--line-2);color:var(--ink-3);background:var(--card-2);
+}
+.cbadge.mgmt{color:#2f6f9f;border-color:rgba(47,111,159,.45);background:rgba(47,111,159,.1)}
+.cbadge.mat{color:#3f7d4a;border-color:rgba(63,125,74,.45);background:rgba(63,125,74,.1)}
+.cbadge.equip{color:#a87b16;border-color:rgba(168,123,22,.5);background:rgba(168,123,22,.12)}
+@media (prefers-color-scheme: dark){
+  .cbadge.mgmt{color:#7fb4d8}
+  .cbadge.mat{color:#7dc08a}
+  .cbadge.equip{color:var(--amber)}
+}
+.crow-item{font-size:13.5px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow-date{font-size:10.5px;font-weight:800;color:var(--ink-3);margin-left:auto}
+.crow-acts{display:flex;gap:4px;flex:none}
+.crow-meta{font-size:10.5px;font-weight:700;color:var(--ink-3);margin-top:3px;overflow-wrap:anywhere}
+.crow-money{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:5px;font-size:11px;font-weight:700;color:var(--ink-3)}
+.crow-money b{font-size:12px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.crow-money .crow-due b{color:#8a5c00}
+.crow-money .crow-due.done{color:#3f9a5b;font-weight:800}
+@media (prefers-color-scheme: dark){ .crow-money .crow-due b{color:var(--amber)} }
+.cbtn{
+  min-height:31px;padding:0 9px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);
+  font-size:11px;font-weight:800;white-space:nowrap;
+}
+.cbtn:active{transform:translateY(1px)}
+.cbtn.solid{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.cbtn.warn{color:var(--danger);border-color:rgba(192,65,41,.4)}
+.cbtn.wide{width:100%;min-height:36px;margin-top:7px}
+/* 현장 원장 표 */
+table.lgr{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-variant-numeric:tabular-nums}
+.lgr th,.lgr td{
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:0 7px;white-space:nowrap;text-align:right;height:33px;
+  font-size:11.5px;font-weight:700;color:var(--ink);background:var(--card);
+}
+.lgr thead th{
+  height:38px;background:var(--card-2);color:var(--ink-2);text-align:center;
+  font-size:9.5px;font-weight:800;line-height:1.12;padding:3px 4px;
+}
+.lgr td.lg-name,.lgr th.lg-name{
+  position:sticky;left:0;z-index:3;text-align:left;
+  min-width:96px;max-width:124px;overflow:hidden;text-overflow:ellipsis;
+  font-size:12px;font-weight:800;border-right:1px solid var(--line-2);
+}
+.lgr thead th.lg-name{z-index:5;background:var(--card-2)}
+.lgr th.lg-m,.lgr th.lg-d{width:68px;min-width:68px}
+.lgr th.lg-d{width:84px;min-width:84px}
+.lgr tr.lg-grp td{
+  height:29px;background:var(--board);color:var(--board-ink);border-right:0;
+  font-size:11px;font-weight:800;letter-spacing:.03em;text-align:left;padding:0 9px;
+}
+.lgr tr.lg-grp td .lg-grp-n{color:var(--board-ink-2);font-weight:700;margin-left:7px;letter-spacing:0;font-size:10px}
+.lgr tr.lg-sub td{background:var(--card-2);font-weight:800;color:var(--ink);border-top:1px solid var(--line-2)}
+.lgr tr.lg-total td{background:rgba(247,200,26,.17);font-weight:800;font-size:12px;color:var(--ink);border-bottom:0}
+.lgr td.lg-due{font-weight:800;color:#8a5c00}
+@media (prefers-color-scheme: dark){ .lgr td.lg-due{color:var(--amber)} }
+.lgr td.lg-d{text-align:center;font-size:10.5px;color:var(--ink-2);padding:0 3px}
+.lgr td.lg-name .lg-pay{
+  display:inline-block;margin-left:5px;padding:0 5px;height:18px;line-height:16px;
+  border-radius:4px;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink-2);
+  font-size:9.5px;font-weight:800;cursor:pointer;vertical-align:1px;
+}
+.lgr td input.lpaid{
+  width:64px;height:26px;border:1px solid var(--line-2);border-radius:6px;background:var(--card);
+  color:var(--ink);font:inherit;font-size:11px;font-weight:800;text-align:right;padding:0 4px;
+  font-variant-numeric:tabular-nums;
+}
+.lgr td input.ldate{
+  width:96px;height:26px;border:1px solid var(--line-2);border-radius:6px;background:var(--card);
+  color:var(--ink);font:inherit;font-size:10.5px;font-weight:700;padding:0 2px;
+}
+.lgr td input.lpaid:focus,.lgr td input.ldate:focus{outline:2px solid var(--amber);outline-offset:-1px}
+.lgr td.empty{height:auto;padding:22px 14px;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-3);white-space:normal;line-height:1.6}
+/* 지급 관리 시트 */
+.payrow{padding:10px 0;border-bottom:1px dashed var(--line)}
+.payrow:last-child{border-bottom:0}
+.payrow-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800}
+.payrow-sub{font-size:10.5px;font-weight:700;color:var(--ink-3);margin-top:2px}
+.payrow-in{display:flex;gap:6px;margin-top:7px}
+.payrow-in .input{flex:1 1 auto;min-height:38px;font-size:14px;border-radius:9px}
 /* ============ wide ============ */
 @media (min-width:560px){
   .kpi-v{font-size:28px}
@@ -687,6 +799,11 @@ a.btn-export{text-decoration:none;color:var(--ink)}
   .days{padding:15px 14px 13px}
   .day-plot{height:62px}
   .day-plot i{width:12px}
+}
+@media (max-width:479px){
+  .viewtabs{flex-wrap:wrap}
+  .viewtab{flex:1 1 calc(50% - 2px);font-size:12px}
+  .viewtab .cnt{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
@@ -755,6 +872,8 @@ a.btn-export{text-decoration:none;color:var(--ink)}
   <div class="viewtabs" role="tablist" aria-label="보기 선택">
     <button type="button" class="viewtab" data-view="daily" role="tab" aria-selected="true">일일 기록</button>
     <button type="button" class="viewtab" data-view="monthly" role="tab" aria-selected="false">월별 출역표 <span class="cnt" id="tabMonthCnt"></span></button>
+    <button type="button" class="viewtab" data-view="cost" role="tab" aria-selected="false">자재·장비·관리비</button>
+    <button type="button" class="viewtab" data-view="ledger" role="tab" aria-selected="false">현장 원장</button>
   </div>
 
   <div id="viewDaily" class="cols">
@@ -924,6 +1043,185 @@ a.btn-export{text-decoration:none;color:var(--ink)}
             <path d="M6.8 17.5a3.6 3.6 0 0 1-.4-7.2 5 5 0 0 1 9.6-1.2 3.9 3.9 0 0 1 .5 7.7"/><path d="M12 11.4v8"/><path d="M9.2 16.7 12 19.5l2.8-2.8"/>
           </svg>
           구글 시트 동기화 <small id="mSyncMeta">꺼짐</small>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div id="viewCost" class="cols" hidden>
+    <div class="col-left">
+      <section class="card" id="costFormCard">
+        <div class="card-head">
+          <h2>지출 입력</h2>
+          <span class="card-meta" id="costMode">새 지출</span>
+        </div>
+        <form id="costForm" novalidate>
+          <div class="frow">
+            <label class="lab" for="c-date">지출일자</label>
+            <div class="date-wrap">
+              <input type="date" id="c-date" class="input num">
+              <div class="day-quick">
+                <button type="button" class="cqbtn" data-cday="0">오늘</button>
+                <button type="button" class="cqbtn" data-cday="1">어제</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="frow">
+            <span class="lab">현장</span>
+            <div class="chips" id="costSiteChips"></div>
+            <div class="newsite" id="costNewSiteRow" hidden>
+              <input type="text" id="costNewSiteName" class="input" placeholder="새 현장 이름" maxlength="24" autocomplete="off">
+              <button type="button" class="ns-ok" id="costNewSiteAdd">추가</button>
+              <button type="button" id="costNewSiteCancel">취소</button>
+            </div>
+            <p class="err" id="costSiteErr" hidden>현장을 선택해 주세요</p>
+          </div>
+
+          <div class="frow">
+            <span class="lab">분류</span>
+            <div class="seg" id="costCat" role="group" aria-label="지출 분류">
+              <button type="button" data-ccat="mgmt" aria-pressed="true">일반관리비</button>
+              <button type="button" data-ccat="mat" aria-pressed="false">자재비</button>
+              <button type="button" data-ccat="equip" aria-pressed="false">장비비</button>
+            </div>
+          </div>
+
+          <div class="frow">
+            <label class="lab" for="c-item" id="costItemLab">항목</label>
+            <div class="chips" id="costItemChips"></div>
+            <input type="text" id="c-item" class="input" style="margin-top:8px" placeholder="식대" autocomplete="off" maxlength="30">
+          </div>
+
+          <div class="frow" id="costQtyRow" hidden>
+            <div class="cgrid two">
+              <div>
+                <label class="lab" for="c-qty">수량</label>
+                <input type="text" id="c-qty" class="input num" inputmode="decimal" placeholder="0.4" autocomplete="off">
+              </div>
+              <div>
+                <label class="lab" for="c-unit">단가</label>
+                <input type="text" id="c-unit" class="input num" inputmode="numeric" placeholder="0" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="frow">
+            <label class="lab" for="c-supply" id="costSupplyLab">금액 (공급가액)</label>
+            <input type="text" id="c-supply" class="input num" inputmode="numeric" placeholder="0" autocomplete="off">
+          </div>
+
+          <div class="frow">
+            <span class="lab">세액 (부가세)</span>
+            <div class="seg" id="costVat" role="group" aria-label="세액 방식">
+              <button type="button" data-cvat="pct10" aria-pressed="false">부가세 10%</button>
+              <button type="button" data-cvat="zero" aria-pressed="true">면세 0원</button>
+              <button type="button" data-cvat="manual" aria-pressed="false">직접입력</button>
+            </div>
+            <input type="text" id="c-vatmanual" class="input num" style="margin-top:8px" inputmode="numeric" placeholder="세액 직접 입력" autocomplete="off" hidden>
+            <p class="cval" id="costVatOut">세액 0원</p>
+          </div>
+
+          <div class="frow">
+            <span class="lab">지급 관리</span>
+            <div class="moneyline"><span>합계 (공급가액+세액−공제)</span><b class="num" id="costTotalOut">0원</b></div>
+            <div class="cgrid two" style="margin-top:8px">
+              <div>
+                <label class="lab" for="c-paid">기지급액</label>
+                <input type="text" id="c-paid" class="input num" inputmode="numeric" placeholder="0" autocomplete="off">
+              </div>
+              <div>
+                <label class="lab" for="c-paidDate">지급일</label>
+                <input type="date" id="c-paidDate" class="input num">
+              </div>
+            </div>
+            <div class="cgrid two" style="margin-top:8px">
+              <div>
+                <label class="lab" for="c-deduct">공제금액</label>
+                <input type="text" id="c-deduct" class="input num" inputmode="numeric" placeholder="0" autocomplete="off">
+              </div>
+              <div style="display:flex;align-items:flex-end">
+                <button type="button" class="btn-mini" id="cPaidAll" style="width:100%">전액 지급</button>
+              </div>
+            </div>
+            <div class="moneyline due" style="margin-top:8px"><span>지급예정액</span><b class="num" id="costDueOut">0원</b></div>
+          </div>
+
+          <div class="frow">
+            <label class="lab" for="c-vendor">상호 (거래처)</label>
+            <input type="text" id="c-vendor" class="input" placeholder="선택" autocomplete="off" maxlength="30">
+          </div>
+
+          <div class="frow" style="margin-bottom:12px">
+            <label class="lab" for="c-note">비고</label>
+            <input type="text" id="c-note" class="input" placeholder="선택 (예: 판넬 2회, 사각노미)" autocomplete="off" maxlength="60">
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary" id="costSave">지출 추가</button>
+            <button type="button" class="btn-ghost" id="costCancel" hidden>취소</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="card">
+        <div class="card-head">
+          <h2>지출 내역</h2>
+          <span class="card-meta" id="costCount">0건</span>
+        </div>
+        <div class="cfilters" id="costFilters">
+          <select class="input" id="costMonth" aria-label="조회할 달"></select>
+          <select class="input" id="costSite" aria-label="현장 선택"></select>
+          <div class="cchips" id="costCatFilter">
+            <button type="button" class="fchip" data-cfcat="*" aria-pressed="true">전체</button>
+            <button type="button" class="fchip" data-cfcat="mgmt" aria-pressed="false">일반관리비</button>
+            <button type="button" class="fchip" data-cfcat="mat" aria-pressed="false">자재비</button>
+            <button type="button" class="fchip" data-cfcat="equip" aria-pressed="false">장비비</button>
+            <button type="button" class="fchip" id="costUnpaid" aria-pressed="false">미지급만</button>
+          </div>
+        </div>
+        <div id="costList"></div>
+        <div class="export-wrap">
+          <button type="button" class="btn-export" id="costCsvBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 19h14"/>
+            </svg>
+            지출내역 CSV <small id="costCsvMeta">엑셀 호환</small>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="viewLedger" hidden>
+    <section class="card mcard">
+      <div class="card-head">
+        <h2>현장 원장</h2>
+        <span class="card-meta" id="lgMeta">-</span>
+      </div>
+      <div class="mbar">
+        <button type="button" class="mstep" id="lgPrev" aria-label="이전 달">‹</button>
+        <div class="mpick"><select id="lgSel" aria-label="조회할 달"></select></div>
+        <button type="button" class="mstep" id="lgNext" aria-label="다음 달">›</button>
+      </div>
+      <div class="msites" id="lgSites"></div>
+      <div class="mstat" id="lgStat"></div>
+      <div class="sheetwrap"><table class="sheet lgr" id="lgGrid"></table></div>
+      <p class="mnote">노무비는 <b>월별 출역표</b>(노임단가·공수·공제)에서 자동으로 집계됩니다 · 노무비 기지급액·지급일은 월을 고르면 표에서 바로 고칠 수 있습니다 · 자재·장비·관리비 지급은 항목 옆 <b>지급</b>을 누르세요</p>
+      <div class="export-wrap mexport">
+        <button type="button" class="btn-export" id="lgCsvBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 19h14"/>
+          </svg>
+          원장 CSV 내보내기 <small id="lgCsvMeta">엑셀 호환</small>
+        </button>
+        <button type="button" class="btn-export" id="lgBackupBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3.5h7.5L19 9v11.5H6z"/><path d="M13 3.5V9h6"/><path d="M9 13h7M9 16.5h5"/>
+          </svg>
+          데이터 백업 (JSON) <small>원장 포함</small>
         </button>
       </div>
     </section>
@@ -1351,6 +1649,7 @@ function hash_(str) {
   /* ---------------- state ---------------- */
   let entries = [];
   let sites = [];
+  let costs = [];            // 자재·장비·관리비 지출(v1.3)
   let editingId = null;
   let selectedSite = null;
   let selectedTask = '';
@@ -1429,6 +1728,59 @@ function hash_(str) {
     el.mCsvBtn = document.getElementById('mCsvBtn');
     el.mCsvMeta = document.getElementById('mCsvMeta');
     el.toast = document.getElementById('toast');
+    /* v1.3 자재·장비·관리비 · 현장 원장 */
+    el.viewCost = document.getElementById('viewCost');
+    el.viewLedger = document.getElementById('viewLedger');
+    el.costForm = document.getElementById('costForm');
+    el.costFormCard = document.getElementById('costFormCard');
+    el.costMode = document.getElementById('costMode');
+    el.cDate = document.getElementById('c-date');
+    el.costSiteChips = document.getElementById('costSiteChips');
+    el.costNewSiteRow = document.getElementById('costNewSiteRow');
+    el.costNewSiteName = document.getElementById('costNewSiteName');
+    el.costNewSiteAdd = document.getElementById('costNewSiteAdd');
+    el.costNewSiteCancel = document.getElementById('costNewSiteCancel');
+    el.costSiteErr = document.getElementById('costSiteErr');
+    el.costCat = document.getElementById('costCat');
+    el.costItemLab = document.getElementById('costItemLab');
+    el.costItemChips = document.getElementById('costItemChips');
+    el.cItem = document.getElementById('c-item');
+    el.costQtyRow = document.getElementById('costQtyRow');
+    el.cQty = document.getElementById('c-qty');
+    el.cUnit = document.getElementById('c-unit');
+    el.costSupplyLab = document.getElementById('costSupplyLab');
+    el.cSupply = document.getElementById('c-supply');
+    el.costVat = document.getElementById('costVat');
+    el.cVatManual = document.getElementById('c-vatmanual');
+    el.costVatOut = document.getElementById('costVatOut');
+    el.costTotalOut = document.getElementById('costTotalOut');
+    el.cPaid = document.getElementById('c-paid');
+    el.cPaidDate = document.getElementById('c-paidDate');
+    el.cDeduct = document.getElementById('c-deduct');
+    el.cPaidAll = document.getElementById('cPaidAll');
+    el.costDueOut = document.getElementById('costDueOut');
+    el.cVendor = document.getElementById('c-vendor');
+    el.cNote = document.getElementById('c-note');
+    el.costSave = document.getElementById('costSave');
+    el.costCancel = document.getElementById('costCancel');
+    el.costCount = document.getElementById('costCount');
+    el.costMonth = document.getElementById('costMonth');
+    el.costSite = document.getElementById('costSite');
+    el.costCatFilter = document.getElementById('costCatFilter');
+    el.costUnpaid = document.getElementById('costUnpaid');
+    el.costList = document.getElementById('costList');
+    el.costCsvBtn = document.getElementById('costCsvBtn');
+    el.costCsvMeta = document.getElementById('costCsvMeta');
+    el.lgMeta = document.getElementById('lgMeta');
+    el.lgPrev = document.getElementById('lgPrev');
+    el.lgNext = document.getElementById('lgNext');
+    el.lgSel = document.getElementById('lgSel');
+    el.lgSites = document.getElementById('lgSites');
+    el.lgStat = document.getElementById('lgStat');
+    el.lgGrid = document.getElementById('lgGrid');
+    el.lgCsvBtn = document.getElementById('lgCsvBtn');
+    el.lgCsvMeta = document.getElementById('lgCsvMeta');
+    el.lgBackupBtn = document.getElementById('lgBackupBtn');
   }
 
   /* ---------------- helpers ---------------- */
@@ -1509,6 +1861,22 @@ function hash_(str) {
       const name = entries[i].site;
       if (name && !siteSet[name]){ siteSet[name] = true; sites.push(name); }
     }
+    /* 지출(자재·장비·관리비) 기록도 함께 읽는다 — 현장 목록에도 넣는다 */
+    costs = [];
+    for (let i=0;i<keys.length;i++){
+      const k = keys[i];
+      if (k.indexOf('cost:') !== 0) continue;
+      const raw = lsGet(k);
+      if (!raw) continue;
+      try{
+        const c = JSON.parse(raw);
+        if (!c || !c.id || !c.date || !c.site) continue;
+        const nc = normCost(c);
+        costs.push(nc);
+        if (nc.site && !siteSet[nc.site]){ siteSet[nc.site] = true; sites.push(nc.site); }
+      }catch(err){}
+    }
+    costs.sort(cmpCost);
     const lastUse = {};
     for (let i=0;i<entries.length;i++){
       if (!lastUse[entries[i].site]) lastUse[entries[i].site] = entries[i].date;
@@ -1957,6 +2325,8 @@ function hash_(str) {
     renderFilters();
     renderNameQuick();
     renderMonthly();
+    renderCostList();
+    renderLedger();
     renderSyncMeta();
   }
 
@@ -2332,24 +2702,28 @@ function hash_(str) {
   function loadView(){
     try{
       const q = new URLSearchParams(location.search).get('view');
-      if (q === 'monthly' || q === 'daily') return q;
+      if (q === 'monthly' || q === 'daily' || q === 'cost' || q === 'ledger') return q;
     }catch(e){}
     try{
       const v = sessionStorage.getItem('view');
-      if (v === 'monthly' || v === 'daily') return v;
+      if (v === 'monthly' || v === 'daily' || v === 'cost' || v === 'ledger') return v;
     }catch(e){}
     return 'daily';
   }
   function setView(v){
-    viewMode = (v === 'monthly') ? 'monthly' : 'daily';
+    viewMode = (v === 'monthly' || v === 'cost' || v === 'ledger') ? v : 'daily';
     try{ sessionStorage.setItem('view', viewMode); }catch(e){}
     if (el.viewDaily) el.viewDaily.hidden = viewMode !== 'daily';
     if (el.viewMonthly) el.viewMonthly.hidden = viewMode !== 'monthly';
+    if (el.viewCost) el.viewCost.hidden = viewMode !== 'cost';
+    if (el.viewLedger) el.viewLedger.hidden = viewMode !== 'ledger';
     for (let i=0;i<el.viewTabs.length;i++){
       const b = el.viewTabs[i];
       b.setAttribute('aria-selected', b.getAttribute('data-view') === viewMode ? 'true' : 'false');
     }
     if (viewMode === 'monthly') renderMonthly();
+    if (viewMode === 'cost') renderCostView();
+    if (viewMode === 'ledger') renderLedger();
   }
 
   /* ---------------- form ---------------- */
@@ -2843,7 +3217,7 @@ function hash_(str) {
   }
 
   /* ============ 독립 웹앱: 설정 · 동기화 · 백업 ============ */
-  const APP_VERSION = '1.2.2';
+  const APP_VERSION = '1.3.0';
   const K_URL = 'cfg:syncUrl';
   const K_LAST = 'sync:last';        // 마지막으로 시트에 보낸 때
   const K_PULL = 'sync:pulledAt';    // 마지막으로 시트에서 가져온 때
@@ -3240,11 +3614,12 @@ function hash_(str) {
     }, 5000);
   }
   async function doBackup(){
-    if (!entries.length){ toast('백업할 기록이 없습니다'); return; }
+    if (!entries.length && !costs.length){ toast('백업할 기록이 없습니다'); return; }
     const data = {
-      app: 'site-headcount', name: '현장별 작업인원', v: 2,
+      app: 'site-headcount', name: '현장별 작업인원', v: 3,
       exportedAt: new Date().toISOString(),
-      count: entries.length, entries: entries, sites: sites, workerDir: workerDir()
+      count: entries.length, entries: entries, sites: sites, workerDir: workerDir(),
+      costs: costs, laborPay: laborPayAll()
     };
     const name = '현장인원_백업_' + TODAY_ISO.replace(/-/g, '') + '.json';
     const text = JSON.stringify(data, null, 2);
@@ -3340,12 +3715,53 @@ function hash_(str) {
     }
     return { added: added, updated: updated };
   }
+  function mergeCosts(list){
+    const cur = {};
+    for (let i=0;i<costs.length;i++) cur[costs[i].id] = costs[i];
+    let added = 0, updated = 0;
+    for (let i=0;i<list.length;i++){
+      const raw = list[i];
+      if (!raw || !raw.id || !raw.date || !raw.site) continue;
+      const c = normCost(raw);
+      if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(c.date)) continue;
+      if (!c.item) continue;
+      const prev = cur[c.id];
+      if (prev){
+        if ((Number(prev.updated) || 0) >= (Number(c.updated) || 0)) continue;
+        updated++;
+      }else{
+        added++;
+        cur[c.id] = c;
+      }
+      if (!c.created) c.created = c.updated || Date.now();
+      lsSet('cost:' + c.id, JSON.stringify(c));
+      if (c.site) addSiteKey(c.site);
+    }
+    return { added: added, updated: updated };
+  }
+  function mergeLaborPay(obj){
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return 0;
+    const cur = laborPayAll();
+    let n = 0;
+    for (const k in obj){
+      const v = obj[k];
+      if (!v || !/^[0-9]{4}-[0-9]{2}\|/.test(k)) continue;
+      const prev = cur[k];
+      if (prev && (Number(prev.updated) || 0) >= (Number(v.updated) || 0)) continue;
+      cur[k] = { paid: Math.max(0, Math.round(decOf(v.paid))), paidDate: String(v.paidDate || '').slice(0, 10), updated: Number(v.updated) || Date.now() };
+      n++;
+    }
+    if (n) try{ lsSet(K_LABORPAY, JSON.stringify(cur)); }catch(e){}
+    return n;
+  }
   function afterImport(added, updated){
     readAll();
     if (selectedSite && sites.indexOf(selectedSite) < 0) selectedSite = null;
+    if (costSiteSel && sites.indexOf(costSiteSel) < 0) costSiteSel = null;
     renderSiteChips();
+    renderCostSiteChips();
     renderAll();
-    toast('백업에서 ' + (added + updated) + '건을 불러왔습니다' + (updated ? ' · 덮어씀 ' + updated + '건' : ''));
+    toast('백업에서 ' + (added + updated) + '건을 불러왔습니다' + (updated ? ' · 덮어쓀 ' + updated + '건' : ''));
   }
   function importData(text){
     let data = null;
@@ -3358,6 +3774,7 @@ function hash_(str) {
       if (Object.prototype.toString.call(data.sites) === '[object Array]') siteList = data.sites;
     }
     if (!list){ toast('백업 파일 형식이 아닙니다'); return; }
+    const costIn = (data && Object.prototype.toString.call(data.costs) === '[object Array]') ? data.costs : null;
     if (data && data.workerDir && typeof data.workerDir === 'object'){
       const dir = workerDir();
       for (const k in data.workerDir){
@@ -3369,13 +3786,16 @@ function hash_(str) {
       }
       try{ lsSet(K_DIR, JSON.stringify(dir)); }catch(e){}
     }
-    if (!list.length){ toast('가져올 기록이 없습니다'); return; }
+    if (!list.length && !(costIn && costIn.length)){ toast('가져올 기록이 없습니다'); return; }
+    const costN = (costIn && costIn.length) ? costIn.length : 0;
     askConfirm('백업 불러오기',
-      '기록 <b>' + list.length + '건</b>을 이 기기에 더합니다.<br>같은 기록은 더 최근 것으로 덮어씁니다.',
+      '기록 <b>' + list.length + '건</b>' + (costN ? ' · 지출 <b>' + costN + '건</b>' : '') + '을 이 기기에 더합니다.<br>같은 기록은 더 최근 것으로 덮어씀니다.',
       '불러오기').then(function(yes){
       if (!yes) return;
       const r = mergeEntries(list, siteList);
-      afterImport(r.added, r.updated);
+      const r2 = costIn ? mergeCosts(costIn) : { added:0, updated:0 };
+      if (data && data.laborPay) mergeLaborPay(data.laborPay);
+      afterImport(r.added + r2.added, r.updated + r2.updated);
     });
   }
   function openRestorePicker(){
@@ -3385,13 +3805,16 @@ function hash_(str) {
   function trashInfo(){
     try{
       const t = JSON.parse(lsGet(K_TRASH) || 'null');
-      if (!t || Object.prototype.toString.call(t.entries) !== '[object Array]' || !t.entries.length) return null;
+      if (!t) return null;
+      const hasE = Object.prototype.toString.call(t.entries) === '[object Array]' && t.entries.length > 0;
+      const hasC = Object.prototype.toString.call(t.costs) === '[object Array]' && t.costs.length > 0;
+      if (!hasE && !hasC) return null;
       if (Date.now() - Number(t.at || 0) > 7 * 24 * 3600 * 1000) return null;
       return t;
     }catch(e){ return null; }
   }
   function wipeAll(){
-    if (!entries.length){ toast('지울 기록이 없습니다'); return; }
+    if (!entries.length && !costs.length){ toast('지울 기록이 없습니다'); return; }
     askConfirm('전체 기록 지우기',
       '이 기기의 기록 <b>' + entries.length + '건</b>과 현장 목록을 지웁니다.<br>지운 내용은 7일 동안 이 기기에 보관되어 다시 되살릴 수 있습니다.' +
       (syncUrl() ? '<br><b>연결된 구글 시트의 기록도 함께 지워집니다.</b>' : ''),
@@ -3399,20 +3822,22 @@ function hash_(str) {
       if (!yes) return;
       askConfirm('마지막 확인', '지금 지우면 입력 화면이 빈 상태로 돌아갑니다.<br>계속할까요?', '모두 지우기', true).then(function(ok){
         if (!ok) return;
-        lsSet(K_TRASH, JSON.stringify({ at: Date.now(), entries: entries, sites: sites, workers: workerDir() }));
+        lsSet(K_TRASH, JSON.stringify({ at: Date.now(), entries: entries, sites: sites, workers: workerDir(), costs: costs, laborPay: laborPayAll() }));
         const keys = lsKeys();
         for (let i=0;i<keys.length;i++){
           const k = keys[i];
-          if (k.indexOf('entry:') === 0 || k.indexOf('site:') === 0 || k === K_DIR) lsDel(k);
+          if (k.indexOf('entry:') === 0 || k.indexOf('site:') === 0 || k.indexOf('cost:') === 0 || k === K_DIR || k === K_LABORPAY) lsDel(k);
         }
         lsSet('seeded', '1');
         editingId = null;
         selectedSite = null;
+        costSiteSel = null;
         entryWorkers = [];
         crewTouched = false;
         pendingDelete = null;
         readAll();
         resetForm();
+        resetCostForm();
         renderSiteChips();
         renderAll();
         markDirty();
@@ -3423,12 +3848,14 @@ function hash_(str) {
   function restoreTrash(){
     const t = trashInfo();
     if (!t){ toast('되살릴 기록이 없습니다'); return; }
-    askConfirm('지운 기록 되살리기', '지운 기록 <b>' + t.entries.length + '건</b>을 되살립니다.', '되살리기').then(function(yes){
+    askConfirm('지운 기록 되살리기', '지운 기록 <b>' + ((t.entries || []).length + ((t.costs || []).length)) + '건</b>을 되살립니다.', '되살리기').then(function(yes){
       if (!yes) return;
       if (t.workers && typeof t.workers === 'object'){
         try{ lsSet(K_DIR, JSON.stringify(t.workers)); }catch(e){}
       }
-      const r = mergeEntries(t.entries, t.sites);
+      const r = mergeEntries(t.entries || [], t.sites);
+      if (Object.prototype.toString.call(t.costs) === '[object Array]') mergeCosts(t.costs);
+      if (t.laborPay) mergeLaborPay(t.laborPay);
       lsDel(K_TRASH);
       afterImport(r.added, r.updated);
     });
@@ -3450,7 +3877,16 @@ function hash_(str) {
         if (!seen[k]){ seen[k] = 1; monthDays++; }
       }
     }
-    return { count: entries.length, sites: Object.keys(siteSet).length, monthDays: monthDays };
+    let costDue = 0, costSum = 0, monthCost = 0;
+    for (let i=0;i<costs.length;i++){
+      const c = costs[i];
+      siteSet[c.site] = 1;
+      costSum += cSum(c);
+      if (cDue(c) > 0) costDue += cDue(c);
+      if (String(c.date).slice(0, 7) === ym) monthCost++;
+    }
+    return { count: entries.length, sites: Object.keys(siteSet).length, monthDays: monthDays,
+      costs: costs.length, costSum: costSum, costDue: costDue, monthCost: monthCost };
   }
   function openSettings(){
     const st = dataStats();
@@ -3479,13 +3915,14 @@ function hash_(str) {
         '<div class="set-h">데이터</div>' +
         '<div class="set-list">' +
           '<div class="set-item"><b>기록 ' + st.count + '건</b><span>현장 ' + st.sites + '곳 · 이번 달 ' + st.monthDays + '명일</span></div>' +
+          '<div class="set-item"><b>지출 ' + st.costs + '건</b><span>이번 달 ' + st.monthCost + '건 · 합계 ' + fmtWon(st.costSum) + '원 · 미지급 ' + fmtWon(st.costDue) + '원</span></div>' +
         '</div>' +
         '<div class="set-row">' +
           '<button type="button" class="btn-sm solid" id="setBackup">JSON 백업</button>' +
           '<button type="button" class="btn-sm" id="setRestore">불러오기</button>' +
           '<button type="button" class="btn-sm warn" id="setWipe">전체 지우기</button>' +
         '</div>' +
-        (trash ? '<div class="set-row"><button type="button" class="btn-sm" id="setUndo" style="flex:1 1 0">지운 기록 ' + trash.entries.length + '건 되살리기</button></div>' : '') +
+        (trash ? '<div class="set-row"><button type="button" class="btn-sm" id="setUndo" style="flex:1 1 0">지운 기록 ' + ((trash.entries || []).length + ((trash.costs || []).length)) + '건 되살리기</button></div>' : '') +
         '<p class="set-p">백업 파일은 아이폰 <b>파일</b> 앱이나 카카오톡 <b>나에게 보내기</b>로 보관해 두면, 기기를 바꾸거나 저장이 지워져도 되살릴 수 있습니다.</p>' +
       '</section>' +
       '<section class="set-sec">' +
@@ -3685,6 +4122,989 @@ function hash_(str) {
     initSW();
   }
 
+  /* ================= 자재·장비·관리비 · 현장 원장 (v1.3) ================= */
+  const K_LABORPAY = 'ledger:labor';
+  const CAT_LABEL = { mgmt:'일반관리비', mat:'자재비', equip:'장비비' };
+  const CAT_SHORT = { mgmt:'관리비', mat:'자재비', equip:'장비비' };
+  const MGMT_ITEMS = ['식대','간식','유류','기타'];
+  const MAT_HINTS = ['철근D13','철근D16','레미콘','판넬','용접철망#6','볼트'];
+  const EQUIP_HINTS = ['02LC','컷팅기임대','펌프카','기계미장','크레인'];
+  const VAT_RATE = 0.1;
+
+  let costSiteSel = null;
+  let costEditId = null;
+  const cForm = { cat:'mgmt', vatMode:'zero', supplyTouched:false };
+  const costView = { month: TODAY_ISO.slice(0,7), site:'*', cat:'*', unpaid:false };
+  const ledView = { month: TODAY_ISO.slice(0,7), site:'*' };
+  let lgPayRefs = [];
+
+  /* ---- 숫자 ---- */
+  function decOf(v){
+    const s = String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.\-]/g, '');
+    const n = Number(s);
+    return isFinite(n) ? n : 0;
+  }
+  function fmtQty(n){
+    const v = Math.round((Number(n) || 0) * 1000) / 1000;
+    if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v));
+    return String(v);
+  }
+  function moneyIn(v){ return v ? fmtWon(v) : ''; }
+
+  /* ---- 지출 한 건 ---- */
+  function normCost(c){
+    const cat = (c.cat === 'mat' || c.cat === 'equip') ? c.cat : 'mgmt';
+    return {
+      id: String(c.id || ''),
+      date: String(c.date || '').slice(0, 10),
+      site: String(c.site || '').slice(0, 40),
+      cat: cat,
+      item: String(c.item || '').slice(0, 30),
+      qty: decOf(c.qty),
+      unit: Math.round(decOf(c.unit)),
+      supply: Math.round(decOf(c.supply)),
+      vatMode: (c.vatMode === 'pct10' || c.vatMode === 'zero' || c.vatMode === 'manual') ? c.vatMode : 'pct10',
+      vat: Math.round(decOf(c.vat)),
+      deduct: Math.round(decOf(c.deduct)),
+      paid: Math.round(decOf(c.paid)),
+      paidDate: String(c.paidDate || '').slice(0, 10),
+      vendor: String(c.vendor || '').slice(0, 30),
+      note: String(c.note || '').slice(0, 60),
+      created: Number(c.created) || 0,
+      updated: Number(c.updated) || 0
+    };
+  }
+  function cmpCost(a, b){
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    return (Number(b.created) || 0) - (Number(a.created) || 0);
+  }
+  function saveCost(c){
+    c.updated = Date.now();
+    lsSet('cost:' + c.id, JSON.stringify(c));
+  }
+  function removeCost(id){ lsDel('cost:' + id); }
+  function cSupply(c){ return Math.round(decOf(c.supply)); }
+  function cVat(c){ return Math.round(decOf(c.vat)); }
+  function cDeduct(c){ return Math.round(decOf(c.deduct)); }
+  function cSum(c){ return cSupply(c) + cVat(c) - cDeduct(c); }   // 합계(실지급대상)
+  function cPaid(c){ return Math.max(0, Math.round(decOf(c.paid))); }
+  function cDue(c){ return cSum(c) - cPaid(c); }
+
+  function latestDate(list){
+    let best = '';
+    for (let i=0;i<list.length;i++){ if (list[i] && list[i] > best) best = list[i]; }
+    return best;
+  }
+
+  /* ---- 현장 · 항목 ---- */
+  function renderCostSiteChips(){
+    if (!el.costSiteChips) return;
+    let html = '';
+    for (let i=0;i<sites.length;i++){
+      const name = sites[i];
+      const on = name === costSiteSel;
+      html += '<button type="button" class="chip" data-csite="' + esc(name) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<i class="dot" style="--c:' + siteColor(name) + '"></i>' + esc(name) + '</button>';
+    }
+    html += '<button type="button" class="chip chip-add" id="addCostSiteBtn">＋ 새 현장</button>';
+    el.costSiteChips.innerHTML = html;
+  }
+  function recentCostItems(cat, limit){
+    const cnt = {}, last = {}, unit = {};
+    const n = limit || 8;
+    for (let i=0;i<costs.length;i++){
+      const c = costs[i];
+      if (c.cat !== cat || !c.item) continue;
+      cnt[c.item] = (cnt[c.item] || 0) + 1;
+      const stamp = Number(c.updated) || Number(c.created) || 0;
+      if (!last[c.item] || stamp > last[c.item]){ last[c.item] = stamp; unit[c.item] = c.unit; }
+    }
+    const base = (cat === 'mgmt') ? MGMT_ITEMS.slice() : ((cat === 'mat') ? MAT_HINTS.slice() : EQUIP_HINTS.slice());
+    const out = [];
+    const seen = {};
+    const names = Object.keys(cnt).sort(function(a, b){
+      if (cnt[a] !== cnt[b]) return cnt[b] - cnt[a];
+      return (last[b] || 0) - (last[a] || 0);
+    });
+    for (let i=0;i<names.length && out.length<n;i++){
+      if (seen[names[i]]) continue;
+      seen[names[i]] = 1;
+      out.push({ item:names[i], unit:unit[names[i]] || 0 });
+    }
+    for (let i=0;i<base.length;i++){
+      if (seen[base[i]]) continue;
+      seen[base[i]] = 1;
+      out.push({ item:base[i], unit:0 });
+    }
+    return out;
+  }
+  function renderCostItemChips(){
+    if (!el.costItemChips) return;
+    const cur = String(el.cItem.value || '').trim();
+    const list = recentCostItems(cForm.cat, 8);
+    let html = '';
+    for (let i=0;i<list.length;i++){
+      const it = list[i];
+      const on = it.item === cur;
+      html += '<button type="button" class="chip" data-citem="' + esc(it.item) + '" data-cunit="' + (it.unit || 0) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(it.item) + '</button>';
+    }
+    el.costItemChips.innerHTML = html;
+  }
+  function defaultVatMode(cat, item){
+    if (cat === 'mgmt'){
+      const it = String(item || '').trim();
+      return (it === '식대' || it === '간식') ? 'zero' : 'pct10';
+    }
+    return 'pct10';
+  }
+
+  /* ---- 입력 폼 ---- */
+  function setCostCat(cat, keepItem){
+    const next = (cat === 'mat' || cat === 'equip') ? cat : 'mgmt';
+    const changed = next !== cForm.cat;
+    cForm.cat = next;
+    const btns = $$('[data-ccat]', el.costCat);
+    for (let i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-ccat') === cForm.cat ? 'true' : 'false');
+    const isMat = cForm.cat !== 'mgmt';
+    el.costQtyRow.hidden = !isMat;
+    el.costItemLab.textContent = (cForm.cat === 'mgmt') ? '항목' : (cForm.cat === 'mat' ? '품명' : '장비명');
+    el.cItem.placeholder = (cForm.cat === 'mgmt') ? '식대, 간식, 유류, 기타' : (cForm.cat === 'mat' ? '예: 철근D13' : '예: 02LC');
+    el.costSupplyLab.textContent = isMat ? '공급가액 (수량 × 단가)' : '금액 (공급가액)';
+    if (changed && !keepItem){
+      el.cItem.value = '';
+      el.cQty.value = '';
+      el.cUnit.value = '';
+      el.cSupply.value = '';
+      cForm.supplyTouched = false;
+      setCostVat(defaultVatMode(cForm.cat, ''));
+    }
+    renderCostItemChips();
+    recalcCostForm(false);
+  }
+  function setCostVat(mode){
+    cForm.vatMode = (mode === 'pct10' || mode === 'zero' || mode === 'manual') ? mode : 'pct10';
+    const btns = $$('[data-cvat]', el.costVat);
+    for (let i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-cvat') === cForm.vatMode ? 'true' : 'false');
+    el.cVatManual.hidden = cForm.vatMode !== 'manual';
+    recalcCostForm(false);
+  }
+  function vatOfForm(supply){
+    if (cForm.vatMode === 'pct10') return Math.round(supply * VAT_RATE);
+    if (cForm.vatMode === 'manual') return Math.round(decOf(el.cVatManual.value));
+    return 0;
+  }
+  function recalcCostForm(forceSupply){
+    if (!el.cSupply) return;
+    if (forceSupply && cForm.cat !== 'mgmt'){
+      const q = decOf(el.cQty.value);
+      const u = decOf(el.cUnit.value);
+      if (q > 0 && u > 0){ el.cSupply.value = fmtWon(Math.round(q * u)); cForm.supplyTouched = false; }
+    }
+    const supply = Math.round(decOf(el.cSupply.value));
+    const vat = vatOfForm(supply);
+    const deduct = Math.round(decOf(el.cDeduct.value));
+    const paid = Math.max(0, Math.round(decOf(el.cPaid.value)));
+    const sum = supply + vat - deduct;
+    el.costVatOut.textContent = (cForm.vatMode === 'manual' ? '직접 입력 세액 ' : '세액 ') + fmtWon(vat) + '원';
+    el.costTotalOut.textContent = fmtWon(sum) + '원';
+    el.costDueOut.textContent = fmtWon(sum - paid) + '원';
+  }
+  function resetCostForm(){
+    costEditId = null;
+    el.cDate.value = TODAY_ISO;
+    el.cItem.value = '';
+    el.cQty.value = '';
+    el.cUnit.value = '';
+    el.cSupply.value = '';
+    el.cVatManual.value = '';
+    el.cPaid.value = '';
+    el.cPaidDate.value = '';
+    el.cDeduct.value = '';
+    el.cVendor.value = '';
+    el.cNote.value = '';
+    cForm.supplyTouched = false;
+    cForm.cat = 'mgmt';
+    setCostCat('mgmt', true);
+    setCostVat('zero');
+    el.costSiteErr.hidden = true;
+    el.costSave.textContent = '지출 추가';
+    el.costCancel.hidden = true;
+    el.costMode.textContent = '새 지출';
+    el.costFormCard.classList.remove('editing');
+    recalcCostForm(false);
+  }
+  function startCostEdit(id){
+    const c = costs.filter(function(x){ return x.id === id; })[0];
+    if (!c) return;
+    costEditId = id;
+    el.cDate.value = c.date;
+    costSiteSel = c.site;
+    if (sites.indexOf(c.site) < 0) sites.unshift(c.site);
+    cForm.cat = c.cat;
+    setCostCat(c.cat, true);
+    el.cItem.value = c.item;
+    el.cQty.value = c.qty ? fmtQty(c.qty) : '';
+    el.cUnit.value = moneyIn(c.unit);
+    el.cSupply.value = moneyIn(cSupply(c));
+    el.cVatManual.value = (c.vatMode === 'manual' && cVat(c)) ? fmtWon(cVat(c)) : '';
+    setCostVat(c.vatMode);
+    el.cDeduct.value = moneyIn(cDeduct(c));
+    el.cPaid.value = moneyIn(cPaid(c));
+    el.cPaidDate.value = c.paidDate || '';
+    el.cVendor.value = c.vendor || '';
+    el.cNote.value = c.note || '';
+    cForm.supplyTouched = true;
+    el.costSave.textContent = '수정 저장';
+    el.costCancel.hidden = false;
+    el.costMode.textContent = '지출 수정';
+    el.costFormCard.classList.add('editing');
+    renderCostSiteChips();
+    renderCostItemChips();
+    recalcCostForm(false);
+    if (viewMode !== 'cost') setView('cost');
+    try{ el.costFormCard.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(err){ el.costFormCard.scrollIntoView(); }
+  }
+  function submitCost(ev){
+    if (ev) ev.preventDefault();
+    const date = el.cDate.value || TODAY_ISO;
+    const item = el.cItem.value.trim().slice(0, 30);
+    if (!costSiteSel){ el.costSiteErr.hidden = false; toast('현장을 먼저 골라 주세요'); return; }
+    el.costSiteErr.hidden = true;
+    if (!item){
+      toast(cForm.cat === 'mgmt' ? '항목을 넣어 주세요 (식대·간식·유류 등)' : (cForm.cat === 'mat' ? '품명을 넣어 주세요' : '장비명을 넣어 주세요'));
+      el.cItem.focus();
+      return;
+    }
+    const isMat = cForm.cat !== 'mgmt';
+    const qty = isMat ? decOf(el.cQty.value) : 0;
+    const unit = isMat ? Math.round(decOf(el.cUnit.value)) : 0;
+    let supply = Math.round(decOf(el.cSupply.value));
+    if (!(supply > 0) && qty > 0 && unit > 0){ supply = Math.round(qty * unit); el.cSupply.value = fmtWon(supply); }
+    if (!(supply > 0)){ toast('금액을 넣어 주세요'); el.cSupply.focus(); return; }
+    const vat = vatOfForm(supply);
+    const deduct = Math.round(decOf(el.cDeduct.value));
+    let paid = Math.max(0, Math.round(decOf(el.cPaid.value)));
+    let paidDate = el.cPaidDate.value || '';
+    if (paid > 0 && !paidDate) paidDate = date;
+    const prev = costEditId ? costs.filter(function(x){ return x.id === costEditId; })[0] : null;
+    const rec = {
+      id: costEditId || ('c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)),
+      date: date, site: costSiteSel, cat: cForm.cat, item: item,
+      qty: qty, unit: unit, supply: supply, vatMode: cForm.vatMode, vat: vat,
+      deduct: deduct, paid: paid, paidDate: paidDate,
+      vendor: el.cVendor.value.trim().slice(0, 30), note: el.cNote.value.trim().slice(0, 60),
+      created: prev ? (Number(prev.created) || Date.now()) : Date.now(),
+      updated: 0
+    };
+    saveCost(rec);
+    readAll();
+    const ym = String(date).slice(0, 7);
+    if (costView.month !== 'all' && costView.month !== ym) costView.month = ym;
+    if (costView.site !== '*' && costView.site !== rec.site) costView.site = '*';
+    if (ledView.month !== 'all' && ledView.month !== ym) ledView.month = ym;
+    const wasEdit = !!costEditId;
+    resetCostForm();
+    if (rec.cat !== 'mgmt'){ setCostCat(rec.cat, true); setCostVat(defaultVatMode(rec.cat, '')); }
+    renderCostView();
+    renderLedger();
+    toast((wasEdit ? '지출을 수정했습니다 · ' : '지출을 추가했습니다 · ') + CAT_LABEL[rec.cat] + ' ' + fmtWon(supply + vat - deduct) + '원');
+  }
+
+  /* ---- 지출 내역 ---- */
+  function costMonths(){
+    const set = {};
+    set[TODAY_ISO.slice(0, 7)] = 1;
+    for (let i=0;i<entries.length;i++){ const m = String(entries[i].date || '').slice(0, 7); if (/^[0-9]{4}-[0-9]{2}$/.test(m)) set[m] = 1; }
+    for (let i=0;i<costs.length;i++){ const m = String(costs[i].date || '').slice(0, 7); if (/^[0-9]{4}-[0-9]{2}$/.test(m)) set[m] = 1; }
+    return Object.keys(set).sort().reverse();
+  }
+  function renderCostFilters(){
+    if (!el.costMonth) return;
+    const months = costMonths();
+    if (costView.month !== 'all' && months.indexOf(costView.month) < 0) costView.month = 'all';
+    let opts = '<option value="all"' + (costView.month === 'all' ? ' selected' : '') + '>전체 기간</option>';
+    for (let i=0;i<months.length;i++){
+      opts += '<option value="' + months[i] + '"' + (costView.month === months[i] ? ' selected' : '') + '>' + months[i].slice(0, 4) + '.' + months[i].slice(5, 7) + '</option>';
+    }
+    el.costMonth.innerHTML = opts;
+
+    const inScope = {};
+    for (let i=0;i<costs.length;i++){
+      const c = costs[i];
+      if (costView.month !== 'all' && String(c.date).slice(0, 7) !== costView.month) continue;
+      inScope[c.site] = 1;
+    }
+    const sl = Object.keys(inScope).sort(function(a, b){ return a.localeCompare(b, 'ko'); });
+    if (costView.site !== '*' && sl.indexOf(costView.site) < 0) costView.site = '*';
+    let so = '<option value="*"' + (costView.site === '*' ? ' selected' : '') + '>전체 현장</option>';
+    for (let i=0;i<sl.length;i++){
+      so += '<option value="' + esc(sl[i]) + '"' + (costView.site === sl[i] ? ' selected' : '') + '>' + esc(sl[i]) + '</option>';
+    }
+    el.costSite.innerHTML = so;
+
+    const btns = $$('[data-cfcat]', el.costCatFilter);
+    for (let i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-cfcat') === costView.cat ? 'true' : 'false');
+    el.costUnpaid.setAttribute('aria-pressed', costView.unpaid ? 'true' : 'false');
+  }
+  function costFiltered(){
+    const out = [];
+    for (let i=0;i<costs.length;i++){
+      const c = costs[i];
+      if (costView.month !== 'all' && String(c.date).slice(0, 7) !== costView.month) continue;
+      if (costView.site !== '*' && c.site !== costView.site) continue;
+      if (costView.cat !== '*' && c.cat !== costView.cat) continue;
+      if (costView.unpaid && !(cDue(c) > 0)) continue;
+      out.push(c);
+    }
+    return out;
+  }
+  function renderCostList(){
+    if (!el.costList) return;
+    renderCostFilters();
+    const list = costFiltered();
+    let dueSum = 0;
+    for (let i=0;i<list.length;i++){ const d = cDue(list[i]); if (d > 0) dueSum += d; }
+    el.costCount.textContent = list.length + '건';
+    el.costCsvMeta.textContent = list.length + '건 · 미지급 ' + fmtWon(dueSum) + '원';
+    if (!list.length){
+      el.costList.innerHTML = '<p class="empty">지출 기록이 없습니다.<small>왼쪽 입력에서 첫 지출을 추가해 보세요.</small></p>';
+      return;
+    }
+    let html = '';
+    for (let i=0;i<list.length;i++){
+      const c = list[i];
+      const due = cDue(c);
+      html += '<article class="crow" data-cid="' + esc(c.id) + '">' +
+        '<div class="crow-top">' +
+          '<span class="cbadge ' + c.cat + '">' + CAT_SHORT[c.cat] + '</span>' +
+          '<span class="crow-item">' + esc(c.item) + '</span>' +
+          '<span class="crow-date num">' + fmtShort(c.date) + '</span>' +
+          '<span class="crow-acts">' +
+            '<button type="button" class="cbtn" data-cact="edit">수정</button>' +
+            '<button type="button" class="cbtn warn" data-cact="del">삭제</button>' +
+          '</span>' +
+        '</div>' +
+        '<div class="crow-meta">' + esc(c.site) + (c.vendor ? ' · ' + esc(c.vendor) : '') +
+          ((c.qty || c.unit) ? ' · ' + fmtQty(c.qty) + ' × ' + fmtWon(c.unit) : '') + '</div>' +
+        '<div class="crow-money">' +
+          '<span>공급 <b>' + fmtWon(cSupply(c)) + '</b></span>' +
+          (cVat(c) ? '<span>세액 ' + fmtWon(cVat(c)) + '</span>' : '') +
+          (cDeduct(c) ? '<span>공제 ' + fmtWon(cDeduct(c)) + '</span>' : '') +
+          '<span>합계 <b>' + fmtWon(cSum(c)) + '</b></span>' +
+          '<span>기지급 ' + fmtWon(cPaid(c)) + '</span>' +
+          '<span class="crow-due' + (due > 0 ? '' : ' done') + '">' + (due > 0 ? '예정 <b>' + fmtWon(due) + '</b>' : '완납') + '</span>' +
+        '</div>' +
+        (c.note ? '<div class="crow-meta">' + esc(c.note) + '</div>' : '') +
+        (due > 0 ? '<div class="crow-top" style="margin-top:6px"><button type="button" class="cbtn solid wide" data-cact="pay">완납 ' + fmtWon(due) + '원</button></div>' : '') +
+      '</article>';
+    }
+    el.costList.innerHTML = html;
+  }
+  function renderCostView(){
+    renderCostSiteChips();
+    renderCostItemChips();
+    renderCostList();
+  }
+  function payCostFull(id){
+    const c = costs.filter(function(x){ return x.id === id; })[0];
+    if (!c) return;
+    c.paid = cSum(c);
+    if (!c.paidDate) c.paidDate = TODAY_ISO;
+    saveCost(c);
+    readAll();
+    renderCostList();
+    renderLedger();
+    toast(c.item + ' ' + fmtWon(c.paid) + '원 완납으로 바꿨습니다');
+  }
+
+  /* ---- 현장 원장 ---- */
+  function laborPayAll(){
+    try{
+      const o = JSON.parse(lsGet(K_LABORPAY) || '{}');
+      return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    }catch(e){ return {}; }
+  }
+  function laborPayKey(ym, site){ return ym + '|' + site; }
+  function laborPayGet(ym, site){
+    const o = laborPayAll();
+    const v = o[laborPayKey(ym, site)];
+    return v ? { paid: Math.max(0, Math.round(decOf(v.paid))), paidDate: String(v.paidDate || '').slice(0, 10) } : { paid:0, paidDate:'' };
+  }
+  function laborPaySet(ym, site, paid, paidDate){
+    const o = laborPayAll();
+    o[laborPayKey(ym, site)] = { paid: Math.max(0, Math.round(decOf(paid))), paidDate: String(paidDate || '').slice(0, 10), updated: Date.now() };
+    try{ lsSet(K_LABORPAY, JSON.stringify(o)); }catch(e){}
+  }
+  /* 그 달·현장의 노무비를 성명별로 계산해 현장별로 합친다 (월별 출역표와 같은 규칙) */
+  function laborSiteAgg(ym, siteFilter){
+    const bySite = {};
+    const order = [];
+    for (let i=0;i<entries.length;i++){
+      const e = entries[i];
+      if (String(e.date || '').slice(0, 7) !== ym) continue;
+      if (siteFilter && siteFilter !== '*' && e.site !== siteFilter) continue;
+      const ws = workersOf(e);
+      if (!ws.length) continue;
+      let s = bySite[e.site];
+      if (!s){ s = bySite[e.site] = { site:e.site, byName:{}, order:[] }; order.push(e.site); }
+      const d = parseInt(String(e.date).slice(8, 10), 10);
+      for (let j=0;j<ws.length;j++){
+        const w = ws[j];
+        let r = s.byName[w.name];
+        if (!r){ r = s.byName[w.name] = { name:w.name, days:{}, dedCnt:{}, wages:{} }; s.order.push(w.name); }
+        const cell = r.days[d] || (r.days[d] = { wage:0, gongsu:0 });
+        if (w.wage > cell.wage) cell.wage = w.wage;
+        cell.gongsu = Math.round((cell.gongsu + gongsuOf(w)) * 100) / 100;
+        r.dedCnt[w.deduct] = (r.dedCnt[w.deduct] || 0) + 1;
+        if (w.wage > 0) r.wages[w.wage] = (r.wages[w.wage] || 0) + 1;
+      }
+    }
+    const out = [];
+    for (let i=0;i<order.length;i++){
+      const s = bySite[order[i]];
+      let gross = 0, ded = 0, net = 0, people = 0;
+      for (let j=0;j<s.order.length;j++){
+        const r = s.byName[s.order[j]];
+        let deduct = 'normal', bestD = -1;
+        for (const k in r.dedCnt){ if (r.dedCnt[k] > bestD){ bestD = r.dedCnt[k]; deduct = k; } }
+        let wage = 0, bestW = -1;
+        for (const k in r.wages){ if (r.wages[k] > bestW){ bestW = r.wages[k]; wage = Number(k); } }
+        const dayGongsu = [];
+        for (const dk in r.days){ if (r.days[dk].gongsu > 0) dayGongsu.push(r.days[dk].gongsu); }
+        const cc = calcLabor(dayGongsu, wage, normDeduct(deduct));
+        gross += cc.gross; ded += cc.total; net += cc.net; people++;
+      }
+      out.push({ site:s.site, gross:gross, ded:ded, net:net, people:people });
+    }
+    return out;
+  }
+  function zeroSum(){ return { supply:0, vat:0, deduct:0, total:0, paid:0, due:0, labor:0 }; }
+  function addRow(target, row, labor){
+    target.supply += row.supply || 0;
+    target.vat += row.vat || 0;
+    target.deduct += row.deduct || 0;
+    target.total += row.total || 0;
+    target.paid += row.paid || 0;
+    target.due += row.due || 0;
+    if (labor) target.labor += row.supply || 0;
+  }
+  function ledgerBuild(){
+    const months = (ledView.month === 'all') ? costMonths() : [ledView.month];
+    const siteF = ledView.site;
+    const groups = [];
+    const tot = zeroSum();
+
+    /* 일반관리비 · 자재비 · 장비비 */
+    const cats = ['mgmt', 'mat', 'equip'];
+    const costGroups = {};
+    for (let ci=0; ci<cats.length; ci++){
+      const cat = cats[ci];
+      const byItem = {};
+      const order = [];
+      for (let i=0;i<costs.length;i++){
+        const c = costs[i];
+        if (c.cat !== cat) continue;
+        if (months.indexOf(String(c.date).slice(0, 7)) < 0) continue;
+        if (siteF !== '*' && c.site !== siteF) continue;
+        let r = byItem[c.item];
+        if (!r){ r = byItem[c.item] = { label:c.item, supply:0, vat:0, deduct:0, total:0, paid:0, due:0, dates:[], ids:[] }; order.push(c.item); }
+        r.supply += cSupply(c); r.vat += cVat(c); r.deduct += cDeduct(c);
+        r.total += cSum(c); r.paid += cPaid(c); r.due += cDue(c);
+        if (cPaid(c) > 0 && c.paidDate) r.dates.push(c.paidDate);
+        r.ids.push(c.id);
+      }
+      const rows = [];
+      for (let i=0;i<order.length;i++){
+        const r = byItem[order[i]];
+        r.paidDate = latestDate(r.dates);
+        rows.push(r);
+      }
+      rows.sort(function(a, b){ return (b.supply + b.vat) - (a.supply + a.vat) || a.label.localeCompare(b.label, 'ko'); });
+      const g = { cat:cat, label:CAT_LABEL[cat], rows:rows, sum:zeroSum(), kind:'cost' };
+      for (let i=0;i<rows.length;i++) addRow(g.sum, rows[i], false);
+      addRow(tot, g.sum, false);
+      costGroups[cat] = g;
+    }
+
+    /* 노무비 — 월별 출역표에서 자동 집계 */
+    const laborRows = [];
+    const allMonths = (ledView.month === 'all');
+    const mlist = allMonths ? costMonths() : [ledView.month];
+    if (allMonths){
+      const bySite = {};
+      for (let mi=0; mi<mlist.length; mi++){
+        const ym = mlist[mi];
+        const arr = laborSiteAgg(ym, siteF);
+        for (let i=0;i<arr.length;i++){
+          const a = arr[i];
+          let r = bySite[a.site];
+          if (!r){ r = bySite[a.site] = { label:a.site, supply:0, vat:0, deduct:0, total:0, paid:0, due:0, dates:[], labor:true, ym:'', site:a.site }; laborRows.push(r); }
+          r.supply += a.gross; r.deduct += a.ded; r.total += a.net;
+          const pay = laborPayGet(ym, a.site);
+          r.paid += pay.paid;
+          if (pay.paid > 0 && pay.paidDate) r.dates.push(pay.paidDate);
+          r.due += a.net - pay.paid;
+        }
+      }
+      for (let i=0;i<laborRows.length;i++) laborRows[i].paidDate = latestDate(laborRows[i].dates);
+    }else{
+      const ym = ledView.month;
+      const arr = laborSiteAgg(ym, siteF);
+      for (let i=0;i<arr.length;i++){
+        const a = arr[i];
+        const pay = laborPayGet(ym, a.site);
+        laborRows.push({
+          label:a.site, supply:a.gross, vat:0, deduct:a.ded, total:a.net,
+          paid:pay.paid, due:a.net - pay.paid,
+          paidDate:pay.paidDate, dates:pay.paid > 0 && pay.paidDate ? [pay.paidDate] : [],
+          labor:true, ym:ym, site:a.site
+        });
+      }
+    }
+    laborRows.sort(function(a, b){ return b.supply - a.supply || a.label.localeCompare(b.label, 'ko'); });
+    const lg = { cat:'labor', label:'노무비', rows:laborRows, sum:zeroSum(), kind:'labor', all:allMonths };
+    for (let i=0;i<laborRows.length;i++) addRow(lg.sum, laborRows[i], true);
+    addRow(tot, lg.sum, true);
+
+    /* 요청 순서: 일반관리비 · 노무비 · 자재비 · 장비비 */
+    groups.push(costGroups.mgmt);
+    groups.push(lg);
+    groups.push(costGroups.mat);
+    groups.push(costGroups.equip);
+    return { groups:groups, tot:tot, all:allMonths, months:mlist };
+  }
+  function ledgerStatHtml(t){
+    const base = t.supply + t.vat;
+    return '<div class="mstat-i"><span class="mstat-l">총 투입(공급+세액)</span><span class="mstat-v num">' + fmtWon(base) + '<i>원</i></span></div>' +
+      '<div class="mstat-i"><span class="mstat-l">노무비</span><span class="mstat-v num">' + fmtWon(t.labor) + '<i>원</i></span></div>' +
+      '<div class="mstat-i"><span class="mstat-l">자재·장비·관리비</span><span class="mstat-v num">' + fmtWon(base - t.labor) + '<i>원</i></span></div>' +
+      '<div class="mstat-i"><span class="mstat-l">기지급액</span><span class="mstat-v num">' + fmtWon(t.paid) + '<i>원</i></span></div>' +
+      '<div class="mstat-i hero"><span class="mstat-l">지급예정액</span><span class="mstat-v num">' + fmtWon(t.due) + '<i>원</i></span></div>';
+  }
+  function lgTd(v, cls){
+    return '<td class="lg-m num' + (cls ? ' ' + cls : '') + '">' + (v ? fmtWon(v) : '') + '</td>';
+  }
+  function renderLedger(){
+    if (!el.lgGrid) return;
+    const months = costMonths();
+    if (ledView.month !== 'all' && months.indexOf(ledView.month) < 0) ledView.month = 'all';
+    let opts = '<option value="all"' + (ledView.month === 'all' ? ' selected' : '') + '>전체 누계</option>';
+    for (let i=0;i<months.length;i++){
+      opts += '<option value="' + months[i] + '"' + (ledView.month === months[i] ? ' selected' : '') + '>' + months[i].slice(0, 4) + '.' + months[i].slice(5, 7) + '</option>';
+    }
+    el.lgSel.innerHTML = opts;
+
+    /* 현장 목록 — 이 범위에 기록이 있는 현장 */
+    const scope = (ledView.month === 'all') ? months : [ledView.month];
+    const siteSet = {};
+    for (let i=0;i<entries.length;i++){ if (scope.indexOf(String(entries[i].date).slice(0, 7)) >= 0) siteSet[entries[i].site] = 1; }
+    for (let i=0;i<costs.length;i++){ if (scope.indexOf(String(costs[i].date).slice(0, 7)) >= 0) siteSet[costs[i].site] = 1; }
+    const sl = Object.keys(siteSet).sort(function(a, b){ return a.localeCompare(b, 'ko'); });
+    if (ledView.site !== '*' && sl.indexOf(ledView.site) < 0) ledView.site = '*';
+    let chips = '<button type="button" class="fchip" data-lgsite="*" aria-pressed="' + (ledView.site === '*' ? 'true' : 'false') + '">전체 현장</button>';
+    for (let i=0;i<sl.length;i++){
+      chips += '<button type="button" class="fchip" data-lgsite="' + esc(sl[i]) + '" aria-pressed="' + (ledView.site === sl[i] ? 'true' : 'false') + '"><i class="dot" style="--c:' + siteColor(sl[i]) + '"></i>' + esc(sl[i]) + '</button>';
+    }
+    el.lgSites.innerHTML = chips;
+
+    const L = ledgerBuild();
+    el.lgStat.innerHTML = ledgerStatHtml(L.tot);
+    el.lgMeta.textContent = (ledView.month === 'all' ? '전체 누계' : ledView.month.slice(0, 4) + '.' + ledView.month.slice(5, 7)) +
+      (ledView.site === '*' ? '' : ' · ' + ledView.site) + ' · 지급예정 ' + fmtWon(L.tot.due) + '원';
+    el.lgCsvMeta.textContent = '지급예정 ' + fmtWon(L.tot.due) + '원';
+
+    lgPayRefs = [];
+    const head = '<thead><tr>' +
+      '<th class="lg-name" scope="col">항목</th>' +
+      '<th class="lg-m" scope="col">공급가액</th>' +
+      '<th class="lg-m" scope="col">세액</th>' +
+      '<th class="lg-m" scope="col">공제금액</th>' +
+      '<th class="lg-m" scope="col">합계<br>(실지급대상)</th>' +
+      '<th class="lg-m" scope="col">기지급액</th>' +
+      '<th class="lg-d" scope="col">지급일</th>' +
+      '<th class="lg-m" scope="col">지급예정액</th>' +
+      '</tr></thead>';
+
+    let body = '<tbody>';
+    let any = false;
+    for (let gi=0; gi<L.groups.length; gi++){
+      const g = L.groups[gi];
+      if (!g) continue;
+      const cnt = g.rows.length;
+      let nums = '';
+      if (cnt) any = true;
+      body += '<tr class="lg-grp"><td colspan="8">' + g.label +
+        (cnt ? '<span class="lg-grp-n">' + cnt + (g.kind === 'labor' ? '개 현장' : '개 항목') + '</span>' : '<span class="lg-grp-n">기록 없음</span>') +
+        '</td></tr>';
+      for (let ri=0; ri<cnt; ri++){
+        const r = g.rows[ri];
+        let nameCell;
+        if (g.kind === 'labor'){
+          nameCell = '<td class="lg-name">' + esc(r.label) + '</td>';
+        }else{
+          let btn = '';
+          if (r.due > 0){
+            lgPayRefs.push({ cat:g.cat, item:r.label, ids:r.ids.slice() });
+            btn = '<button type="button" class="lg-pay" data-lgidx="' + (lgPayRefs.length - 1) + '">지급</button>';
+          }
+          nameCell = '<td class="lg-name">' + esc(r.label) + btn + '</td>';
+        }
+        let payCell, dateCell;
+        if (g.kind === 'labor' && !L.all){
+          const key = esc(r.ym + '|' + r.site);
+          payCell = '<td class="lg-m"><input class="lpaid num" type="text" inputmode="numeric" autocomplete="off" data-lpaid="' + key + '" value="' + moneyIn(r.paid) + '" aria-label="' + esc(r.label) + ' 노무비 기지급액"></td>';
+          dateCell = '<td class="lg-d"><input class="ldate" type="date" data-lpdate="' + key + '" value="' + esc(r.paidDate || '') + '" aria-label="' + esc(r.label) + ' 노무비 지급일"></td>';
+        }else{
+          payCell = lgTd(r.paid);
+          dateCell = '<td class="lg-d">' + (r.paidDate ? r.paidDate.slice(5) : '') + '</td>';
+        }
+        body += '<tr class="lg-item">' + nameCell +
+          lgTd(r.supply) + lgTd(r.vat) + lgTd(r.deduct) + lgTd(r.total) +
+          payCell + dateCell + lgTd(r.due, 'lg-due') + '</tr>';
+      }
+      if (cnt){
+        body += '<tr class="lg-sub"><td class="lg-name">소계</td>' +
+          lgTd(g.sum.supply) + lgTd(g.sum.vat) + lgTd(g.sum.deduct) + lgTd(g.sum.total) +
+          lgTd(g.sum.paid) + '<td class="lg-d"></td>' + lgTd(g.sum.due, 'lg-due') + '</tr>';
+      }
+    }
+    if (!any){
+      body += '<tr><td class="empty" colspan="8">' + (ledView.month === 'all' ? '아직 원장에 잡힐 기록이 없습니다.' : ledView.month.replace('-', '.') + ' 기록이 없습니다.') +
+        '<small>일일 기록(노무비)과 자재·장비·관리비 탭에서 넣으면 여기에 자동으로 모입니다.</small></td></tr>';
+    }
+    body += '</tbody>';
+
+    const t = L.tot;
+    const foot = '<tfoot><tr class="lg-total"><td class="lg-name">TOTAL</td>' +
+      lgTd(t.supply) + lgTd(t.vat) + lgTd(t.deduct) + lgTd(t.total) +
+      lgTd(t.paid) + '<td class="lg-d"></td>' + lgTd(t.due, 'lg-due') + '</tr></tfoot>';
+
+    el.lgGrid.innerHTML = head + body + foot;
+  }
+  function shiftLedger(dir){
+    const months = costMonths();
+    if (!months.length) return;
+    if (ledView.month === 'all'){
+      ledView.month = dir < 0 ? months[0] : months[months.length - 1];
+    }else{
+      const i = months.indexOf(ledView.month);
+      const j = Math.min(months.length - 1, Math.max(0, (i < 0 ? 0 : i) - dir));
+      if (j === i){ toast(dir < 0 ? '더 이전 기록이 없습니다' : '이미 최신 달입니다'); return; }
+      ledView.month = months[j];
+    }
+    renderLedger();
+  }
+  function openCostPaySheet(idx){
+    const ref = lgPayRefs[idx];
+    if (!ref) return;
+    const list = [];
+    for (let i=0;i<ref.ids.length;i++){
+      const c = costs.filter(function(x){ return x.id === ref.ids[i]; })[0];
+      if (c) list.push(c);
+    }
+    if (!list.length) return;
+    let total = 0, paid = 0;
+    let rowsHtml = '';
+    for (let i=0;i<list.length;i++){
+      const c = list[i];
+      const sum = cSum(c), p = cPaid(c), due = sum - p;
+      total += sum; paid += p;
+      rowsHtml += '<div class="payrow">' +
+        '<div class="payrow-top"><span>' + esc(c.item) + ' · ' + fmtDot(c.date) + '</span><span class="num">' + fmtWon(sum) + '원</span></div>' +
+        '<div class="payrow-sub">' + esc(c.site) + (c.vendor ? ' · ' + esc(c.vendor) : '') + (c.note ? ' · ' + esc(c.note) : '') + ' · 잔액 ' + fmtWon(due) + '원</div>' +
+        '<div class="payrow-in">' +
+          '<input class="input num" type="text" inputmode="numeric" autocomplete="off" data-cspaid="' + esc(c.id) + '" value="' + moneyIn(p) + '" placeholder="기지급액" aria-label="기지급액">' +
+          (due > 0 ? '<button type="button" class="cbtn solid" data-cspay="' + esc(c.id) + '">완납</button>' : '') +
+        '</div>' +
+      '</div>';
+    }
+    const rest = total - paid;
+    const html = '<p class="set-p" style="font-size:12px;color:var(--ink-2);margin:0 0 4px">합계 <b>' + fmtWon(total) + '원</b> · 기지급 <b>' + fmtWon(paid) + '원</b> · 잔액 <b>' + fmtWon(rest) + '원</b></p>' +
+      (rest > 0 ? '<div class="set-row"><button type="button" class="btn-sm solid" id="cspAll" style="flex:1 1 100%">잔액 전액 완납</button></div>' : '') +
+      rowsHtml;
+    openSheet('지급 관리 · ' + ref.item, html, '<button type="button" class="btn-sm solid" id="cspClose">닫기</button>');
+    const cl = document.getElementById('cspClose');
+    if (cl) cl.addEventListener('click', closeSheet);
+    const body = document.getElementById('sheetBody');
+    const all = document.getElementById('cspAll');
+    if (all) all.addEventListener('click', function(){
+      for (let i=0;i<list.length;i++){
+        const c = costs.filter(function(x){ return x.id === list[i].id; })[0];
+        if (!c || cDue(c) <= 0) continue;
+        c.paid = cSum(c);
+        if (!c.paidDate) c.paidDate = TODAY_ISO;
+        saveCost(c);
+      }
+      readAll();
+      renderCostList();
+      renderLedger();
+      openCostPaySheet(idx);
+      toast(ref.item + ' 잔액을 모두 완납으로 바꿨습니다');
+    });
+    if (!body) return;
+    $$('[data-cspaid]', body).forEach(function(inp){
+      inp.addEventListener('change', function(){
+        const id = inp.getAttribute('data-cspaid');
+        const c = costs.filter(function(x){ return x.id === id; })[0];
+        if (!c) return;
+        const v = Math.max(0, Math.round(decOf(inp.value)));
+        c.paid = v;
+        if (v > 0 && !c.paidDate) c.paidDate = TODAY_ISO;
+        if (v === 0) c.paidDate = '';
+        saveCost(c);
+        readAll();
+        renderCostList();
+        renderLedger();
+        openCostPaySheet(idx);
+        toast(c.item + ' 기지급 ' + fmtWon(v) + '원');
+      });
+    });
+    $$('[data-cspay]', body).forEach(function(b){
+      b.addEventListener('click', function(){
+        const id = b.getAttribute('data-cspay');
+        const c = costs.filter(function(x){ return x.id === id; })[0];
+        if (!c) return;
+        c.paid = cSum(c);
+        if (!c.paidDate) c.paidDate = TODAY_ISO;
+        saveCost(c);
+        readAll();
+        renderCostList();
+        renderLedger();
+        openCostPaySheet(idx);
+        toast('완납으로 바꿨습니다');
+      });
+    });
+  }
+
+  /* ---- CSV ---- */
+  function exportCostCsv(){
+    const list = costFiltered().slice().sort(cmpCost);
+    if (!list.length){ toast('내보낼 지출 기록이 없습니다'); return; }
+    const rows = [['지출일자','현장','분류','항목','수량','단가','공급가액','세액','공제금액','합계','기지급액','지급일','지급예정액','상호','비고']];
+    let sumDue = 0;
+    for (let i=0;i<list.length;i++){
+      const c = list[i];
+      sumDue += cDue(c);
+      rows.push([c.date, c.site, CAT_LABEL[c.cat], c.item, c.qty ? fmtQty(c.qty) : '', c.unit ? String(c.unit) : '',
+        String(cSupply(c)), String(cVat(c)), String(cDeduct(c)), String(cSum(c)), String(cPaid(c)), c.paidDate || '', String(cDue(c)), c.vendor || '', c.note || '']);
+    }
+    rows.push(['합계','','','','','','','','','','','',String(sumDue),'','']);
+    let text = '\uFEFF';
+    for (let i=0;i<rows.length;i++) text += rows[i].map(csvCell).join(',') + (i === rows.length - 1 ? '' : '\r\n');
+    downloadFile('지출내역_' + (costView.month === 'all' ? '전체' : costView.month) + (costView.site === '*' ? '' : '_' + costView.site) + '.csv', text, 'text/csv;charset=utf-8');
+    toast('지출 ' + list.length + '건을 CSV로 만들었습니다');
+  }
+  function exportLedgerCsv(){
+    const L = ledgerBuild();
+    const rows = [['구분','항목','공급가액','세액','공제금액','합계(실지급대상)','기지급액','지급일','지급예정액']];
+    for (let gi=0; gi<L.groups.length; gi++){
+      const g = L.groups[gi];
+      if (!g) continue;
+      if (!g.rows.length){ rows.push([g.label, '기록 없음','','','','','','','']); continue; }
+      for (let ri=0; ri<g.rows.length; ri++){
+        const r = g.rows[ri];
+        rows.push([g.label, r.label, String(r.supply), String(r.vat), String(r.deduct), String(r.total), String(r.paid), r.paidDate || '', String(r.due)]);
+      }
+      rows.push([g.label, '소계', String(g.sum.supply), String(g.sum.vat), String(g.sum.deduct), String(g.sum.total), String(g.sum.paid), '', String(g.sum.due)]);
+    }
+    const t = L.tot;
+    rows.push(['TOTAL','', String(t.supply), String(t.vat), String(t.deduct), String(t.total), String(t.paid), '', String(t.due)]);
+    let text = '\uFEFF';
+    for (let i=0;i<rows.length;i++) text += rows[i].map(csvCell).join(',') + (i === rows.length - 1 ? '' : '\r\n');
+    downloadFile('현장원장_' + (ledView.month === 'all' ? '전체' : ledView.month) + (ledView.site === '*' ? '' : '_' + ledView.site) + '.csv', text, 'text/csv;charset=utf-8');
+    toast('원장을 CSV로 만들었습니다');
+  }
+
+  /* ---- 이벤트 ---- */
+  function bindCost(){
+    if (!el.costForm) return;
+    el.costForm.addEventListener('submit', submitCost);
+    $$('[data-cday]').forEach(function(b){
+      b.addEventListener('click', function(){
+        const back = parseInt(b.getAttribute('data-cday'), 10) || 0;
+        el.cDate.value = iso(addDays(TODAY, -back));
+      });
+    });
+    el.costCat.addEventListener('click', function(ev){
+      const b = ev.target.closest('[data-ccat]');
+      if (!b) return;
+      const cat = b.getAttribute('data-ccat');
+      if (cat === cForm.cat) return;
+      setCostCat(cat, false);
+    });
+    el.costVat.addEventListener('click', function(ev){
+      const b = ev.target.closest('[data-cvat]');
+      if (!b) return;
+      setCostVat(b.getAttribute('data-cvat'));
+    });
+    el.costItemChips.addEventListener('click', function(ev){
+      const b = ev.target.closest('[data-citem]');
+      if (!b) return;
+      const item = b.getAttribute('data-citem');
+      el.cItem.value = item;
+      const unit = Number(b.getAttribute('data-cunit')) || 0;
+      if (cForm.cat !== 'mgmt' && unit > 0 && !decOf(el.cUnit.value)) el.cUnit.value = fmtWon(unit);
+      if (cForm.cat === 'mgmt') setCostVat(defaultVatMode(cForm.cat, item));
+      renderCostItemChips();
+      recalcCostForm(cForm.cat !== 'mgmt');
+    });
+    el.cItem.addEventListener('input', function(){
+      renderCostItemChips();
+      if (cForm.cat === 'mgmt') setCostVat(defaultVatMode(cForm.cat, el.cItem.value));
+    });
+    el.cQty.addEventListener('input', function(){ recalcCostForm(true); });
+    el.cUnit.addEventListener('input', function(){ recalcCostForm(true); });
+    el.cSupply.addEventListener('input', function(){ cForm.supplyTouched = true; recalcCostForm(false); });
+    el.cVatManual.addEventListener('input', function(){ recalcCostForm(false); });
+    el.cPaid.addEventListener('input', function(){ recalcCostForm(false); });
+    el.cDeduct.addEventListener('input', function(){ recalcCostForm(false); });
+    [['cSupply','cSupply'],['cUnit','cUnit'],['cPaid','cPaid'],['cDeduct','cDeduct'],['cVatManual','cVatManual']].forEach(function(pair){
+      const node = el[pair[0]];
+      node.addEventListener('blur', function(){
+        const v = Math.round(decOf(node.value));
+        node.value = v ? fmtWon(v) : '';
+        recalcCostForm(false);
+      });
+    });
+    el.cPaidAll.addEventListener('click', function(){
+      const supply = Math.round(decOf(el.cSupply.value));
+      const vat = vatOfForm(supply);
+      const deduct = Math.round(decOf(el.cDeduct.value));
+      el.cPaid.value = fmtWon(Math.max(0, supply + vat - deduct));
+      if (!el.cPaidDate.value) el.cPaidDate.value = el.cDate.value || TODAY_ISO;
+      recalcCostForm(false);
+      toast('기지급액을 합계 전액으로 채웠습니다');
+    });
+    el.costCancel.addEventListener('click', function(){ resetCostForm(); renderCostList(); });
+
+    el.costSiteChips.addEventListener('click', function(ev){
+      const addBtn = ev.target.closest('#addCostSiteBtn');
+      if (addBtn){
+        el.costNewSiteRow.hidden = false;
+        el.costNewSiteName.value = '';
+        el.costNewSiteName.focus();
+        return;
+      }
+      const chip = ev.target.closest('[data-csite]');
+      if (!chip) return;
+      const name = chip.getAttribute('data-csite');
+      costSiteSel = (costSiteSel === name) ? null : name;
+      if (costSiteSel) el.costSiteErr.hidden = true;
+      renderCostSiteChips();
+    });
+    el.costNewSiteAdd.addEventListener('click', function(){
+      const name = el.costNewSiteName.value.trim().slice(0, 24);
+      if (!name){ el.costNewSiteName.focus(); return; }
+      if (sites.indexOf(name) < 0) addSiteKey(name);
+      readAll();
+      costSiteSel = name;
+      el.costSiteErr.hidden = true;
+      el.costNewSiteRow.hidden = true;
+      el.costNewSiteName.value = '';
+      renderCostSiteChips();
+      renderSiteChips();
+    });
+    el.costNewSiteCancel.addEventListener('click', function(){
+      el.costNewSiteRow.hidden = true;
+      el.costNewSiteName.value = '';
+    });
+    el.costNewSiteName.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter'){ ev.preventDefault(); el.costNewSiteAdd.click(); }
+    });
+
+    el.costMonth.addEventListener('change', function(){
+      costView.month = el.costMonth.value || 'all';
+      renderCostList();
+    });
+    el.costSite.addEventListener('change', function(){
+      costView.site = el.costSite.value || '*';
+      renderCostList();
+    });
+    el.costCatFilter.addEventListener('click', function(ev){
+      const b = ev.target.closest('[data-cfcat]');
+      if (!b) return;
+      costView.cat = b.getAttribute('data-cfcat') || '*';
+      renderCostList();
+    });
+    el.costUnpaid.addEventListener('click', function(){
+      costView.unpaid = !costView.unpaid;
+      renderCostList();
+    });
+    el.costList.addEventListener('click', function(ev){
+      const b = ev.target.closest('[data-cact]');
+      const row = ev.target.closest('[data-cid]');
+      if (!row) return;
+      const id = row.getAttribute('data-cid');
+      if (!b){ startCostEdit(id); return; }
+      const act = b.getAttribute('data-cact');
+      if (act === 'edit'){ startCostEdit(id); return; }
+      if (act === 'pay'){ payCostFull(id); return; }
+      if (act === 'del'){
+        const c = costs.filter(function(x){ return x.id === id; })[0];
+        if (!c) return;
+        askConfirm('지출 삭제', CAT_LABEL[c.cat] + ' <b>' + esc(c.item) + '</b> ' + fmtWon(cSum(c)) + '원(' + fmtDot(c.date) + ')을 지울까요?', '삭제', true).then(function(yes){
+          if (!yes) return;
+          removeCost(id);
+          if (costEditId === id) resetCostForm();
+          readAll();
+          renderCostView();
+          renderLedger();
+          toast('지출을 지웠습니다');
+        });
+      }
+    });
+    el.costCsvBtn.addEventListener('click', exportCostCsv);
+
+    el.lgSel.addEventListener('change', function(){
+      ledView.month = el.lgSel.value || 'all';
+      renderLedger();
+    });
+    el.lgSites.addEventListener('click', function(ev){
+      const chip = ev.target.closest('[data-lgsite]');
+      if (!chip) return;
+      ledView.site = chip.getAttribute('data-lgsite') || '*';
+      renderLedger();
+    });
+    el.lgPrev.addEventListener('click', function(){ shiftLedger(-1); });
+    el.lgNext.addEventListener('click', function(){ shiftLedger(1); });
+    el.lgCsvBtn.addEventListener('click', exportLedgerCsv);
+    el.lgBackupBtn.addEventListener('click', doBackup);
+    el.lgGrid.addEventListener('change', function(ev){
+      const inp = ev.target.closest('[data-lpaid]');
+      if (inp){
+        const key = String(inp.getAttribute('data-lpaid') || '');
+        const p = key.split('|');
+        const ym = p[0], site = p.slice(1).join('|');
+        const v = Math.max(0, Math.round(decOf(inp.value)));
+        const prev = laborPayGet(ym, site);
+        laborPaySet(ym, site, v, v > 0 ? (prev.paidDate || TODAY_ISO) : '');
+        renderLedger();
+        toast(site + ' ' + ym.slice(5) + '월 노무비 기지급 ' + fmtWon(v) + '원');
+        return;
+      }
+      const dt = ev.target.closest('[data-lpdate]');
+      if (dt){
+        const key = String(dt.getAttribute('data-lpdate') || '');
+        const p = key.split('|');
+        const ym = p[0], site = p.slice(1).join('|');
+        laborPaySet(ym, site, laborPayGet(ym, site).paid, dt.value);
+        renderLedger();
+        toast(site + ' 노무비 지급일 ' + (dt.value || '지움'));
+      }
+    });
+    el.lgGrid.addEventListener('blur', function(ev){
+      const inp = ev.target.closest && ev.target.closest('[data-lpaid]');
+      if (!inp) return;
+      const v = Math.round(decOf(inp.value));
+      inp.value = v ? fmtWon(v) : '';
+    }, true);
+    el.lgGrid.addEventListener('click', function(ev){
+      const b = ev.target.closest('[data-lgidx]');
+      if (!b) return;
+      openCostPaySheet(Number(b.getAttribute('data-lgidx')));
+    });
+  }
+
   /* ---------------- init ---------------- */
   function init(){
     cacheEls();
@@ -3693,9 +5113,11 @@ function hash_(str) {
     readAll();
     el.fDate.value = TODAY_ISO;
     bind();
+    bindCost();
     renderTags();
     renderSiteChips();
     renderTaskChips();
+    resetCostForm();
     renderAll();
     setView(loadView());
     initPwa();
