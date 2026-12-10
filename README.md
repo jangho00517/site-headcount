@@ -85,3 +85,17 @@ JSON 백업을 보내서 불러오면 됩니다. 홈 화면에 추가한 앱은 
 - `index.html`을 수정해 다시 올리면, 사용자는 앱을 두 번 열면 새 화면을 받습니다.
   즉시 반영하고 싶으면 `sw.js`의 `VERSION` 값을 올려 배포하세요(설정 → 최신 버전 받기로도 갱신).
 - 아이콘을 다시 그리려면: `python3 tools/make_icons.py` (Pillow 필요).
+
+## 이미 배포된 저장소 (jangho00517/site-headcount)
+
+- 실제 주소: https://jangho00517.github.io/site-headcount/
+- 이 저장소의 GitHub Pages는 **`gh-pages` 브랜치**를 게시합니다. (`main`은 원본 보관용)
+- 앱을 고친 뒤 반영 방법:
+
+```bash
+git add -A && git commit -m "수정 내용"
+git push origin main
+git push origin main:gh-pages   # 이 한 줄이 실제 배포
+```
+
+- 1~2분 뒤 주소를 새로 고치면 반영됩니다. 아이폰 홈 화면 앱은 두 번 열면 새 화면을 받습니다.
